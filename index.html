@@ -13,6 +13,7 @@
 
   <div class="app">
     <div class="bottom-glow"></div>
+    <button id="lang-btn" data-lang="ru" aria-label="Switch to English"><span>RU</span><span>EN</span></button>
     <div id="splash-screen">
       <div class="cube"></div>
     </div>
@@ -37,15 +38,15 @@
       </div>
     </div>
     <div id="categories-screen" class="screen hidden">
-  <div class="categories-header"><h2>Категории:</h2></div>
+  <div class="categories-header"><h2 data-i18n="categoriesTitle">Категории:</h2></div>
   <div id="category-grid"></div>
 </div>
        <div id="all-screen" class="screen hidden">
-      <div class="all-header"><h2>Все резолюции:</h2><p class="screen-sub" id="all-sub"></p></div>
+      <div class="all-header"><h2 data-i18n="allTitle">Все резолюции:</h2><p class="screen-sub" id="all-sub"></p></div>
       <div id="all-list"></div>
     </div>
     <div id="liked-screen" class="screen hidden">
-      <div class="liked-header"><h2>Мои резолюции:</h2><p class="screen-sub" id="liked-sub"></p></div>
+      <div class="liked-header"><h2 data-i18n="likedTitle">Мои резолюции:</h2><p class="screen-sub" id="liked-sub"></p></div>
       <div id="liked-list"></div>
     </div>
     <div id="bottom-nav">

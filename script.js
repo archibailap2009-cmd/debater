@@ -1,10 +1,93 @@
 // Массив categories подключается отдельным скриптом из GitHub (resolutions.js) — см. настройки JS в CodePen
 
-const greetings = [
-  "Этот раунд будет о...",
-  "Тема этой игры...",
-  "Сегодняшняя резолюция:"
-];
+// ==== ЯЗЫК ====
+// Все надписи интерфейса на двух языках
+const i18n = {
+  ru: {
+    greetings: ["Этот раунд будет о...", "Тема этой игры...", "Сегодняшняя резолюция:"],
+    categoriesTitle: "Категории:",
+    allTitle: "Все резолюции:",
+    likedTitle: "Мои резолюции:",
+    allCard: "Все",
+    resolutions: n => `${n} ${plural(n, "резолюция", "резолюции", "резолюций")}`,
+    categories: n => `${n} ${plural(n, "категория", "категории", "категорий")}`,
+    showMore: n => `Показать ещё ${n}`,
+    likedCount: (n, total) => `лайкнуто: ${n} из ${total}`,
+    likedNone: "пока пусто",
+    emptyTitle: "Пока ничего не лайкнуто",
+    emptyHint: "Нажми на сердечко у резолюции, и она появится здесь",
+    infoslide: "Инфослайд",
+    like: "Лайк",
+    unlike: "Убрать лайк",
+    switchLang: "Switch to English"
+  },
+  en: {
+    greetings: ["This round will be about...", "The topic is...", "Today's motion:"],
+    categoriesTitle: "Categories:",
+    allTitle: "All motions:",
+    likedTitle: "My motions:",
+    allCard: "All",
+    resolutions: n => `${n} ${n === 1 ? "motion" : "motions"}`,
+    categories: n => `${n} ${n === 1 ? "category" : "categories"}`,
+    showMore: n => `Show ${n} more`,
+    likedCount: (n, total) => `liked: ${n} of ${total}`,
+    likedNone: "nothing here yet",
+    emptyTitle: "No liked motions yet",
+    emptyHint: "Tap the heart on a motion and it will appear here",
+    infoslide: "Infoslide",
+    like: "Like",
+    unlike: "Remove like",
+    switchLang: "Переключить на русский"
+  }
+};
+
+// Английские названия категорий (ключи — как в resolutions.js)
+const categoryNamesEn = {
+  "Интим и любовь": "Love & Intimacy",
+  "Феминизм": "Feminism",
+  "LGBTQ+": "LGBTQ+",
+  "Наркотики": "Drugs",
+  "Религия": "Religion",
+  "Политика": "Politics",
+  "Экономика": "Economics",
+  "Мораль": "Morality",
+  "Cursed": "Cursed",
+  "Право и преступность": "Law & Crime",
+  "Образование": "Education",
+  "Наука и технологии": "Science & Tech",
+  "Экология": "Environment",
+  "Спорт": "Sports",
+  "Социальные вопросы": "Social Issues"
+};
+
+const LANG_KEY = "randomizer-lang";
+let lang = localStorage.getItem(LANG_KEY) === "en" ? "en" : "ru";
+
+const t = () => i18n[lang];
+const catName = key => (lang === "en" && categoryNamesEn[key]) || key;
+const textOf = r => (lang === "en" && r.en) || r.text;
+const infoOf = r => (lang === "en" && r.enInfoslide) || r.infoslide || "";
+
+// Категории для английской версии: без раздела "English", его резолюции
+// разложены по темам (поле cat), одинаковые формулировки не повторяются
+function buildEnglishCategories() {
+  const result = {};
+  const seen = new Set();
+  const add = (key, r, text) => {
+    const norm = text.toLowerCase();
+    if (seen.has(norm)) return;
+    seen.add(norm);
+    (result[key] = result[key] || []).push(r);
+  };
+  for (const key in categories) {
+    if (key === "English") continue;
+    categories[key].forEach(r => { if (r.en) add(key, r, r.en); });
+  }
+  (categories["English"] || []).forEach(r => add(r.cat || "Социальные вопросы", r, r.text));
+  return result;
+}
+const categoriesByLang = { ru: categories, en: buildEnglishCategories() };
+const cats = () => categoriesByLang[lang];
 
 // ==== ИКОНКИ ====
 const heartOutline = `<svg viewBox="0 0 27 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M13.5 3.8387C11.0008 0.818298 6.82469 -0.115138 3.69338 2.65065C0.562054 5.41643 0.121207 10.0406 2.58025 13.3118C4.62478 16.0314 10.8122 21.7676 12.8401 23.6241C13.067 23.8318 13.1804 23.9357 13.3128 23.9764C13.4282 24.012 13.5546 24.012 13.6702 23.9764C13.8025 23.9357 13.9158 23.8318 14.1428 23.6241C16.1707 21.7676 22.3581 16.0314 24.4027 13.3118C26.8617 10.0406 26.4746 5.38734 23.2895 2.65065C20.1043 -0.0860429 15.9992 0.818298 13.5 3.8387Z" stroke="#FFCB6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -100,9 +183,6 @@ function plural(n, one, few, many) {
   if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return few;
   return many;
 }
-function countLabel(n) {
-  return `${n} ${plural(n, "резолюция", "резолюции", "резолюций")}`;
-}
 
 // Маленькая «пружинка» для сердечка
 function pop(el) {
@@ -111,22 +191,35 @@ function pop(el) {
   el.classList.add("pop");
 }
 
-// Находим категорию резолюции по тексту (для пометки на экране лайков)
-function categoryOf(text) {
-  for (const key in categories) {
-    if (categories[key].some(r => r.text === text)) return key;
-  }
-  return null;
+// Резолюция узнаётся по полю text: оно одинаково для обоих языков,
+// поэтому лайки общие и не теряются при переключении
+const resolutionById = new Map();
+for (const key in categories) {
+  categories[key].forEach(r => resolutionById.set(r.text, { r, key }));
+}
+
+// Категория резолюции на текущем языке (для пометки на карточках)
+function categoryOf(id) {
+  const found = resolutionById.get(id);
+  if (!found) return null;
+  if (lang === "en" && found.key === "English") return found.r.cat || "Социальные вопросы";
+  return found.key;
 }
 
 // ==== СОСТОЯНИЕ ====
 let likedResolutions = JSON.parse(localStorage.getItem("liked") || "[]");
-let currentResolutionText = "";
-let currentPool = null; // null = вся база, иначе — массив конкретной категории
+
+// Лайки удалённых повторов переносим на оставшуюся резолюцию (поле was)
+const renamed = new Map();
+resolutionById.forEach(({ r }) => (r.was || []).forEach(old => renamed.set(old, r.text)));
+likedResolutions = [...new Set(likedResolutions.map(id => renamed.get(id) || id))];
+let currentResolution = null;
+let currentCategory = null; // null = вся база, иначе — ключ конкретной категории
+let greetingIndex = 0;
 
 function getAllResolutions() {
   let all = [];
-  for (const key in categories) all = all.concat(categories[key]);
+  for (const key in cats()) all = all.concat(cats()[key]);
   return all;
 }
 
@@ -199,31 +292,31 @@ function toggleLike(text) {
   if (idx === -1) likedResolutions.push(text);
   else likedResolutions.splice(idx, 1);
   saveLikes();
-  if (currentResolutionText === text) updateLikeIcon();
+  if (currentResolution && currentResolution.text === text) updateLikeIcon();
   return idx === -1; // true = теперь лайкнуто
 }
 
 function updateLikeIcon() {
-  likeIcon.innerHTML = likedResolutions.includes(currentResolutionText) ? heartFilled : heartOutline;
+  likeIcon.innerHTML = likedResolutions.includes(currentResolution.text) ? heartFilled : heartOutline;
 }
 
 function displayPick(pick) {
-  currentResolutionText = pick.text;
+  currentResolution = pick;
 
   // карточка окрашивается в цвет категории + пометка категории внизу
   const key = categoryOf(pick.text);
   resCard.style.setProperty("--c", (key && categoryColors[key]) || "#FFCB6B");
   if (key) {
     cardCat.innerHTML = `<span class="liked-cat-icon">${tintedIcon(key)}</span><span class="card-cat-name"></span>`;
-    cardCat.querySelector(".card-cat-name").textContent = key;
+    cardCat.querySelector(".card-cat-name").textContent = catName(key);
   } else {
     cardCat.innerHTML = "";
   }
   resCard.classList.remove("swap");
   void resCard.offsetWidth;          // перезапуск анимации
   resCard.classList.add("swap");
-  mainResolutionEl.textContent = pick.text;
-  mainInfoslideEl.textContent = pick.infoslide || "";
+  mainResolutionEl.textContent = textOf(pick);
+  mainInfoslideEl.textContent = infoOf(pick);
   copyIcon.innerHTML = copyIconSvg;
   textWrap.scrollTop = 0;   
   updateLikeIcon();
@@ -231,7 +324,7 @@ function displayPick(pick) {
 }
 
 function showMainResolution() {
-  const pool = currentPool || getAllResolutions();
+  const pool = cats()[currentCategory] || getAllResolutions();
   displayPick(pool[Math.floor(Math.random() * pool.length)]);
 }
 
@@ -261,14 +354,14 @@ function updateScrollThumb() {
 textWrap.addEventListener("scroll", updateScrollThumb);
 
 document.getElementById("copy-btn").addEventListener("click", () => {
-  navigator.clipboard.writeText(currentResolutionText);
+  navigator.clipboard.writeText(textOf(currentResolution));
   copyIcon.innerHTML = copyDoneSvg;
 });
 
 document.getElementById("another-btn").addEventListener("click", showMainResolution);
 
 likeBtn.addEventListener("click", () => {
-  if (toggleLike(currentResolutionText)) pop(likeIcon);
+  if (toggleLike(currentResolution.text)) pop(likeIcon);
 });
 
 // ==== ЭКРАН КАТЕГОРИЙ ====
@@ -279,34 +372,51 @@ function renderCategories() {
   allCard.className = "category-card";
   allCard.innerHTML = `
     <div class="cat-badge">${diceIconSvg}</div>
-    <div class="cat-name">Все</div>
-    <div class="cat-bottom-row"><span class="cat-count">${countLabel(getAllResolutions().length)}</span><div class="cat-badge">${arrowIconSvg}</div></div>
+    <div class="cat-name">${t().allCard}</div>
+    <div class="cat-bottom-row"><span class="cat-count">${t().resolutions(getAllResolutions().length)}</span><div class="cat-badge">${arrowIconSvg}</div></div>
   `;
   allCard.addEventListener("click", () => {
-    currentPool = null;
-    displayPick(getAllResolutions()[Math.floor(Math.random() * getAllResolutions().length)]);
+    currentCategory = null;
+    showMainResolution();
     showScreen("main-screen");
   });
   categoryGrid.appendChild(allCard);
 
-  for (const key in categories) {
+  for (const key in cats()) {
     const card = document.createElement("button");
     card.className = "category-card";
     card.innerHTML = `
       <div class="cat-badge">${tintedIcon(key)}</div>
-      <div class="cat-name">${key}</div>
-      <div class="cat-bottom-row"><span class="cat-count">${countLabel(categories[key].length)}</span><div class="cat-badge">${tintedArrow(key)}</div></div>
+      <div class="cat-name">${catName(key)}</div>
+      <div class="cat-bottom-row"><span class="cat-count">${t().resolutions(cats()[key].length)}</span><div class="cat-badge">${tintedArrow(key)}</div></div>
     `;
     card.style.setProperty("--c", categoryColors[key] || "#FFCB6B");
     if (key === "LGBTQ+") card.classList.add("rainbow");
     card.addEventListener("click", () => {
-      const list = categories[key];
-      currentPool = list;
-      displayPick(list[Math.floor(Math.random() * list.length)]);
+      currentCategory = key;
+      showMainResolution();
       showScreen("main-screen");
     });
     categoryGrid.appendChild(card);
   }
+}
+
+// Кнопка «Инфослайд» с раскрывающимся текстом (для списков)
+function addInfoslide(parent, r) {
+  const text = infoOf(r);
+  if (!text) return;
+  const btn = document.createElement("button");
+  btn.className = "info-toggle";
+  btn.setAttribute("aria-expanded", "false");
+  btn.innerHTML = `<span>${t().infoslide}</span>${chevronSvg}`;
+  const info = document.createElement("div");
+  info.className = "info-text hidden";
+  info.textContent = text;
+  btn.addEventListener("click", () => {
+    const hidden = info.classList.toggle("hidden");
+    btn.setAttribute("aria-expanded", String(!hidden));
+  });
+  parent.append(btn, info);
 }
 
 // ==== ЭКРАН «ВСЕ РЕЗОЛЮЦИИ» ====
@@ -314,18 +424,18 @@ const PAGE_SIZE = 10; // сколько резолюций показывать 
 
 function renderAll() {
   allList.innerHTML = "";
-  const catCount = Object.keys(categories).length;
+  const catCount = Object.keys(cats()).length;
   document.getElementById("all-sub").textContent =
-    `${countLabel(getAllResolutions().length)} · ${catCount} ${plural(catCount, "категория", "категории", "категорий")}`;
+    `${t().resolutions(getAllResolutions().length)} · ${t().categories(catCount)}`;
 
   // сначала категории в нашем порядке, потом любые новые, которых нет в allOrder
   const keys = [
-    ...allOrder.filter(k => k in categories),
-    ...Object.keys(categories).filter(k => !allOrder.includes(k))
+    ...allOrder.filter(k => k in cats()),
+    ...Object.keys(cats()).filter(k => !allOrder.includes(k))
   ];
 
   for (const key of keys) {
-    const list = categories[key];
+    const list = cats()[key];
     let shown = 0; // сколько резолюций уже выведено в этой категории
 
     const card = document.createElement("div");
@@ -346,7 +456,7 @@ function renderAll() {
         </div>
       </div>
     `;
-    card.querySelector(".acc-title").textContent = key;
+    card.querySelector(".acc-title").textContent = catName(key);
 
     const head = card.querySelector(".acc-head");
     const items = card.querySelector(".acc-items");
@@ -361,12 +471,13 @@ function renderAll() {
         const num = document.createElement("span");
         num.className = "acc-num";
         num.textContent = String(shown + i + 1).padStart(2, "0");
-        const txt = document.createElement("span");
+        const txt = document.createElement("div");
         txt.className = "acc-text";
-        txt.textContent = r.text;
+        txt.textContent = textOf(r);
+        addInfoslide(txt, r);
         const like = document.createElement("button");
         like.className = "acc-like";
-        like.setAttribute("aria-label", "Лайк");
+        like.setAttribute("aria-label", t().like);
         like.innerHTML = likedResolutions.includes(r.text) ? heartFilled : heartOutline;
         like.addEventListener("click", () => {
           const liked = toggleLike(r.text);
@@ -380,7 +491,7 @@ function renderAll() {
 
       const left = list.length - shown;
       if (left > 0) {
-        more.innerHTML = `<span>Показать ещё ${Math.min(PAGE_SIZE, left)}</span>${chevronSvg}`;
+        more.innerHTML = `<span>${t().showMore(Math.min(PAGE_SIZE, left))}</span>${chevronSvg}`;
         more.classList.remove("hidden");
       } else {
         more.classList.add("hidden");
@@ -403,14 +514,14 @@ function renderAll() {
 function renderLiked() {
   likedList.innerHTML = "";
   document.getElementById("liked-sub").textContent = likedResolutions.length === 0
-    ? "пока пусто"
-    : `лайкнуто: ${likedResolutions.length} из ${getAllResolutions().length}`;
+    ? t().likedNone
+    : t().likedCount(likedResolutions.length, getAllResolutions().length);
   if (likedResolutions.length === 0) {
     likedList.innerHTML = `
       <div class="empty-state">
         ${diceIconSvg}
-        <p class="empty-liked">Пока ничего не лайкнуто</p>
-        <p class="hint">Нажми на сердечко у резолюции, и она появится здесь</p>
+        <p class="empty-liked">${t().emptyTitle}</p>
+        <p class="hint">${t().emptyHint}</p>
       </div>`;
     return;
   }
@@ -427,20 +538,22 @@ function renderLiked() {
     const body = document.createElement("div");
     body.className = "liked-body";
     const p = document.createElement("p");
-    p.textContent = text;
+    const found = resolutionById.get(text);
+    p.textContent = found ? textOf(found.r) : text;
     body.appendChild(p);
+    if (found) addInfoslide(body, found.r);
 
     if (key) {
       const cat = document.createElement("div");
       cat.className = "liked-cat";
       cat.innerHTML = `<span class="liked-cat-icon">${tintedIcon(key)}</span><span class="liked-cat-name"></span>`;
-      cat.querySelector(".liked-cat-name").textContent = key;
+      cat.querySelector(".liked-cat-name").textContent = catName(key);
       body.appendChild(cat);
     }
 
     const btn = document.createElement("button");
     btn.className = "unlike-btn";
-    btn.setAttribute("aria-label", "Убрать лайк");
+    btn.setAttribute("aria-label", t().unlike);
     btn.innerHTML = heartFilled;
     btn.addEventListener("click", () => {
       toggleLike(text);
@@ -452,11 +565,36 @@ function renderLiked() {
   });
 }
 
+// ==== ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА ====
+const langBtn = document.getElementById("lang-btn");
+
+function applyStaticTexts() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    el.textContent = t()[el.dataset.i18n];
+  });
+  greetingEl.textContent = t().greetings[greetingIndex];
+  langBtn.dataset.lang = lang;
+  langBtn.setAttribute("aria-label", t().switchLang);
+}
+
+langBtn.addEventListener("click", () => {
+  lang = lang === "ru" ? "en" : "ru";
+  localStorage.setItem(LANG_KEY, lang);
+  // выбранной категории может не быть в другом языке (например, "English")
+  if (!(currentCategory in cats())) currentCategory = null;
+  applyStaticTexts();
+  if (currentResolution) displayPick(currentResolution); // та же резолюция, но на другом языке
+  const active = document.querySelector(".nav-btn.active");
+  if (active && active.dataset.screen !== "main-screen") showScreen(active.dataset.screen);
+});
+
 // ==== СТАРТ ====
 window.addEventListener("load", () => {
   setTimeout(() => {
     splashScreen.classList.add("hidden");
-    greetingEl.textContent = greetings[Math.floor(Math.random() * greetings.length)];
+    greetingIndex = Math.floor(Math.random() * t().greetings.length);
+    applyStaticTexts();
     showMainResolution();
     showScreen("main-screen");
   }, 1200);
@@ -487,7 +625,11 @@ function updateScrollFx() {
       const bottom = mid + el.offsetHeight / 2;
 
       const nearBottom = fxClamp((top - (area.bottom - FX_INSET - FX_ZONE)) / FX_ZONE);
-      const nearTop = fxClamp(((area.top + FX_INSET + FX_ZONE) - bottom) / FX_ZONE);
+      // пока список не прокручен, верхние карточки не трогаем
+      const nearTop = Math.min(
+        fxClamp(((area.top + FX_INSET + FX_ZONE) - bottom) / FX_ZONE),
+        fxClamp(box.scrollTop / FX_ZONE)
+      );
       const p = Math.max(nearBottom, nearTop);   // 0 = норма, 1 = у самого края
 
       el.style.scale = 1 - (1 - FX_MIN_SCALE) * p;
