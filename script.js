@@ -3,12 +3,12 @@
 
 // ==== ЯЗЫК ====
 // Поддерживаемые языки. ru и en встроены в resolutions.js, остальные — в lang/*.js
-const SUPPORTED_LANGS = ["ru", "en", "es", "pt", "fr", "hi", "ar", "id"];
+const SUPPORTED_LANGS = ["ru", "en", "de", "es", "pt", "fr", "hi", "ar", "id"];
 const RTL_LANGS = ["ar"];
-const APP_VERSION = 5; // то же число, что ?v=… в index.html
+const APP_VERSION = 6; // то же число, что ?v=… в index.html
 // Названия языков на них самих (для списка в настройках)
 const LANG_NAMES = {
-  ru: "Русский", en: "English", es: "Español", pt: "Português",
+  ru: "Русский", en: "English", de: "Deutsch", es: "Español", pt: "Português",
   fr: "Français", hi: "हिन्दी", ar: "العربية", id: "Bahasa Indonesia"
 };
 
@@ -61,6 +61,26 @@ const i18n = {
     infoslide: "Infoslide",
     like: "Like",
     unlike: "Remove like"
+  },
+  de: {
+    settingsTitle: "Einstellungen",
+    languageTitle: "Sprache",
+    close: "Schließen",
+    greetings: ["In dieser Runde geht es um...", "Das Thema lautet...", "Der Antrag des Tages:"],
+    categoriesTitle: "Kategorien:",
+    allTitle: "Alle Anträge:",
+    likedTitle: "Meine Anträge:",
+    allCard: "Alle",
+    resolutions: n => `${n} ${n === 1 ? "Antrag" : "Anträge"}`,
+    categories: n => `${n} ${n === 1 ? "Kategorie" : "Kategorien"}`,
+    showMore: n => `${n} weitere anzeigen`,
+    likedCount: (n, total) => `gemerkt: ${n} von ${total}`,
+    likedNone: "noch leer",
+    emptyTitle: "Noch keine Anträge gemerkt",
+    emptyHint: "Tippe auf das Herz bei einem Antrag, dann erscheint er hier",
+    infoslide: "Infoslide",
+    like: "Merken",
+    unlike: "Nicht mehr merken"
   },
   es: {
     settingsTitle: "Ajustes",
@@ -193,6 +213,14 @@ const categoryNames = {
     "Право и преступность": "Law & Crime", "Образование": "Education",
     "Наука и технологии": "Science & Tech", "Экология": "Environment",
     "Спорт": "Sports", "Социальные вопросы": "Social Issues"
+  },
+  de: {
+    "Интим и любовь": "Liebe & Intimität", "Феминизм": "Feminismus", "LGBTQ+": "LGBTQ+",
+    "Наркотики": "Drogen", "Религия": "Religion", "Политика": "Politik",
+    "Экономика": "Wirtschaft", "Мораль": "Moral", "Cursed": "Cursed",
+    "Право и преступность": "Recht & Kriminalität", "Образование": "Bildung",
+    "Наука и технологии": "Wissenschaft & Technik", "Экология": "Umwelt",
+    "Спорт": "Sport", "Социальные вопросы": "Gesellschaft"
   },
   es: {
     "Интим и любовь": "Amor e intimidad", "Феминизм": "Feminismo", "LGBTQ+": "LGBTQ+",
