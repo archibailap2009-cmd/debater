@@ -5,7 +5,7 @@
 // Поддерживаемые языки. ru и en встроены в resolutions.js, остальные — в lang/*.js
 const SUPPORTED_LANGS = ["ru", "en", "es", "pt", "fr", "hi", "ar", "id"];
 const RTL_LANGS = ["ar"];
-const APP_VERSION = 3; // то же число, что ?v=… в index.html
+const APP_VERSION = 4; // то же число, что ?v=… в index.html
 // Названия языков на них самих (для списка в настройках)
 const LANG_NAMES = {
   ru: "Русский", en: "English", es: "Español", pt: "Português",
