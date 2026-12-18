@@ -129,7 +129,7 @@ body {
 }
 
 #main-resolution {
-  font-family: "Noto Sans", sans-serif;
+  font-family: "Noto Sans", "Noto Sans Devanagari", "Noto Sans Arabic", sans-serif;
   font-size: 24px;
   color: #FFFFFF;
   line-height: 1.35;
@@ -140,7 +140,7 @@ body {
 }
 
 .info-slide-text {
-  font-family: "Noto Sans", sans-serif;
+  font-family: "Noto Sans", "Noto Sans Devanagari", "Noto Sans Arabic", sans-serif;
   font-size: 20px;
   color: #C5CAE0;
   margin-top: 10px;
@@ -680,8 +680,8 @@ html, body {
 
 /* ===== ТИПОГРАФИКА ===== */
 :root {
-  --font-display: "Rubik", "Noto Sans", sans-serif;   /* заголовки, названия категорий */
-  --font-text: "Noto Sans", system-ui, sans-serif;    /* текст резолюций */
+  --font-display: "Rubik", "Noto Sans", "Noto Sans Devanagari", "Noto Sans Arabic", sans-serif;   /* заголовки, названия категорий */
+  --font-text: "Noto Sans", "Noto Sans Devanagari", "Noto Sans Arabic", system-ui, sans-serif;    /* текст резолюций */
 }
 button { font-family: inherit; }
 
@@ -797,8 +797,19 @@ button { font-family: inherit; }
 }
 #lang-btn[data-lang="en"]::before { transform: translateX(100%); }
 #lang-btn span { position: relative; text-align: center; transition: color 0.3s ease; }
-#lang-btn[data-lang="ru"] span:first-child,
+#lang-btn[data-lang="native"] span:first-child,
 #lang-btn[data-lang="en"] span:last-child { color: #32427A; }
+
+/* ===== ЯЗЫКИ С ПИСЬМОМ СПРАВА НАЛЕВО (арабский) ===== */
+/* Раскладка остаётся прежней, справа налево идёт только сам текст */
+.rtl #main-resolution,
+.rtl .info-slide-text,
+.rtl .acc-text,
+.rtl .info-text,
+.rtl .liked-body p { direction: rtl; }
+.rtl h2,
+.rtl #greeting,
+.rtl .screen-sub { direction: rtl; text-align: left; }
 
 /* ===== ИНФОСЛАЙД В СПИСКАХ ===== */
 .acc-text { flex: 1; min-width: 0; }

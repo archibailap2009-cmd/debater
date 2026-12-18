@@ -1,7 +1,20 @@
-// Массив categories подключается отдельным скриптом из GitHub (resolutions.js) — см. настройки JS в CodePen
+// Массив categories подключается отдельным скриптом (resolutions.js),
+// переводы резолюций на другие языки — файлами lang/<код>.js (грузятся по требованию)
 
 // ==== ЯЗЫК ====
-// Все надписи интерфейса на двух языках
+// Поддерживаемые языки. ru и en встроены в resolutions.js, остальные — в lang/*.js
+const SUPPORTED_LANGS = ["ru", "en", "es", "pt", "fr", "hi", "ar", "id"];
+const RTL_LANGS = ["ar"];
+
+// Множественное число по правилам языка (Intl.PluralRules): forms = { one, few, many, other, ... }
+const pluralRules = {};
+function pluralForm(code, n, forms) {
+  const rules = pluralRules[code] || (pluralRules[code] = new Intl.PluralRules(code));
+  const cat = rules.select(n);
+  return forms[cat] !== undefined ? forms[cat] : forms.other;
+}
+
+// Все надписи интерфейса
 const i18n = {
   ru: {
     greetings: ["Этот раунд будет о...", "Тема этой игры...", "Сегодняшняя резолюция:"],
@@ -19,7 +32,7 @@ const i18n = {
     infoslide: "Инфослайд",
     like: "Лайк",
     unlike: "Убрать лайк",
-    switchLang: "Switch to English"
+    switchTo: "Переключить на русский"
   },
   en: {
     greetings: ["This round will be about...", "The topic is...", "Today's motion:"],
@@ -37,38 +50,234 @@ const i18n = {
     infoslide: "Infoslide",
     like: "Like",
     unlike: "Remove like",
-    switchLang: "Переключить на русский"
+    switchTo: "Switch to English"
+  },
+  es: {
+    greetings: ["Esta ronda tratará sobre...", "El tema es...", "La moción de hoy:"],
+    categoriesTitle: "Categorías:",
+    allTitle: "Todas las mociones:",
+    likedTitle: "Mis mociones:",
+    allCard: "Todas",
+    resolutions: n => `${n} ${n === 1 ? "moción" : "mociones"}`,
+    categories: n => `${n} ${n === 1 ? "categoría" : "categorías"}`,
+    showMore: n => `Mostrar ${n} más`,
+    likedCount: (n, total) => `me gusta: ${n} de ${total}`,
+    likedNone: "aún está vacío",
+    emptyTitle: "Aún no te gusta ninguna moción",
+    emptyHint: "Toca el corazón de una moción y aparecerá aquí",
+    infoslide: "Infoslide",
+    like: "Me gusta",
+    unlike: "Quitar me gusta",
+    switchTo: "Cambiar a español"
+  },
+  pt: {
+    greetings: ["Esta rodada será sobre...", "O tema é...", "A moção de hoje:"],
+    categoriesTitle: "Categorias:",
+    allTitle: "Todas as moções:",
+    likedTitle: "Minhas moções:",
+    allCard: "Todas",
+    resolutions: n => `${n} ${n === 1 ? "moção" : "moções"}`,
+    categories: n => `${n} ${n === 1 ? "categoria" : "categorias"}`,
+    showMore: n => `Mostrar mais ${n}`,
+    likedCount: (n, total) => `curtidas: ${n} de ${total}`,
+    likedNone: "ainda está vazio",
+    emptyTitle: "Nenhuma moção curtida ainda",
+    emptyHint: "Toque no coração de uma moção e ela aparecerá aqui",
+    infoslide: "Infoslide",
+    like: "Curtir",
+    unlike: "Descurtir",
+    switchTo: "Mudar para português"
+  },
+  fr: {
+    greetings: ["Ce tour portera sur...", "Le sujet est...", "La motion du jour :"],
+    categoriesTitle: "Catégories :",
+    allTitle: "Toutes les motions :",
+    likedTitle: "Mes motions :",
+    allCard: "Toutes",
+    resolutions: n => `${n} ${n < 2 ? "motion" : "motions"}`,
+    categories: n => `${n} ${n < 2 ? "catégorie" : "catégories"}`,
+    showMore: n => `Afficher ${n} de plus`,
+    likedCount: (n, total) => `aimées : ${n} sur ${total}`,
+    likedNone: "c'est encore vide",
+    emptyTitle: "Aucune motion aimée pour l'instant",
+    emptyHint: "Touchez le cœur d'une motion et elle apparaîtra ici",
+    infoslide: "Infoslide",
+    like: "J'aime",
+    unlike: "Retirer le j'aime",
+    switchTo: "Passer au français"
+  },
+  hi: {
+    greetings: ["यह राउंड इस बारे में होगा...", "विषय है...", "आज का प्रस्ताव:"],
+    categoriesTitle: "श्रेणियाँ:",
+    allTitle: "सभी प्रस्ताव:",
+    likedTitle: "मेरे प्रस्ताव:",
+    allCard: "सभी",
+    resolutions: n => `${n} प्रस्ताव`,
+    categories: n => `${n} ${n === 1 ? "श्रेणी" : "श्रेणियाँ"}`,
+    showMore: n => `${n} और दिखाएँ`,
+    likedCount: (n, total) => `पसंद किए गए: ${total} में से ${n}`,
+    likedNone: "अभी कुछ नहीं",
+    emptyTitle: "अभी तक कोई प्रस्ताव पसंद नहीं किया गया",
+    emptyHint: "किसी प्रस्ताव पर दिल को टैप करें, वह यहाँ दिखाई देगा",
+    infoslide: "इन्फ़ोस्लाइड",
+    like: "पसंद करें",
+    unlike: "पसंद हटाएँ",
+    switchTo: "हिन्दी में बदलें"
+  },
+  ar: {
+    greetings: ["ستكون هذه الجولة عن...", "الموضوع هو...", "مذكرة اليوم:"],
+    categoriesTitle: "الفئات:",
+    allTitle: "جميع المذكرات:",
+    likedTitle: "مذكراتي:",
+    allCard: "الكل",
+    resolutions: n => pluralForm("ar", n, { one: "مذكرة واحدة", two: "مذكرتان", few: `${n} مذكرات`, other: `${n} مذكرة` }),
+    categories: n => pluralForm("ar", n, { one: "فئة واحدة", two: "فئتان", few: `${n} فئات`, other: `${n} فئة` }),
+    showMore: n => `عرض ${n} أخرى`,
+    likedCount: (n, total) => `المفضلة: ${n} من ${total}`,
+    likedNone: "لا شيء بعد",
+    emptyTitle: "لم تُعجبك أي مذكرة بعد",
+    emptyHint: "اضغط على القلب بجانب أي مذكرة لتظهر هنا",
+    infoslide: "الإنفوسلايد",
+    like: "إعجاب",
+    unlike: "إزالة الإعجاب",
+    switchTo: "التبديل إلى العربية"
+  },
+  id: {
+    greetings: ["Ronde ini akan membahas...", "Topiknya adalah...", "Mosi hari ini:"],
+    categoriesTitle: "Kategori:",
+    allTitle: "Semua mosi:",
+    likedTitle: "Mosi saya:",
+    allCard: "Semua",
+    resolutions: n => `${n} mosi`,
+    categories: n => `${n} kategori`,
+    showMore: n => `Tampilkan ${n} lagi`,
+    likedCount: (n, total) => `disukai: ${n} dari ${total}`,
+    likedNone: "masih kosong",
+    emptyTitle: "Belum ada mosi yang disukai",
+    emptyHint: "Ketuk ikon hati pada sebuah mosi dan mosi itu akan muncul di sini",
+    infoslide: "Infoslide",
+    like: "Suka",
+    unlike: "Batal suka",
+    switchTo: "Ganti ke Bahasa Indonesia"
   }
 };
 
-// Английские названия категорий (ключи — как в resolutions.js)
-const categoryNamesEn = {
-  "Интим и любовь": "Love & Intimacy",
-  "Феминизм": "Feminism",
-  "LGBTQ+": "LGBTQ+",
-  "Наркотики": "Drugs",
-  "Религия": "Religion",
-  "Политика": "Politics",
-  "Экономика": "Economics",
-  "Мораль": "Morality",
-  "Cursed": "Cursed",
-  "Право и преступность": "Law & Crime",
-  "Образование": "Education",
-  "Наука и технологии": "Science & Tech",
-  "Экология": "Environment",
-  "Спорт": "Sports",
-  "Социальные вопросы": "Social Issues"
+// Названия категорий (ключи — как в resolutions.js; для русского — сам ключ)
+const categoryNames = {
+  en: {
+    "Интим и любовь": "Love & Intimacy", "Феминизм": "Feminism", "LGBTQ+": "LGBTQ+",
+    "Наркотики": "Drugs", "Религия": "Religion", "Политика": "Politics",
+    "Экономика": "Economics", "Мораль": "Morality", "Cursed": "Cursed",
+    "Право и преступность": "Law & Crime", "Образование": "Education",
+    "Наука и технологии": "Science & Tech", "Экология": "Environment",
+    "Спорт": "Sports", "Социальные вопросы": "Social Issues"
+  },
+  es: {
+    "Интим и любовь": "Amor e intimidad", "Феминизм": "Feminismo", "LGBTQ+": "LGBTQ+",
+    "Наркотики": "Drogas", "Религия": "Religión", "Политика": "Política",
+    "Экономика": "Economía", "Мораль": "Moral", "Cursed": "Cursed",
+    "Право и преступность": "Derecho y crimen", "Образование": "Educación",
+    "Наука и технологии": "Ciencia y tecnología", "Экология": "Medio ambiente",
+    "Спорт": "Deporte", "Социальные вопросы": "Cuestiones sociales"
+  },
+  pt: {
+    "Интим и любовь": "Amor e intimidade", "Феминизм": "Feminismo", "LGBTQ+": "LGBTQ+",
+    "Наркотики": "Drogas", "Религия": "Religião", "Политика": "Política",
+    "Экономика": "Economia", "Мораль": "Moral", "Cursed": "Cursed",
+    "Право и преступность": "Direito e crime", "Образование": "Educação",
+    "Наука и технологии": "Ciência e tecnologia", "Экология": "Meio ambiente",
+    "Спорт": "Esporte", "Социальные вопросы": "Questões sociais"
+  },
+  fr: {
+    "Интим и любовь": "Amour et intimité", "Феминизм": "Féminisme", "LGBTQ+": "LGBTQ+",
+    "Наркотики": "Drogues", "Религия": "Religion", "Политика": "Politique",
+    "Экономика": "Économie", "Мораль": "Morale", "Cursed": "Cursed",
+    "Право и преступность": "Droit et crime", "Образование": "Éducation",
+    "Наука и технологии": "Sciences et tech", "Экология": "Environnement",
+    "Спорт": "Sport", "Социальные вопросы": "Questions sociales"
+  },
+  hi: {
+    "Интим и любовь": "प्रेम और अंतरंगता", "Феминизм": "नारीवाद", "LGBTQ+": "LGBTQ+",
+    "Наркотики": "नशीले पदार्थ", "Религия": "धर्म", "Политика": "राजनीति",
+    "Экономика": "अर्थशास्त्र", "Мораль": "नैतिकता", "Cursed": "Cursed",
+    "Право и преступность": "कानून और अपराध", "Образование": "शिक्षा",
+    "Наука и технологии": "विज्ञान और तकनीक", "Экология": "पर्यावरण",
+    "Спорт": "खेल", "Социальные вопросы": "सामाजिक मुद्दे"
+  },
+  ar: {
+    "Интим и любовь": "الحب والعلاقات", "Феминизм": "النسوية", "LGBTQ+": "LGBTQ+",
+    "Наркотики": "المخدرات", "Религия": "الدين", "Политика": "السياسة",
+    "Экономика": "الاقتصاد", "Мораль": "الأخلاق", "Cursed": "Cursed",
+    "Право и преступность": "القانون والجريمة", "Образование": "التعليم",
+    "Наука и технологии": "العلوم والتكنولوجيا", "Экология": "البيئة",
+    "Спорт": "الرياضة", "Социальные вопросы": "قضايا اجتماعية"
+  },
+  id: {
+    "Интим и любовь": "Cinta & Keintiman", "Феминизм": "Feminisme", "LGBTQ+": "LGBTQ+",
+    "Наркотики": "Narkoba", "Религия": "Agama", "Политика": "Politik",
+    "Экономика": "Ekonomi", "Мораль": "Moral", "Cursed": "Cursed",
+    "Право и преступность": "Hukum & Kejahatan", "Образование": "Pendidikan",
+    "Наука и технологии": "Sains & Teknologi", "Экология": "Lingkungan",
+    "Спорт": "Olahraga", "Социальные вопросы": "Isu Sosial"
+  }
 };
 
 const LANG_KEY = "randomizer-lang";
-let lang = localStorage.getItem(LANG_KEY) === "en" ? "en" : "ru";
+
+// Язык системы: первый из navigator.languages, который мы поддерживаем; иначе английский
+function systemLang() {
+  const list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+  for (const l of list) {
+    const code = String(l).toLowerCase().split("-")[0];
+    if (SUPPORTED_LANGS.includes(code)) return code;
+  }
+  return "en";
+}
+
+// Порядок выбора: ?lang=xx в адресе → сохранённый выбор → язык системы
+function initialLang() {
+  const fromUrl = new URLSearchParams(location.search).get("lang");
+  if (SUPPORTED_LANGS.includes(fromUrl)) return fromUrl;
+  const saved = localStorage.getItem(LANG_KEY);
+  if (SUPPORTED_LANGS.includes(saved)) return saved;
+  return systemLang();
+}
+let lang = initialLang();
+
+// Подгрузка файла с переводами lang/<код>.js (для ru и en не нужна)
+window.TRANSLATIONS = window.TRANSLATIONS || {};
+const langLoading = {};
+function loadLang(code) {
+  if (code === "ru" || code === "en" || window.TRANSLATIONS[code]) return Promise.resolve();
+  if (!langLoading[code]) {
+    langLoading[code] = new Promise(resolve => {
+      const s = document.createElement("script");
+      s.src = `lang/${code}.js`;
+      s.onload = resolve;
+      s.onerror = () => { delete langLoading[code]; resolve(); }; // без файла покажем английский
+      document.head.appendChild(s);
+    });
+  }
+  return langLoading[code];
+}
 
 const t = () => i18n[lang];
-const catName = key => (lang === "en" && categoryNamesEn[key]) || key;
-const textOf = r => (lang === "en" && r.en) || r.text;
-const infoOf = r => (lang === "en" && r.enInfoslide) || r.infoslide || "";
+const catName = key => lang === "ru" ? key : ((categoryNames[lang] || {})[key] || categoryNames.en[key] || key);
+// Английский текст: у русских резолюций он в поле en, у раздела "English" — в text
+const enText = r => r.en || r.text;
+const enInfo = r => r.enInfoslide || (r.en ? "" : r.infoslide) || "";
+function textOf(r) {
+  if (lang === "ru") return r.text;
+  const tr = window.TRANSLATIONS[lang];
+  return (tr && tr.m[r.id]) || enText(r);
+}
+function infoOf(r) {
+  if (lang === "ru") return r.infoslide || "";
+  const tr = window.TRANSLATIONS[lang];
+  return (tr && tr.i[r.id]) || enInfo(r);
+}
 
-// Категории для английской версии: без раздела "English", его резолюции
+// Категории для всех языков, кроме русского: без раздела "English", его резолюции
 // разложены по темам (поле cat), одинаковые формулировки не повторяются
 function buildEnglishCategories() {
   const result = {};
@@ -86,8 +295,8 @@ function buildEnglishCategories() {
   (categories["English"] || []).forEach(r => add(r.cat || "Социальные вопросы", r, r.text));
   return result;
 }
-const categoriesByLang = { ru: categories, en: buildEnglishCategories() };
-const cats = () => categoriesByLang[lang];
+const intlCategories = buildEnglishCategories();
+const cats = () => lang === "ru" ? categories : intlCategories;
 
 // ==== ИКОНКИ ====
 const heartOutline = `<svg viewBox="0 0 27 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M13.5 3.8387C11.0008 0.818298 6.82469 -0.115138 3.69338 2.65065C0.562054 5.41643 0.121207 10.0406 2.58025 13.3118C4.62478 16.0314 10.8122 21.7676 12.8401 23.6241C13.067 23.8318 13.1804 23.9357 13.3128 23.9764C13.4282 24.012 13.5546 24.012 13.6702 23.9764C13.8025 23.9357 13.9158 23.8318 14.1428 23.6241C16.1707 21.7676 22.3581 16.0314 24.4027 13.3118C26.8617 10.0406 26.4746 5.38734 23.2895 2.65065C20.1043 -0.0860429 15.9992 0.818298 13.5 3.8387Z" stroke="#FFCB6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -202,7 +411,7 @@ for (const key in categories) {
 function categoryOf(id) {
   const found = resolutionById.get(id);
   if (!found) return null;
-  if (lang === "en" && found.key === "English") return found.r.cat || "Социальные вопросы";
+  if (lang !== "ru" && found.key === "English") return found.r.cat || "Социальные вопросы";
   return found.key;
 }
 
@@ -566,38 +775,66 @@ function renderLiked() {
 }
 
 // ==== ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА ====
+// Пока это двухпозиционная кнопка: «родной» язык ↔ английский.
+// Родной — текущий (если не английский), иначе последний выбранный, иначе язык системы, иначе русский.
+// Любой язык можно открыть и через адрес: ?lang=es
+const PAIR_KEY = "randomizer-lang-pair";
 const langBtn = document.getElementById("lang-btn");
+
+function pairLang() {
+  if (lang !== "en") return lang;
+  const saved = localStorage.getItem(PAIR_KEY);
+  if (SUPPORTED_LANGS.includes(saved) && saved !== "en") return saved;
+  const sys = systemLang();
+  return sys !== "en" ? sys : "ru";
+}
 
 function applyStaticTexts() {
   document.documentElement.lang = lang;
+  document.documentElement.classList.toggle("rtl", RTL_LANGS.includes(lang));
   document.querySelectorAll("[data-i18n]").forEach(el => {
     el.textContent = t()[el.dataset.i18n];
   });
   greetingEl.textContent = t().greetings[greetingIndex];
-  langBtn.dataset.lang = lang;
-  langBtn.setAttribute("aria-label", t().switchLang);
+  const other = pairLang();
+  langBtn.querySelector("span").textContent = other.toUpperCase();
+  langBtn.dataset.lang = lang === "en" ? "en" : "native";
+  langBtn.setAttribute("aria-label", lang === "en" ? i18n[other].switchTo : i18n.en.switchTo);
 }
 
-langBtn.addEventListener("click", () => {
-  lang = lang === "ru" ? "en" : "ru";
-  localStorage.setItem(LANG_KEY, lang);
+// Перерисовать всё на текущем языке
+function rerenderLang() {
   // выбранной категории может не быть в другом языке (например, "English")
   if (!(currentCategory in cats())) currentCategory = null;
   applyStaticTexts();
   if (currentResolution) displayPick(currentResolution); // та же резолюция, но на другом языке
   const active = document.querySelector(".nav-btn.active");
   if (active && active.dataset.screen !== "main-screen") showScreen(active.dataset.screen);
+}
+
+async function setLang(code) {
+  if (!SUPPORTED_LANGS.includes(code)) return;
+  await loadLang(code);
+  lang = code;
+  localStorage.setItem(LANG_KEY, lang);
+  if (lang !== "en") localStorage.setItem(PAIR_KEY, lang);
+  rerenderLang();
+}
+
+langBtn.addEventListener("click", () => {
+  setLang(lang === "en" ? pairLang() : "en");
 });
 
 // ==== СТАРТ ====
 window.addEventListener("load", () => {
-  setTimeout(() => {
+  const minSplash = new Promise(resolve => setTimeout(resolve, 1200));
+  Promise.all([minSplash, loadLang(lang)]).then(() => {
     splashScreen.classList.add("hidden");
     greetingIndex = Math.floor(Math.random() * t().greetings.length);
     applyStaticTexts();
     showMainResolution();
     showScreen("main-screen");
-  }, 1200);
+  });
 });
 const FX_ZONE = 130;         
 const FX_INSET = 30;         
