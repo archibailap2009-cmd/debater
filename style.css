@@ -662,6 +662,21 @@ html, body {
    Как в Figma (Ellipse 10): 500×150, радиальная заливка FFCB6B
    0% → прозрачно, 50% → 80%, 100% → прозрачно; opacity слоя 65%; сверху виден только край (30px).
    Если мягкость не совпадает — меняй --glow-blur (значение Layer blur из Figma ÷ 2). */
+/* Рамка для подсветки: на всю высоту экрана, включая место под панелью браузера
+   (100lvh), шириной с колонку приложения — чтобы свечение было у самого низа экрана
+   и не вылезало по бокам на широком экране */
+.glow-clip {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(390px, 100%);
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
 .bottom-glow {
   --glow-blur: 6px;
   position: absolute;      /* внутри .app, чтобы на широком экране не вылезало за колонку */

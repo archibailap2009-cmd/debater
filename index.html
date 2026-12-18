@@ -7,12 +7,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
   <div class="app">
-    <div class="bottom-glow"></div>
+    <div class="glow-clip"><div class="bottom-glow"></div></div>
     <button id="settings-btn" aria-haspopup="dialog" aria-controls="settings-sheet"><span id="settings-icon"></span></button>
     <div id="settings-overlay" class="hidden">
       <div id="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title">
@@ -70,7 +70,7 @@
   </div>
 <!-- ?v=… — версия файлов: при каждом обновлении сайта увеличивай число (и APP_VERSION в script.js),
      иначе браузер может взять старый файл из кэша и всё сломается -->
-<script src="resolutions.js?v=4"></script>
-  <script src="script.js?v=4"></script>
+<script src="resolutions.js?v=5"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
