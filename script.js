@@ -5,6 +5,11 @@
 // Поддерживаемые языки. ru и en встроены в resolutions.js, остальные — в lang/*.js
 const SUPPORTED_LANGS = ["ru", "en", "es", "pt", "fr", "hi", "ar", "id"];
 const RTL_LANGS = ["ar"];
+// Названия языков на них самих (для списка в настройках)
+const LANG_NAMES = {
+  ru: "Русский", en: "English", es: "Español", pt: "Português",
+  fr: "Français", hi: "हिन्दी", ar: "العربية", id: "Bahasa Indonesia"
+};
 
 // Множественное число по правилам языка (Intl.PluralRules): forms = { one, few, many, other, ... }
 const pluralRules = {};
@@ -17,6 +22,9 @@ function pluralForm(code, n, forms) {
 // Все надписи интерфейса
 const i18n = {
   ru: {
+    settingsTitle: "Настройки",
+    languageTitle: "Язык",
+    close: "Закрыть",
     greetings: ["Этот раунд будет о...", "Тема этой игры...", "Сегодняшняя резолюция:"],
     categoriesTitle: "Категории:",
     allTitle: "Все резолюции:",
@@ -31,10 +39,12 @@ const i18n = {
     emptyHint: "Нажми на сердечко у резолюции, и она появится здесь",
     infoslide: "Инфослайд",
     like: "Лайк",
-    unlike: "Убрать лайк",
-    switchTo: "Переключить на русский"
+    unlike: "Убрать лайк"
   },
   en: {
+    settingsTitle: "Settings",
+    languageTitle: "Language",
+    close: "Close",
     greetings: ["This round will be about...", "The topic is...", "Today's motion:"],
     categoriesTitle: "Categories:",
     allTitle: "All motions:",
@@ -49,10 +59,12 @@ const i18n = {
     emptyHint: "Tap the heart on a motion and it will appear here",
     infoslide: "Infoslide",
     like: "Like",
-    unlike: "Remove like",
-    switchTo: "Switch to English"
+    unlike: "Remove like"
   },
   es: {
+    settingsTitle: "Ajustes",
+    languageTitle: "Idioma",
+    close: "Cerrar",
     greetings: ["Esta ronda tratará sobre...", "El tema es...", "La moción de hoy:"],
     categoriesTitle: "Categorías:",
     allTitle: "Todas las mociones:",
@@ -67,10 +79,12 @@ const i18n = {
     emptyHint: "Toca el corazón de una moción y aparecerá aquí",
     infoslide: "Infoslide",
     like: "Me gusta",
-    unlike: "Quitar me gusta",
-    switchTo: "Cambiar a español"
+    unlike: "Quitar me gusta"
   },
   pt: {
+    settingsTitle: "Configurações",
+    languageTitle: "Idioma",
+    close: "Fechar",
     greetings: ["Esta rodada será sobre...", "O tema é...", "A moção de hoje:"],
     categoriesTitle: "Categorias:",
     allTitle: "Todas as moções:",
@@ -85,10 +99,12 @@ const i18n = {
     emptyHint: "Toque no coração de uma moção e ela aparecerá aqui",
     infoslide: "Infoslide",
     like: "Curtir",
-    unlike: "Descurtir",
-    switchTo: "Mudar para português"
+    unlike: "Descurtir"
   },
   fr: {
+    settingsTitle: "Réglages",
+    languageTitle: "Langue",
+    close: "Fermer",
     greetings: ["Ce tour portera sur...", "Le sujet est...", "La motion du jour :"],
     categoriesTitle: "Catégories :",
     allTitle: "Toutes les motions :",
@@ -103,10 +119,12 @@ const i18n = {
     emptyHint: "Touchez le cœur d'une motion et elle apparaîtra ici",
     infoslide: "Infoslide",
     like: "J'aime",
-    unlike: "Retirer le j'aime",
-    switchTo: "Passer au français"
+    unlike: "Retirer le j'aime"
   },
   hi: {
+    settingsTitle: "सेटिंग्स",
+    languageTitle: "भाषा",
+    close: "बंद करें",
     greetings: ["यह राउंड इस बारे में होगा...", "विषय है...", "आज का प्रस्ताव:"],
     categoriesTitle: "श्रेणियाँ:",
     allTitle: "सभी प्रस्ताव:",
@@ -121,10 +139,12 @@ const i18n = {
     emptyHint: "किसी प्रस्ताव पर दिल को टैप करें, वह यहाँ दिखाई देगा",
     infoslide: "इन्फ़ोस्लाइड",
     like: "पसंद करें",
-    unlike: "पसंद हटाएँ",
-    switchTo: "हिन्दी में बदलें"
+    unlike: "पसंद हटाएँ"
   },
   ar: {
+    settingsTitle: "الإعدادات",
+    languageTitle: "اللغة",
+    close: "إغلاق",
     greetings: ["ستكون هذه الجولة عن...", "الموضوع هو...", "مذكرة اليوم:"],
     categoriesTitle: "الفئات:",
     allTitle: "جميع المذكرات:",
@@ -139,10 +159,12 @@ const i18n = {
     emptyHint: "اضغط على القلب بجانب أي مذكرة لتظهر هنا",
     infoslide: "الإنفوسلايد",
     like: "إعجاب",
-    unlike: "إزالة الإعجاب",
-    switchTo: "التبديل إلى العربية"
+    unlike: "إزالة الإعجاب"
   },
   id: {
+    settingsTitle: "Pengaturan",
+    languageTitle: "Bahasa",
+    close: "Tutup",
     greetings: ["Ronde ini akan membahas...", "Topiknya adalah...", "Mosi hari ini:"],
     categoriesTitle: "Kategori:",
     allTitle: "Semua mosi:",
@@ -157,8 +179,7 @@ const i18n = {
     emptyHint: "Ketuk ikon hati pada sebuah mosi dan mosi itu akan muncul di sini",
     infoslide: "Infoslide",
     like: "Suka",
-    unlike: "Batal suka",
-    switchTo: "Ganti ke Bahasa Indonesia"
+    unlike: "Batal suka"
   }
 };
 
@@ -321,6 +342,10 @@ const arrowIconSvg = `<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.
 
 // --- иконки для экрана «Все резолюции» ---
 const listIconSvg = `<svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="5" cy="7" r="1.5" fill="currentColor"/><circle cx="5" cy="15" r="1.5" fill="currentColor"/><circle cx="5" cy="23" r="1.5" fill="currentColor"/><path d="M12 7H26M12 15H26M12 23H26" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+
+const gearIconSvg = `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+const closeIconSvg = `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+const checkIconSvg = `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12.5L10 17.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 const chevronSvg = `<svg viewBox="0 0 14 8" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L7 7L13 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
@@ -774,20 +799,77 @@ function renderLiked() {
   });
 }
 
-// ==== ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА ====
-// Пока это двухпозиционная кнопка: «родной» язык ↔ английский.
-// Родной — текущий (если не английский), иначе последний выбранный, иначе язык системы, иначе русский.
+// ==== НАСТРОЙКИ (шестерёнка) ====
+// Панель снизу; пока в ней только язык, потом сюда же добавятся форматы.
 // Любой язык можно открыть и через адрес: ?lang=es
-const PAIR_KEY = "randomizer-lang-pair";
-const langBtn = document.getElementById("lang-btn");
+const settingsBtn = document.getElementById("settings-btn");
+const settingsOverlay = document.getElementById("settings-overlay");
+const settingsClose = document.getElementById("settings-close");
+const langList = document.getElementById("lang-list");
+document.getElementById("settings-icon").innerHTML = gearIconSvg;
+settingsClose.innerHTML = closeIconSvg;
 
-function pairLang() {
-  if (lang !== "en") return lang;
-  const saved = localStorage.getItem(PAIR_KEY);
-  if (SUPPORTED_LANGS.includes(saved) && saved !== "en") return saved;
-  const sys = systemLang();
-  return sys !== "en" ? sys : "ru";
+// Название языка на текущем языке интерфейса («испанский», «Spanish»...), если браузер умеет
+function langNameIn(code, uiLang) {
+  try {
+    const name = new Intl.DisplayNames([uiLang], { type: "language" }).of(code);
+    return name && name !== code ? name.charAt(0).toLocaleUpperCase(uiLang) + name.slice(1) : "";
+  } catch (e) { return ""; }
 }
+
+function renderLangList() {
+  langList.innerHTML = "";
+  SUPPORTED_LANGS.forEach(code => {
+    const btn = document.createElement("button");
+    btn.className = "lang-option" + (code === lang ? " active" : "");
+    btn.setAttribute("role", "radio");
+    btn.setAttribute("aria-checked", String(code === lang));
+    const names = document.createElement("span");
+    names.className = "lang-names";
+    const native = document.createElement("span");
+    native.className = "lang-native";
+    native.lang = code;
+    native.dir = RTL_LANGS.includes(code) ? "rtl" : "ltr";
+    native.textContent = LANG_NAMES[code];
+    names.appendChild(native);
+    const local = langNameIn(code, lang);
+    if (local && local !== LANG_NAMES[code]) {
+      const sub = document.createElement("span");
+      sub.className = "lang-local";
+      sub.textContent = local;
+      names.appendChild(sub);
+    }
+    const mark = document.createElement("span");
+    mark.className = "lang-check";
+    mark.innerHTML = checkIconSvg;
+    btn.append(names, mark);
+    btn.addEventListener("click", () => setLang(code));
+    langList.appendChild(btn);
+  });
+}
+
+function openSettings() {
+  renderLangList();
+  settingsOverlay.classList.remove("hidden");
+  void settingsOverlay.offsetWidth;          // чтобы сработала анимация появления
+  settingsOverlay.classList.add("open");
+  settingsBtn.setAttribute("aria-expanded", "true");
+  const active = langList.querySelector(".lang-option.active");
+  if (active) active.focus({ preventScroll: true });
+}
+
+function closeSettings() {
+  if (settingsOverlay.classList.contains("hidden")) return;
+  settingsOverlay.classList.remove("open");
+  settingsBtn.setAttribute("aria-expanded", "false");
+  setTimeout(() => settingsOverlay.classList.add("hidden"), 250);
+  settingsBtn.focus({ preventScroll: true });
+}
+
+settingsBtn.addEventListener("click", openSettings);
+settingsClose.addEventListener("click", closeSettings);
+settingsOverlay.addEventListener("click", e => { if (e.target === settingsOverlay) closeSettings(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSettings(); });
 
 function applyStaticTexts() {
   document.documentElement.lang = lang;
@@ -796,10 +878,8 @@ function applyStaticTexts() {
     el.textContent = t()[el.dataset.i18n];
   });
   greetingEl.textContent = t().greetings[greetingIndex];
-  const other = pairLang();
-  langBtn.querySelector("span").textContent = other.toUpperCase();
-  langBtn.dataset.lang = lang === "en" ? "en" : "native";
-  langBtn.setAttribute("aria-label", lang === "en" ? i18n[other].switchTo : i18n.en.switchTo);
+  settingsBtn.setAttribute("aria-label", t().settingsTitle);
+  settingsClose.setAttribute("aria-label", t().close);
 }
 
 // Перерисовать всё на текущем языке
@@ -810,20 +890,18 @@ function rerenderLang() {
   if (currentResolution) displayPick(currentResolution); // та же резолюция, но на другом языке
   const active = document.querySelector(".nav-btn.active");
   if (active && active.dataset.screen !== "main-screen") showScreen(active.dataset.screen);
+  if (!settingsOverlay.classList.contains("hidden")) renderLangList();
 }
 
 async function setLang(code) {
-  if (!SUPPORTED_LANGS.includes(code)) return;
+  if (!SUPPORTED_LANGS.includes(code) || code === lang) return;
   await loadLang(code);
   lang = code;
   localStorage.setItem(LANG_KEY, lang);
-  if (lang !== "en") localStorage.setItem(PAIR_KEY, lang);
   rerenderLang();
+  const active = langList.querySelector(".lang-option.active");
+  if (active) active.focus({ preventScroll: true });
 }
-
-langBtn.addEventListener("click", () => {
-  setLang(lang === "en" ? pairLang() : "en");
-});
 
 // ==== СТАРТ ====
 window.addEventListener("load", () => {

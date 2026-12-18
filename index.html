@@ -13,7 +13,18 @@
 
   <div class="app">
     <div class="bottom-glow"></div>
-    <button id="lang-btn" data-lang="ru" aria-label="Switch to English"><span>RU</span><span>EN</span></button>
+    <button id="settings-btn" aria-haspopup="dialog" aria-controls="settings-sheet"><span id="settings-icon"></span></button>
+    <div id="settings-overlay" class="hidden">
+      <div id="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <h2 id="settings-title" data-i18n="settingsTitle">Настройки</h2>
+          <button class="sheet-close" id="settings-close"></button>
+        </div>
+        <p class="sheet-section" id="lang-section-title" data-i18n="languageTitle">Язык</p>
+        <div id="lang-list" role="radiogroup" aria-labelledby="lang-section-title"></div>
+      </div>
+    </div>
     <div id="splash-screen">
       <div class="cube"></div>
     </div>
