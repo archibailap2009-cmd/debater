@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -68,7 +68,9 @@
       <button class="nav-btn" data-screen="liked-screen"><span class="nav-icon-heart"></span></button>
     </div>
   </div>
-<script src="resolutions.js"></script>
-  <script src="script.js"></script>
+<!-- ?v=… — версия файлов: при каждом обновлении сайта увеличивай число (и APP_VERSION в script.js),
+     иначе браузер может взять старый файл из кэша и всё сломается -->
+<script src="resolutions.js?v=3"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
