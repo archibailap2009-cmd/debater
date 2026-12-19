@@ -9,7 +9,7 @@
 //   ANTHROPIC_API_KEY        — ключ API, обязателен. Живёт только здесь, в браузер не попадает.
 //   MODEL                    — модель, по умолчанию claude-opus-5-5 (дешевле: claude-haiku-5-5).
 //   ALLOWED_ORIGINS          — с каких сайтов можно звать сервер, через запятую.
-//   PER_IP_DAILY             — генераций в сутки на один IP (по умолчанию 20).
+//   PER_IP_DAILY             — генераций в сутки на один IP (по умолчанию 3).
 //   GLOBAL_DAILY             — генераций в сутки на всех (по умолчанию 500). Это потолок расходов.
 //   UPSTASH_REDIS_REST_URL,
 //   UPSTASH_REDIS_REST_TOKEN — необязательно, но лучше задать: тогда лимиты общие для всех
@@ -20,7 +20,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const MODEL = process.env.MODEL || "claude-opus-5-5";
-const PER_IP_DAILY = Number(process.env.PER_IP_DAILY || 20);
+const PER_IP_DAILY = Number(process.env.PER_IP_DAILY || 3);
 const GLOBAL_DAILY = Number(process.env.GLOBAL_DAILY || 500);
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS ||
   "https://archibailap2009-cmd.github.io,http://localhost:3000,http://127.0.0.1:8765")

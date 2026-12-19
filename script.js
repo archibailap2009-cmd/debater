@@ -5,7 +5,7 @@
 // Поддерживаемые языки. en встроен в motions.js, остальные — в lang/*.js
 const SUPPORTED_LANGS = ["ru", "en", "de", "es", "pt", "fr", "hi", "ar", "id"];
 const RTL_LANGS = ["ar"];
-const APP_VERSION = 11; // то же число, что ?v=… в index.html
+const APP_VERSION = 12; // то же число, что ?v=… в index.html
 // Названия языков на них самих (для списка в настройках)
 const LANG_NAMES = {
   ru: "Русский", en: "English", de: "Deutsch", es: "Español", pt: "Português",
@@ -943,7 +943,7 @@ function renderLiked() {
 // Если сайт открыт с Vercel — сервер на том же адресе. Если с GitHub Pages — впиши адрес
 // проекта Vercel в AI_SERVER (например "https://debater.vercel.app").
 // Сервер недоступен или лимит кончился — берём резолюцию из базы и честно пишем об этом.
-const AI_SERVER = "";
+const AI_SERVER = "https://debater-mocha.vercel.app";
 const AI_ENDPOINT = AI_SERVER
   ? AI_SERVER.replace(/\/$/, "") + "/api/generate"
   : (/github\.io$/.test(location.hostname) || location.protocol === "file:" ? "" : "/api/generate");
