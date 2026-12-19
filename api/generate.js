@@ -1,4 +1,4 @@
-// Сервер ИИ-генерации резолюций для Debatly (Vercel Function).
+// Сервер ИИ-генерации резолюций для Debavly (Vercel Function).
 //
 // POST /api/generate  { cats: ["politics", ...], lang: "ru", avoid?: ["...", ...] }
 //   → 200 { text, info, cat }
