@@ -5,7 +5,7 @@
 // Поддерживаемые языки. en встроен в motions.js, остальные — в lang/*.js
 const SUPPORTED_LANGS = ["ru", "en", "de", "es", "pt", "fr", "hi", "ar", "id"];
 const RTL_LANGS = ["ar"];
-const APP_VERSION = 14; // то же число, что ?v=… в index.html
+const APP_VERSION = 15; // то же число, что ?v=… в index.html
 // Названия языков на них самих (для списка в настройках)
 const LANG_NAMES = {
   ru: "Русский", en: "English", de: "Deutsch", es: "Español", pt: "Português",
@@ -515,8 +515,21 @@ function toast(text) {
 }
 function copyText(text) {
   const done = () => toast(t().copied);
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done);
-  else done();
+  // старый способ — для браузеров и WebView без Clipboard API (часть Android, http-адреса)
+  const legacy = () => {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;pointer-events:none";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    ta.remove();
+    done();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done, legacy);
+  } else legacy();
 }
 
 const categoryOf = id => { const r = resolutionById.get(id); return r ? r.cat : null; };
@@ -943,7 +956,7 @@ function renderLiked() {
 // Если сайт открыт с Vercel — сервер на том же адресе. Если с GitHub Pages — впиши адрес
 // проекта Vercel в AI_SERVER (например "https://debavly.vercel.app").
 // Сервер недоступен или лимит кончился — берём резолюцию из базы и честно пишем об этом.
-const AI_SERVER = "https://debater-mocha.vercel.app";
+const AI_SERVER = "https://debavly.vercel.app";
 const AI_ENDPOINT = AI_SERVER
   ? AI_SERVER.replace(/\/$/, "") + "/api/generate"
   : (/github\.io$/.test(location.hostname) || location.protocol === "file:" ? "" : "/api/generate");
@@ -1307,9 +1320,15 @@ settingsBtn.addEventListener("click", openSettings);
 settingsClose.addEventListener("click", closeSettings);
 settingsOverlay.addEventListener("click", e => { if (e.target === settingsOverlay) closeSettings(); });
 document.addEventListener("keydown", e => {
-  if (e.key !== "Escape") return;
-  closeSettings();
-  closeRefine();
+  if (e.key === "Escape") { closeSettings(); closeRefine(); return; }
+  // горячие клавиши на ноутбуке: пробел / → — новая резолюция, L — лайк (только на экране рандома)
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const sheetOpen = !settingsOverlay.classList.contains("hidden") || !refineOverlay.classList.contains("hidden");
+  const onMain = !$("main-screen").classList.contains("hidden");
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName);
+  if (sheetOpen || !onMain || typing || !currentResolution) return;
+  if (e.key === " " || e.key === "ArrowRight") { e.preventDefault(); showMainResolution(); }
+  else if (e.key === "l" || e.key === "L" || e.key === "д" || e.key === "Д") { if (toggleLike(currentResolution.id)) pop(likeIcon); }
 });
 
 function applyStaticTexts() {

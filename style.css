@@ -243,6 +243,8 @@ button { font-family: inherit; color: inherit; }
   padding: 20px 22px 22px;
   border-radius: 26px;
   border: 1px solid var(--border);
+  /* запасной фон для браузеров без color-mix (старые Android) */
+  background: linear-gradient(180deg, rgba(42, 40, 84, 0.7), rgba(22, 21, 40, 0.75));
   background:
     radial-gradient(120% 60% at 0% 0%, color-mix(in srgb, var(--c, #7563FF) 16%, transparent), transparent 60%),
     linear-gradient(180deg, rgba(42, 40, 84, 0.7), rgba(22, 21, 40, 0.75));
@@ -587,6 +589,8 @@ button { font-family: inherit; color: inherit; }
 .chip .cat-ic svg { width: 13px; height: 13px; }
 .chip[aria-pressed="true"] {
   color: #fff;
+  border-color: var(--c);                       /* запасной вариант без color-mix */
+  background: rgba(255, 255, 255, 0.09);
   border-color: color-mix(in srgb, var(--c) 80%, transparent);
   background: color-mix(in srgb, var(--c) 13%, transparent);
 }
@@ -925,3 +929,137 @@ button:focus-visible { outline: 2px solid #A99DFF; outline-offset: 2px; }
 }
 .ai-tag svg { width: 15px; height: 15px; }
 .rtl .ai-result .ai-info { direction: rtl; }
+
+/* =====================================================================
+   АДАПТИВНОСТЬ: телефоны (базовые стили выше), планшеты, ноутбуки
+   ===================================================================== */
+
+/* карточки категорий в браузерах без aspect-ratio (очень старые Android) */
+@supports not (aspect-ratio: 1 / 1) {
+  .category-card { min-height: 150px; }
+}
+
+/* --- телефон боком и любые низкие окна: заголовок и плашка в одну строку, карточка ужимается --- */
+@media (max-height: 520px) {
+  :root { --top: calc(env(safe-area-inset-top, 0px) + 12px); --nav-h: 54px; --nav-bottom: max(8px, env(safe-area-inset-bottom, 0px)); --nav-space: calc(var(--nav-h) + var(--nav-bottom) + 10px); }
+  .app { max-width: 760px; }
+  .screen-head h2 { font-size: 22px; }
+  .screen-head { margin-bottom: 10px; }
+  .nav-highlight { width: 46px; height: 46px; }
+  .nav-btn { height: 46px; }
+  #bottom-nav { left: 50%; right: auto; width: min(420px, calc(100% - 2 * var(--side))); transform: translateX(-50%); }
+  #settings-btn { width: 36px; height: 36px; }
+  #main-screen {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: center;
+  }
+  #main-screen .screen-head { grid-column: 1; margin-bottom: 8px; }
+  #main-screen .refine-pill { grid-column: 2; grid-row: 1; margin: 0 48px 8px 0; align-self: center; }
+  .resolution-card { grid-column: 1 / -1; align-self: stretch; padding: 12px 18px 14px; border-radius: 22px; }
+  .card-top { min-height: 28px; }
+  .card-body { margin: 6px -6px; }
+  .card-text { padding: 6px 0; }
+  .circle-btn { width: 40px; height: 40px; }
+  #main-resolution, #main-resolution.s-short { font-size: 21px; }
+  #main-resolution.s-long, #main-resolution.s-xlong { font-size: 17px; }
+}
+
+/* --- планшеты и ноутбуки --- */
+@media (min-width: 700px) and (min-height: 521px) {
+  :root {
+    --side: clamp(28px, 5vw, 64px);
+    --top: calc(env(safe-area-inset-top, 0px) + 56px);
+    --nav-bottom: max(24px, env(safe-area-inset-bottom, 0px));
+    --col: 720px;              /* ширина колонки контента */
+  }
+  .app { max-width: none; }
+
+  /* контент — колонка по центру; ширина зависит от экрана */
+  .screen {
+    padding-left: max(var(--side), calc((100% - var(--col)) / 2));
+    padding-right: max(var(--side), calc((100% - var(--col)) / 2));
+  }
+  .list-screen .scroller {
+    margin-left: calc(-1 * max(var(--side), calc((100vw - var(--col)) / 2)));
+    margin-right: calc(-1 * max(var(--side), calc((100vw - var(--col)) / 2)));
+    padding-left: max(var(--side), calc((100vw - var(--col)) / 2));
+    padding-right: max(var(--side), calc((100vw - var(--col)) / 2));
+  }
+  #categories-screen { --col: 1040px; }
+  #liked-screen { --col: 1040px; }
+  #main-screen { --col: 680px; }
+  .ai-scroll {
+    padding-left: max(var(--side), calc((100% - var(--col)) / 2));
+    padding-right: max(var(--side), calc((100% - var(--col)) / 2));
+  }
+
+  .screen-head h2 { font-size: 38px; }
+  .screen-head { margin-bottom: 26px; padding-right: 0; }
+
+  /* шестерёнка — у правого края колонки, а не у края экрана */
+  #settings-btn { right: max(var(--side), calc((100% - 1040px) / 2)); top: calc(var(--top) - 1px); }
+  #main-screen .screen-head, #ai-screen .screen-head, #all-screen .screen-head { padding-right: 56px; }
+
+  /* главный экран: карточка пропорциональная, а не во весь экран */
+  .resolution-card { max-height: 760px; padding: 28px 32px 30px; }
+  #main-resolution { font-size: 32px; }
+  #main-resolution.s-short { font-size: 38px; }
+  #main-resolution.s-long { font-size: 27px; }
+  #main-resolution.s-xlong { font-size: 23px; }
+  .info-slide-text { font-size: 16px; }
+  .circle-btn { width: 50px; height: 50px; }
+  .circle-btn svg { width: 21px; height: 21px; }
+
+  /* категории: столько колонок, сколько влезает */
+  #category-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; }
+  .cc-name { font-size: 19px; }
+
+  /* лайкнутые: две колонки */
+  #liked-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-content: start; align-items: start; }
+  #liked-list .liked-item { margin-bottom: 0; }
+  #liked-list .empty-state { grid-column: 1 / -1; }
+
+  /* нижняя панель — компактная, по центру */
+  #bottom-nav { left: 50%; right: auto; width: 420px; transform: translateX(-50%); }
+
+  /* панели — окно по центру, а не снизу */
+  .sheet-overlay { align-items: center; justify-content: center; padding: 24px; }
+  .sheet {
+    width: min(560px, 100%);
+    max-height: min(80vh, 760px);
+    border-radius: 28px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 28px;
+    transform: translateY(24px) scale(0.97);
+    opacity: 0;
+    transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.22s ease;
+  }
+  .sheet-overlay.open .sheet { transform: none; opacity: 1; }
+  .sheet-handle { display: none; }
+
+  .toast { bottom: calc(var(--nav-space) + 12px); }
+}
+
+/* --- широкие экраны ноутбуков: лайкнутые в три колонки --- */
+@media (min-width: 1200px) and (min-height: 521px) {
+  #liked-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* --- мышка: подсветка при наведении (на тачскринах не нужна, чтобы не «залипала») --- */
+@media (hover: hover) and (pointer: fine) {
+  .category-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .category-card:hover { transform: translateY(-3px); box-shadow: 0 18px 36px -14px var(--sh, rgba(0, 0, 0, 0.6)); }
+  .acc-head:hover { background: rgba(255, 255, 255, 0.03); }
+  .chip:hover { background: var(--surface-2); }
+  .circle-btn:not(.accent):hover, #settings-btn:hover, .sheet-close:hover { background: rgba(255, 255, 255, 0.12); }
+  .circle-btn.accent:hover, .big-btn:hover { filter: brightness(1.08); }
+  .nav-btn:not(.active):hover { color: #D2D2E4; }
+  .pill-btn:hover, .lang-option:hover, .refine-pill:hover { background: var(--surface-2); }
+  .heart-btn:hover { color: #fff; }
+  .heart-btn.on:hover { color: var(--red); }
+  .acc-more:hover { background: rgba(117, 99, 255, 0.08); }
+  .info-toggle:hover { color: #D4CEFF; }
+}
