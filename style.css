@@ -909,3 +909,19 @@ button:focus-visible { outline: 2px solid #A99DFF; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* ===== ИИ: инфослайд к сгенерированной резолюции, пометка ИИ в «Моих резолюциях» ===== */
+.ai-result .ai-info { margin-top: 10px; font-size: 13.5px; line-height: 1.5; font-weight: 400; color: var(--muted); }
+.liked-tags { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.liked-body .liked-tags .cat-chip { margin-top: 0; }
+.ai-tag {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: rgba(117, 99, 255, 0.18);
+  color: #C9C2FF;
+}
+.ai-tag svg { width: 15px; height: 15px; }
+.rtl .ai-result .ai-info { direction: rtl; }
