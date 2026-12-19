@@ -1,0 +1,60 @@
+You are helping build a database of debate motions for an international debating app.
+
+Find 110 REAL debate motions for the category "health" (health, medicine, drugs and addiction, public health, healthcare systems, medical ethics).
+Use real motions from debating tournaments and motion archives (WUDC, EUDC, WSDC, Australs, regional and
+school tournaments, Karl Popper leagues, NSDA Public Forum / Lincoln-Douglas topics, motion databases).
+Search the web for them. Prefer real ones; if you must write some yourself, make them indistinguishable
+in style from real tournament motions.
+
+Format mix:
+- about 65% "parl" — British Parliamentary style ("This House would / believes that / regrets / supports / opposes / prefers ...")
+- about 15% World Schools style, suitable for high-school debaters (also "This House ...") — mark these "f": ["wsdc", "parl"]
+- about 10% "kp" — Karl Popper style: a short plain statement, e.g. "Freedom is more important than security."
+- about 5% "pf" — Public Forum style, starting with "Resolved: "
+- about 5% "ld" — Lincoln-Douglas value resolutions, starting with "Resolved: " (usually with "ought to")
+
+Rules:
+- English only, one motion per item, no numbering, no tournament names or years.
+- No duplicates or near-duplicates of each other or of the existing motions listed below.
+- Spread topics widely inside the category; avoid many variations of the same idea.
+- Add an infoslide ("info", 1–3 sentences) only when the motion cannot be understood without one, otherwise "".
+
+Output ONLY a JSON array, no commentary, at most 60 items per answer. When I write "continue", give the next
+batch (again only a JSON array) until you reach 110. Format:
+[
+  {"cat": "health", "f": ["parl"], "en": "This House would ...", "info": ""},
+  {"cat": "health", "f": ["wsdc", "parl"], "en": "This House believes that ...", "info": ""},
+  {"cat": "health", "f": ["kp"], "en": "Statement ...", "info": ""}
+]
+
+Existing motions in this category (do not repeat them):
+- This House would decriminalise the use of all drugs.
+- This House would legalise the sale of recreational drugs by state institutions.
+- This House believes that the state should provide free heroin to people with severe addiction.
+- This House believes that drug addiction should be treated exclusively as a medical issue.
+- This House regrets the war on drugs.
+- This House believes that drug use should be socially acceptable.
+- This House would legalise drug use by minors under the supervision of medical professionals.
+- This House believes that pharmaceutical companies should have the right to develop recreational drugs.
+- This House supports the legalisation of psychedelics.
+- This House believes that states should direct more resources towards treating addiction than towards fighting drug suppliers.
+- This House would ban developed countries from recruiting doctors from developing countries.
+- This House would ban private health insurance companies.
+- This House would abolish patent protection for pharmaceutical drugs.
+- This House believes that the state should fund research into extending human life.
+- This House would ban parents from spending more than a set absolute amount per child on non-emergency, non-medical expenses.
+- This House opposes the popularisation of therapy speak.
+- This House would pay morbidly obese people to lose weight.
+- This House would legalize all recreational drugs.
+- This House would allow the use of academic performance-enhancing drugs in university.
+- This House would ban cosmetic surgery for people under 18.
+- This House would raise the minimum age for buying alcohol to 21.
+- This House would ban the sale of energy drinks to minors.
+- This House would ban e-cigarettes and vapes.
+- This House would permanently ban the sale of tobacco to anyone born after 2010.
+- This House would introduce a sugar tax.
+- This House would make vaccination compulsory for children.
+- This House believes that teenagers should be able to make medical decisions without parental consent.
+- Resolved: The United States should implement a single-payer universal healthcare system.
+- Resolved: A just government ought to provide health care to its citizens.
+- Resolved: Adolescents ought to have the right to make autonomous medical choices.

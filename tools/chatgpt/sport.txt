@@ -1,0 +1,45 @@
+You are helping build a database of debate motions for an international debating app.
+
+Find 125 REAL debate motions for the category "sport" (sport, athletes, sporting events, esports, doping, sports governance, fans).
+Use real motions from debating tournaments and motion archives (WUDC, EUDC, WSDC, Australs, regional and
+school tournaments, Karl Popper leagues, NSDA Public Forum / Lincoln-Douglas topics, motion databases).
+Search the web for them. Prefer real ones; if you must write some yourself, make them indistinguishable
+in style from real tournament motions.
+
+Format mix:
+- about 65% "parl" — British Parliamentary style ("This House would / believes that / regrets / supports / opposes / prefers ...")
+- about 15% World Schools style, suitable for high-school debaters (also "This House ...") — mark these "f": ["wsdc", "parl"]
+- about 10% "kp" — Karl Popper style: a short plain statement, e.g. "Freedom is more important than security."
+- about 5% "pf" — Public Forum style, starting with "Resolved: "
+- about 5% "ld" — Lincoln-Douglas value resolutions, starting with "Resolved: " (usually with "ought to")
+
+Rules:
+- English only, one motion per item, no numbering, no tournament names or years.
+- No duplicates or near-duplicates of each other or of the existing motions listed below.
+- Spread topics widely inside the category; avoid many variations of the same idea.
+- Add an infoslide ("info", 1–3 sentences) only when the motion cannot be understood without one, otherwise "".
+
+Output ONLY a JSON array, no commentary, at most 60 items per answer. When I write "continue", give the next
+batch (again only a JSON array) until you reach 125. Format:
+[
+  {"cat": "sport", "f": ["parl"], "en": "This House would ...", "info": ""},
+  {"cat": "sport", "f": ["wsdc", "parl"], "en": "This House believes that ...", "info": ""},
+  {"cat": "sport", "f": ["kp"], "en": "Statement ...", "info": ""}
+]
+
+Existing motions in this category (do not repeat them):
+- This House would grant citizenship to foreign athletes to improve national sports teams.
+- This House prefers the franchise model to the qualification model for esports leagues.
+- This House believes that Europe's smaller national football leagues should merge into regional leagues, such as a Benelux, Yugoslav or Scandinavian league.
+- This House would allow performance-enhancing drugs in sports.
+- This House would ban sports betting.
+- This House would ban boxing.
+- This House would hold the Olympic Games in one permanent location.
+- This House would ban heading the ball in youth football.
+- This House would include esports in the Olympic Games.
+- This House would require equal prize money in men's and women's sport.
+- This House would ban countries with poor human rights records from hosting major sporting events.
+- This House would ban children under 14 from professional competitions.
+- The Olympic Games have lost their meaning.
+- Professional sport does more harm than good to society.
+- Resolved: College athletes in the United States should be paid a salary.

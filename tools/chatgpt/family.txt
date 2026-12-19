@@ -1,0 +1,60 @@
+You are helping build a database of debate motions for an international debating app.
+
+Find 110 REAL debate motions for the category "family" (family, parenting, children, romantic relationships, marriage, friendship, ageing).
+Use real motions from debating tournaments and motion archives (WUDC, EUDC, WSDC, Australs, regional and
+school tournaments, Karl Popper leagues, NSDA Public Forum / Lincoln-Douglas topics, motion databases).
+Search the web for them. Prefer real ones; if you must write some yourself, make them indistinguishable
+in style from real tournament motions.
+
+Format mix:
+- about 65% "parl" — British Parliamentary style ("This House would / believes that / regrets / supports / opposes / prefers ...")
+- about 15% World Schools style, suitable for high-school debaters (also "This House ...") — mark these "f": ["wsdc", "parl"]
+- about 10% "kp" — Karl Popper style: a short plain statement, e.g. "Freedom is more important than security."
+- about 5% "pf" — Public Forum style, starting with "Resolved: "
+- about 5% "ld" — Lincoln-Douglas value resolutions, starting with "Resolved: " (usually with "ought to")
+
+Rules:
+- English only, one motion per item, no numbering, no tournament names or years.
+- No duplicates or near-duplicates of each other or of the existing motions listed below.
+- Spread topics widely inside the category; avoid many variations of the same idea.
+- Add an infoslide ("info", 1–3 sentences) only when the motion cannot be understood without one, otherwise "".
+
+Output ONLY a JSON array, no commentary, at most 60 items per answer. When I write "continue", give the next
+batch (again only a JSON array) until you reach 110. Format:
+[
+  {"cat": "family", "f": ["parl"], "en": "This House would ...", "info": ""},
+  {"cat": "family", "f": ["wsdc", "parl"], "en": "This House believes that ...", "info": ""},
+  {"cat": "family", "f": ["kp"], "en": "Statement ...", "info": ""}
+]
+
+Existing motions in this category (do not repeat them):
+- This House regrets the normalisation of long-distance relationships.
+- This House prefers a world in which people never marry to a world in which marriage is the dominant form of long-term relationship.
+- This House believes that parents should have the right to choose romantic partners for their adult children.
+- This House believes that society should condemn people who enter relationships with partners significantly richer or poorer than themselves.
+- This House regrets the spread of dating apps.
+- This House believes that romantic partners should have the right to demand full financial transparency from each other.
+- This House prefers a world in which people can experience romantic love only once in their lives.
+- This House believes that adult children should have the right to interfere in their parents' romantic relationships.
+- This House regrets the cultural norm that people should strive to find their 'soulmate'.
+- This House prefers a world in which people can only enter monogamous relationships.
+- This House regrets the increased accessibility of producing and consuming internet pornography.
+- This House regrets the narrative that dying for romantic love is justified.
+- This House supports the spread of the 'staying in' trend.
+- This House opposes the stigma against laziness.
+- This House opposes the pressure on people to focus on building a career at the expense of starting a family.
+- This House regrets the romanticisation of leaving a legacy.
+- This House regrets the spread of the narrative that people should not enter romantic relationships unless they expect them to be long-term.
+- This House prefers a world in which all future humans are born Gethenian.
+- This House prefers a world in which parents adopt an authoritarian rather than an egalitarian parenting style.
+- This House supports filial responsibility laws.
+- This House believes in romantic love.
+- This House believes marriage is an outdated concept.
+- This House would allow sex work to be fully legalised and regulated.
+- This House would eliminate age restrictions for marriage.
+- This House would legalise polygamous marriage.
+- This House supports the normalisation of open relationships.
+- This House would ban parents from using corporal punishment on their children.
+- This House would require people to obtain a licence before becoming parents.
+- This House would allow children to legally divorce their parents.
+- Family is more important than career.

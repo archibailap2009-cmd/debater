@@ -1,0 +1,54 @@
+You are helping build a database of debate motions for an international debating app.
+
+Find 116 REAL debate motions for the category "gender" (gender, feminism, women's rights, masculinity, gender roles).
+Use real motions from debating tournaments and motion archives (WUDC, EUDC, WSDC, Australs, regional and
+school tournaments, Karl Popper leagues, NSDA Public Forum / Lincoln-Douglas topics, motion databases).
+Search the web for them. Prefer real ones; if you must write some yourself, make them indistinguishable
+in style from real tournament motions.
+
+Format mix:
+- about 65% "parl" — British Parliamentary style ("This House would / believes that / regrets / supports / opposes / prefers ...")
+- about 15% World Schools style, suitable for high-school debaters (also "This House ...") — mark these "f": ["wsdc", "parl"]
+- about 10% "kp" — Karl Popper style: a short plain statement, e.g. "Freedom is more important than security."
+- about 5% "pf" — Public Forum style, starting with "Resolved: "
+- about 5% "ld" — Lincoln-Douglas value resolutions, starting with "Resolved: " (usually with "ought to")
+
+Rules:
+- English only, one motion per item, no numbering, no tournament names or years.
+- No duplicates or near-duplicates of each other or of the existing motions listed below.
+- Spread topics widely inside the category; avoid many variations of the same idea.
+- Add an infoslide ("info", 1–3 sentences) only when the motion cannot be understood without one, otherwise "".
+
+Output ONLY a JSON array, no commentary, at most 60 items per answer. When I write "continue", give the next
+batch (again only a JSON array) until you reach 116. Format:
+[
+  {"cat": "gender", "f": ["parl"], "en": "This House would ...", "info": ""},
+  {"cat": "gender", "f": ["wsdc", "parl"], "en": "This House believes that ...", "info": ""},
+  {"cat": "gender", "f": ["kp"], "en": "Statement ...", "info": ""}
+]
+
+Existing motions in this category (do not repeat them):
+- This House regrets the normalisation of 'girlboss' culture.
+- This House believes that the feminist movement should abandon the idea of individual empowerment of women in favour of collective liberation.
+- This House believes that feminist movements should support the decriminalisation of sex work.
+- This House regrets the popularisation of the idea of 'feminine energy'.
+- This House believes that the feminist movement should pay more attention to men who suffer from patriarchal norms.
+- This House believes that feminists should oppose women's participation in the military.
+- This House prefers a feminist movement focused on economic equality to one focused on the representation of women.
+- This House believes that the feminist movement should stop using individual stories of sexual violence as a primary tool of mobilisation.
+- This House regrets the commercialisation of International Women's Day.
+- This House believes that the feminist movement should oppose the institution of beauty.
+- This House believes that the feminist movement should reject the idealisation of motherhood.
+- This House supports feminist campaigns that celebrate the contributions of men.
+- This House believes that feminists should criticise women's decisions that they see as reinforcing patriarchal norms, even if the women themselves consider those decisions their own choice.
+- This House believes that feminists in developing countries should break away from mainstream feminism.
+- This House would ban the use in schools of literature that reinforces traditional gender roles.
+- This House prefers mainstream K-dramas that promote the ideas of the 4B movement to ones that portray imperfect marriages as relationships that can be saved.
+- This House supports the #MeToo movement shifting from sharing victims' personal experiences to holding public figures accountable through call-out culture.
+- This House supports quotas for women at parliamentary elections.
+- This House believes women should get an equal position in war with men.
+- This House believes the feminist movement should actively support sex workers' rights.
+- This House would legalise commercial surrogacy.
+- This House would publicly fund egg freezing.
+- This House would introduce mandatory paternity leave.
+- Resolved: The state ought to guarantee universal childcare.

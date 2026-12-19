@@ -1,0 +1,51 @@
+You are helping build a database of debate motions for an international debating app.
+
+Find 119 REAL debate motions for the category "society" (society, minorities, race, class, immigration and integration, social norms and movements, housing, cities).
+Use real motions from debating tournaments and motion archives (WUDC, EUDC, WSDC, Australs, regional and
+school tournaments, Karl Popper leagues, NSDA Public Forum / Lincoln-Douglas topics, motion databases).
+Search the web for them. Prefer real ones; if you must write some yourself, make them indistinguishable
+in style from real tournament motions.
+
+Format mix:
+- about 65% "parl" — British Parliamentary style ("This House would / believes that / regrets / supports / opposes / prefers ...")
+- about 15% World Schools style, suitable for high-school debaters (also "This House ...") — mark these "f": ["wsdc", "parl"]
+- about 10% "kp" — Karl Popper style: a short plain statement, e.g. "Freedom is more important than security."
+- about 5% "pf" — Public Forum style, starting with "Resolved: "
+- about 5% "ld" — Lincoln-Douglas value resolutions, starting with "Resolved: " (usually with "ought to")
+
+Rules:
+- English only, one motion per item, no numbering, no tournament names or years.
+- No duplicates or near-duplicates of each other or of the existing motions listed below.
+- Spread topics widely inside the category; avoid many variations of the same idea.
+- Add an infoslide ("info", 1–3 sentences) only when the motion cannot be understood without one, otherwise "".
+
+Output ONLY a JSON array, no commentary, at most 60 items per answer. When I write "continue", give the next
+batch (again only a JSON array) until you reach 119. Format:
+[
+  {"cat": "society", "f": ["parl"], "en": "This House would ...", "info": ""},
+  {"cat": "society", "f": ["wsdc", "parl"], "en": "This House believes that ...", "info": ""},
+  {"cat": "society", "f": ["kp"], "en": "Statement ...", "info": ""}
+]
+
+Existing motions in this category (do not repeat them):
+- This House believes that ethnic minority parents should teach their children code-switching.
+- This House would ban all beauty pageants.
+- This House supports property destruction as a form of protest against gentrification.
+- This House would legalise squatting.
+- This House supports mass squatters' movements in places experiencing a housing crisis.
+- This House regrets the mass recruitment of Gastarbeiter between 1955 and 1973.
+- This House opposes the norm of preferring the natural to the artificial.
+- This House regrets the growing popularity of pop psychology.
+- This House regrets the debating community's trend of returning to in-person events.
+- This House would authorise nudism on beaches and in public pools.
+- This House regrets billionaires as role models.
+- This House would apologise to Native Americans.
+- This House believes affirmative action to remedy the effects of discrimination is justified.
+- This House regrets the rise of 'looksmaxing'.
+- This House regrets the cult of productivity.
+- This House regrets the popularity of rankings and leaderboards among children.
+- This House would remove monuments to historical figures involved in colonialism and slavery.
+- Traditions hinder progress.
+- Leaders are born, not made.
+- Society should encourage individualism over collectivism.
+- Life in the city is better than life in the countryside.

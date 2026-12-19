@@ -1,0 +1,60 @@
+You are helping build a database of debate motions for an international debating app.
+
+Find 110 REAL debate motions for the category "business" (business, work, labour, companies, corporate behaviour, jobs, wages, unions, start-ups).
+Use real motions from debating tournaments and motion archives (WUDC, EUDC, WSDC, Australs, regional and
+school tournaments, Karl Popper leagues, NSDA Public Forum / Lincoln-Douglas topics, motion databases).
+Search the web for them. Prefer real ones; if you must write some yourself, make them indistinguishable
+in style from real tournament motions.
+
+Format mix:
+- about 65% "parl" — British Parliamentary style ("This House would / believes that / regrets / supports / opposes / prefers ...")
+- about 15% World Schools style, suitable for high-school debaters (also "This House ...") — mark these "f": ["wsdc", "parl"]
+- about 10% "kp" — Karl Popper style: a short plain statement, e.g. "Freedom is more important than security."
+- about 5% "pf" — Public Forum style, starting with "Resolved: "
+- about 5% "ld" — Lincoln-Douglas value resolutions, starting with "Resolved: " (usually with "ought to")
+
+Rules:
+- English only, one motion per item, no numbering, no tournament names or years.
+- No duplicates or near-duplicates of each other or of the existing motions listed below.
+- Spread topics widely inside the category; avoid many variations of the same idea.
+- Add an infoslide ("info", 1–3 sentences) only when the motion cannot be understood without one, otherwise "".
+
+Output ONLY a JSON array, no commentary, at most 60 items per answer. When I write "continue", give the next
+batch (again only a JSON array) until you reach 110. Format:
+[
+  {"cat": "business", "f": ["parl"], "en": "This House would ...", "info": ""},
+  {"cat": "business", "f": ["wsdc", "parl"], "en": "This House believes that ...", "info": ""},
+  {"cat": "business", "f": ["kp"], "en": "Statement ...", "info": ""}
+]
+
+Existing motions in this category (do not repeat them):
+- This House would ban workers in critical public sectors from striking.
+- This House believes that the state should guarantee every citizen a job.
+- This House would ban unpaid internships.
+- This House would introduce a four-day working week without a reduction in pay.
+- This House would abolish tax breaks for corporations.
+- This House believes that the state should subsidise only small businesses.
+- This House would ban companies from laying off workers solely to increase profits.
+- This House believes that the minimum wage should be automatically indexed.
+- This House would ban overtime work.
+- This House believes that all employees should receive a share of their company's profits.
+- This House would cap the pay of executives at public companies.
+- This House regrets the consolidation of the music industry.
+- This House believes that the significant rise of retail investing does more harm than good.
+- This House would abolish the minimum wage.
+- This House would pay housewives and househusbands a living wage.
+- This House believes that the government should compensate people for jobs lost to automation.
+- This House would introduce a four-day working week.
+- This House would break up the big tech companies.
+- This House believes that companies should be responsible for their employees' work-life balance.
+- This House supports the end of work.
+- This House prefers the existence of cooperatives to the dominance of publicly traded companies.
+- This House believes that Western tech companies should actively pursue contracts with the Chinese government and Chinese firms.
+- This House supports Paramount's bid to buy Warner Bros.
+- This House believes that central banks should issue digital currencies.
+- This House would tax robots that replace human workers.
+- This House would ban gambling advertising.
+- This House regrets the normalisation of always-on work culture.
+- Robots and AI will create more jobs than they destroy.
+- Resolved: The right to strike ought to be guaranteed for all workers.
+- Resolved: A just government ought to guarantee a living wage.

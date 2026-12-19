@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -21,6 +21,16 @@
           <h2 id="settings-title" data-i18n="settingsTitle">Настройки</h2>
           <button class="sheet-close" id="settings-close"></button>
         </div>
+        <div class="sheet-row">
+          <p class="sheet-section" id="fmt-section-title" data-i18n="formatsTitle">Форматы</p>
+          <button class="sheet-all" id="fmt-all" data-i18n="selectAll">Все</button>
+        </div>
+        <div id="fmt-list" class="chip-list" role="group" aria-labelledby="fmt-section-title"></div>
+        <div class="sheet-row">
+          <p class="sheet-section" id="cats-section-title" data-i18n="randomCatsTitle">Рандом из категорий</p>
+          <button class="sheet-all" id="cats-all" data-i18n="selectAll">Все</button>
+        </div>
+        <div id="cats-list" class="chip-list" role="group" aria-labelledby="cats-section-title"></div>
         <p class="sheet-section" id="lang-section-title" data-i18n="languageTitle">Язык</p>
         <div id="lang-list" role="radiogroup" aria-labelledby="lang-section-title"></div>
       </div>
@@ -70,7 +80,7 @@
   </div>
 <!-- ?v=… — версия файлов: при каждом обновлении сайта увеличивай число (и APP_VERSION в script.js),
      иначе браузер может взять старый файл из кэша и всё сломается -->
-<script src="resolutions.js?v=6"></script>
-  <script src="script.js?v=6"></script>
+<script src="motions.js?v=8"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>
