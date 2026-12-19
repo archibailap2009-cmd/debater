@@ -1,8 +1,8 @@
 {
-  "name": "debater",
+  "name": "debatly",
   "private": true,
   "type": "module",
-  "description": "Debater: debate motions app (static) + AI generation function for Vercel (api/generate.js)",
+  "description": "Debatly: debate motions app (static) + AI generation function for Vercel (api/generate.js)",
   "engines": { "node": ">=20" },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0"

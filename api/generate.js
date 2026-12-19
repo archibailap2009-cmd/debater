@@ -1,4 +1,4 @@
-// Сервер ИИ-генерации резолюций для Debater (Vercel Function).
+// Сервер ИИ-генерации резолюций для Debatly (Vercel Function).
 //
 // POST /api/generate  { cats: ["politics", ...], lang: "ru", avoid?: ["...", ...] }
 //   → 200 { text, info, cat }
@@ -12,7 +12,7 @@
 //   PER_IP_DAILY             — генераций в сутки на один IP (по умолчанию 3).
 //   GLOBAL_DAILY             — генераций в сутки на всех (по умолчанию 500). Это потолок расходов.
 //   UPSTASH_REDIS_REST_URL,
-//   UPSTASH_REDIS_REST_TOKEN — необязательно, но лучше задать: тогда лимиты общие для всех
+//   UPSTASH_REDIS_REST_TOKEN — (или KV_REST_API_URL / KV_REST_API_TOKEN) необязательно, но лучше задать: тогда лимиты общие для всех
 //                              копий функции. Без них лимиты считаются в памяти одной копии.
 
 import Anthropic from "@anthropic-ai/sdk";
@@ -104,8 +104,9 @@ const memCounters = new Map(); // запасной вариант без Redis: 
 const today = () => new Date().toISOString().slice(0, 10);
 
 async function bump(key) {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  // Upstash, подключённый через Vercel, может назвать переменные по-разному — понимаем оба варианта
+  const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
   if (url && token) {
     const res = await fetch(`${url.replace(/\/$/, "")}/pipeline`, {
       method: "POST",
