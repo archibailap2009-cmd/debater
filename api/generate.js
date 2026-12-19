@@ -103,22 +103,29 @@ const OUTPUT_SCHEMA = {
 const memCounters = new Map(); // запасной вариант без Redis: живёт, пока жива копия функции
 const today = () => new Date().toISOString().slice(0, 10);
 
+let limitStore = "memory";   // где считаются лимиты: "redis" или "memory" (видно в заголовке X-Limit-Store)
 async function bump(key) {
   // Upstash, подключённый через Vercel, может назвать переменные по-разному — понимаем оба варианта
   const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
   if (url && token) {
-    const res = await fetch(`${url.replace(/\/$/, "")}/pipeline`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-      body: JSON.stringify([["INCR", key], ["EXPIRE", key, 90000]])
-    });
-    if (res.ok) {
-      const data = await res.json();
-      return Number(data[0] && data[0].result);
+    try {
+      const res = await fetch(`${url.replace(/\/$/, "")}/pipeline`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify([["INCR", key], ["EXPIRE", key, 90000]])
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const n = Number(data[0] && data[0].result);
+        if (Number.isFinite(n)) { limitStore = "redis"; return n; }
+      }
+      console.error("Upstash error", res.status);
+    } catch (e) {
+      console.error("Upstash unreachable", e.message);
     }
-    console.error("Upstash error", res.status);
   }
+  limitStore = "memory";
   const n = (memCounters.get(key) || 0) + 1;
   memCounters.set(key, n);
   return n;
@@ -167,7 +174,10 @@ export default async function handler(req, res) {
 
   // --- лимиты: сначала на человека, потом общий на день ---
   const day = today();
-  if (await bump(`gen:ip:${clientIp(req)}:${day}`) > PER_IP_DAILY) return res.status(429).json({ error: "limit" });
+  const perIp = await bump(`gen:ip:${clientIp(req)}:${day}`);
+  res.setHeader("X-Limit-Store", limitStore);
+  res.setHeader("X-Limit-Remaining", String(Math.max(0, PER_IP_DAILY - perIp)));
+  if (perIp > PER_IP_DAILY) return res.status(429).json({ error: "limit" });
   if (await bump(`gen:all:${day}`) > GLOBAL_DAILY) return res.status(429).json({ error: "limit" });
 
   const examples = sample(loadBank()[cat] || [], 8);
