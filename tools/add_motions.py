@@ -42,15 +42,30 @@ def norm(text):
     return " ".join(text.split())
 
 
-def parse_batch(path):
-    # Берём каждый объект {...} из файла — неважно, сколько там ответов ChatGPT подряд, с ```json или без
-    raw = Path(path).read_text(encoding="utf-8")
+ALIASES = {"lgbt": "lgbtq", "lgbtq+": "lgbtq", "international": "ir", "morality": "philosophy"}
+
+
+def parse_batch(path, keys):
+    # Берём каждый объект {...} из файла — неважно, сколько там ответов ChatGPT подряд, с ```json или без.
+    # Если файл назван по категории (sport.txt), категория берётся из имени — так чинятся ошибки ChatGPT
+    # вроде {"cat":"kp"],"en":...}, где он потерял категорию и начало списка форматов.
+    stem = Path(path).stem.lower()
+    file_cat = ALIASES.get(stem, stem) if ALIASES.get(stem, stem) in keys else None
     items = []
-    for chunk in re.findall(r"\{[^{}]*\}", raw):
+    for chunk in re.findall(r"\{[^{}]*\}", raw := Path(path).read_text(encoding="utf-8")):
+        fixed = re.sub(r'"cat"\s*:\s*"(\w+)"\s*\]', r'"cat": "?", "f": ["\1"]', chunk)
         try:
-            items.append(json.loads(chunk))
+            item = json.loads(fixed)
         except json.JSONDecodeError:
             print(f"  ! не разобрал кусок в {Path(path).name}: {chunk[:70]}")
+            continue
+        if item.get("cat") in FORMATS:  # ChatGPT записал формат вместо категории
+            item.setdefault("f", [item["cat"]])
+        if file_cat:
+            item["cat"] = file_cat
+        if item.get("f") == ["wsdc"]:
+            item["f"] = ["wsdc", "parl"]
+        items.append(item)
     return items
 
 
@@ -87,7 +102,7 @@ def cmd_add(path, dry):
     seen = [norm(m["en"]) for m in motions]
     next_id = max(m["id"] for m in motions) + 1
     added, skipped, similar = [], [], []
-    batch = [item for f in files for item in parse_batch(f)]
+    batch = [item for f in files for item in parse_batch(f, keys)]
     print(f"Файлов: {len(files)}, резолюций в них: {len(batch)}")
     for item in batch:
         en = " ".join(str(item.get("en", "")).split())

@@ -1,6 +1,6 @@
 You are helping build a database of debate motions for an international debating app.
 
-Find 110 REAL debate motions for the category "business" (business, work, labour, companies, corporate behaviour, jobs, wages, unions, start-ups).
+Find 2 REAL debate motions for the category "business" (business, work, labour, companies, corporate behaviour, jobs, wages, unions, start-ups).
 Use real motions from debating tournaments and motion archives (WUDC, EUDC, WSDC, Australs, regional and
 school tournaments, Karl Popper leagues, NSDA Public Forum / Lincoln-Douglas topics, motion databases).
 Search the web for them. Prefer real ones; if you must write some yourself, make them indistinguishable
@@ -20,7 +20,7 @@ Rules:
 - Add an infoslide ("info", 1–3 sentences) only when the motion cannot be understood without one, otherwise "".
 
 Output ONLY a JSON array, no commentary, at most 60 items per answer. When I write "continue", give the next
-batch (again only a JSON array) until you reach 110. Format:
+batch (again only a JSON array) until you reach 2. Format:
 [
   {"cat": "business", "f": ["parl"], "en": "This House would ...", "info": ""},
   {"cat": "business", "f": ["wsdc", "parl"], "en": "This House believes that ...", "info": ""},
@@ -58,3 +58,111 @@ Existing motions in this category (do not repeat them):
 - Robots and AI will create more jobs than they destroy.
 - Resolved: The right to strike ought to be guaranteed for all workers.
 - Resolved: A just government ought to guarantee a living wage.
+- This House would require companies to disclose the pay ratio between their highest- and lowest-paid employees.
+- This House would give workers board representation in large companies.
+- This House believes that trade unions should be allowed to organise workers across multiple employers in the same industry.
+- This House would make companies legally liable for labour abuses throughout their supply chains.
+- This House would require gig-economy platforms to classify their workers as employees.
+- This House believes that governments should prioritise local businesses in public procurement.
+- This House would prohibit non-compete clauses in employment contracts.
+- This House would require companies to publish the gender pay gap within each job category.
+- This House believes that workers should have a right to disconnect from work communications outside working hours.
+- This House would give employees a right of first refusal to buy a company that is closing or being sold.
+- This House would prohibit employers from using automated systems to make hiring decisions.
+- This House believes that companies should prioritise long-term stability over maximising shareholder returns.
+- This House would make large companies pay for the retraining of workers displaced by restructuring.
+- This House would require firms to disclose their political donations and lobbying activities.
+- This House believes that employers should be allowed to monitor workers' productivity using digital surveillance.
+- This House would ban employers from asking job applicants about their salary history.
+- This House would require companies to provide paid parental leave on equal terms to all parents.
+- This House believes that governments should restrict companies from relocating jobs to countries with lower labour standards.
+- This House would require large companies to reserve a share of senior management roles for workers elected by their colleagues.
+- This House believes that professional licensing requirements should be reduced to make it easier for people to enter the workforce.
+- This House would make employers responsible for providing affordable childcare to their employees.
+- This House regrets the growing use of unpaid trial shifts in hiring.
+- This House would prohibit companies from requiring employees to sign nondisclosure agreements about workplace misconduct.
+- This House believes that governments should favour domestic companies over foreign companies when granting business subsidies.
+- This House would require companies to obtain worker approval before introducing workplace automation.
+- This House believes that workers should be allowed to form unions without employer recognition procedures.
+- This House would prohibit employers from using workers' social media activity in hiring and promotion decisions.
+- This House believes that employee ownership should be the default model for companies created from public research.
+- This House would require companies to offer severance pay to workers made redundant after a merger.
+- This House regrets the rise of unpaid work trials as a standard hiring practice.
+- This House would prohibit employers from requiring workers to disclose their political beliefs.
+- This House believes that governments should support failing companies to preserve jobs.
+- This House would make companies pay a levy for workers who leave because of workplace harassment.
+- This House would require companies to give workers advance notice of changes to their schedules.
+- This House believes that companies should be required to offer apprenticeships to young people.
+- This House would prohibit employers from requiring workers to repay training costs when they leave a job.
+- This House regrets the use of unpaid internships as a path into professional careers.
+- This House would require companies to disclose the environmental and labour impacts of their products.
+- This House believes that workers in the same job should receive the same pay regardless of their employment status.
+- This House would prohibit employers from using personality tests in hiring.
+- This House would require large companies to publish a plan for reducing their reliance on temporary workers.
+- This House believes that governments should favour employee-owned firms when awarding public contracts.
+- This House would make companies financially responsible for the health effects of workplace stress.
+- This House would prohibit employers from requiring workers to sign mandatory arbitration agreements.
+- This House believes that companies should be required to publish the criteria used to set employee bonuses.
+- This House would give workers the right to elect their managers in publicly owned companies.
+- This House would require employers to provide paid sick leave to all workers from their first day of employment.
+- This House believes that governments should guarantee loans to small businesses during economic downturns.
+- This House would make companies responsible for workers' injuries sustained while working from home.
+- This House regrets the decline of long-term employment at a single company.
+- This House would require companies to consult workers before moving their headquarters abroad.
+- This House believes that employers should be allowed to pay workers differently based on individual performance.
+- This House would prohibit companies from using unpaid work as a condition for entry-level employment.
+- This House would require companies to publish the number of temporary and contract workers they employ.
+- This House believes that governments should favour companies that provide stable, full-time employment.
+- This House would require employers to provide workers with a written explanation when they are dismissed.
+- This House would make employers responsible for preventing discrimination against workers with disabilities.
+- This House regrets the practice of using unpaid internships to recruit graduates.
+- This House would choose the job they are passionate about.
+- This House believes that people who want to create change in the world should follow the earn-to-give model rather than work directly to maximize social good.
+- This House regrets the gamification of work in corporations.
+- This House believes that technology is killing our work ethic.
+- This House believes that SAG-AFTRA should prioritise obtaining concessions on the use of AI over concessions on streaming residuals.
+- This House would eliminate the government's ability to enact back-to-work legislation for education workers.
+- This House believes that changing companies is more beneficial than working for the same company.
+- This House would require all large companies to reserve 51% of their shares as equal voting shares for employees.
+- This House believes that when a company conducts business in a developed nation, that nation should enforce its domestic environmental regulations throughout the company's supply chain.
+- This House would make labour union membership compulsory in large industries.
+- This House would impose restrictions on the opening of stores operated by large multinational retail chains in order to protect local businesses.
+- This House believes that artificial intelligence will do more good than harm for workers.
+- This House would favour the existence of cooperatives over that of mostly listed companies.
+- This House would require companies to provide economic compensation and job retraining to those unemployed by the automation of their work.
+- This House would discourage the use of plastic bags.
+- This House believes that the salary cap is necessary for sports.
+- This House would move to a less competitive league with a higher wage.
+- This House would ban for-profit universities and colleges.
+- This House would abolish the payoff system in Japan.
+- This House believes that universities should not be allowed to patent technology they develop.
+- This House would establish free movement of labour in ASEAN.
+- This House would nationalise all development and use of AI likely to replace human labour.
+- This House prefers a world where American and Canadian multinational corporations in South America adhere to the environmental and labour standards of their home countries.
+- This House believes that the welfare state should be scrapped.
+- This House would support the use of marketing boards in the agricultural sector.
+- This House believes that governments should promote economic growth even when it comes at the expense of structural employment.
+- This House believes that the state should maximise net economic growth, even when doing so increases structural unemployment.
+- This House would nationalise all research into artificial general intelligence.
+- This House believes that women's sports leagues should be majority-owned by fans.
+- This House believes that developing countries are justified in not pursuing circular economic practices.
+- This House believes that the United States should abandon attempts at regime change and instead cooperate economically with those states.
+- This House, as a major tech company, would make its software open source.
+- This House would hold the Brazilian government accountable for corruption cases involving Brazilian companies in other Latin American countries.
+- This House believes that environmental organisations should start a campaign of sabotage and destruction against major polluting companies.
+- This House would, as a billionaire who opposes artificial intelligence, fund violent and destructive action against companies seeking to create strong AI.
+- This House would abolish the Manaus Free Trade Zone.
+- This House believes that the Central Bank should prefer a world of techno-oligarchies to a world of states.
+- Resolved: The United States federal government should impose price controls on the pharmaceutical industry.
+- Resolved: The United States federal government should enforce antitrust regulations on technology giants.
+- This House would ban TalkToys.
+- This House would introduce emissions trading.
+- This House would wholly nationalise the arms industry.
+- This House would ban plastic bags.
+- This House would impose the THREAD Act worldwide in 2030.
+- This House would abolish all intellectual property rights in the pharmaceutical industry.
+- This House, as an IT worker, would expose a security risk to colleagues at the cost of their job.
+- This House believes that corporations should be allowed to conduct offensive cyber operations against criminal groups that target them using cyberwarfare.
+- This House believes that liberal states should fund the hacking of infrastructure designed to limit freedom of speech in authoritarian states.
+- This House believes that social movements should prioritise hacktivism as a method of protest.
+- This House supports the creation of legal cyber-arms markets.

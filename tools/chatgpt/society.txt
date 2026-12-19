@@ -1,6 +1,6 @@
 You are helping build a database of debate motions for an international debating app.
 
-Find 119 REAL debate motions for the category "society" (society, minorities, race, class, immigration and integration, social norms and movements, housing, cities).
+Find 7 REAL debate motions for the category "society" (society, minorities, race, class, immigration and integration, social norms and movements, housing, cities).
 Use real motions from debating tournaments and motion archives (WUDC, EUDC, WSDC, Australs, regional and
 school tournaments, Karl Popper leagues, NSDA Public Forum / Lincoln-Douglas topics, motion databases).
 Search the web for them. Prefer real ones; if you must write some yourself, make them indistinguishable
@@ -20,7 +20,7 @@ Rules:
 - Add an infoslide ("info", 1–3 sentences) only when the motion cannot be understood without one, otherwise "".
 
 Output ONLY a JSON array, no commentary, at most 60 items per answer. When I write "continue", give the next
-batch (again only a JSON array) until you reach 119. Format:
+batch (again only a JSON array) until you reach 7. Format:
 [
   {"cat": "society", "f": ["parl"], "en": "This House would ...", "info": ""},
   {"cat": "society", "f": ["wsdc", "parl"], "en": "This House believes that ...", "info": ""},
@@ -49,3 +49,115 @@ Existing motions in this category (do not repeat them):
 - Leaders are born, not made.
 - Society should encourage individualism over collectivism.
 - Life in the city is better than life in the countryside.
+- This House believes that states should allow all non-citizen migrant workers to vote in local and national elections.
+- This House regrets the growing popularity of ethnic enclaves in multicultural societies.
+- This House supports first-generation immigrants encouraging their children to fully assimilate and identify with the local culture.
+- This House would financially incentivise inter-ethnic marriages.
+- This House believes that states should enshrine legally actionable socio-economic rights.
+- This House supports sanctuary cities in the United States.
+- This House believes that developing nations should place limits on internal rural-to-urban migration.
+- This House supports 100% taxation on inherited wealth.
+- This House believes that cities with significant immigrant populations should actively break up ethnic enclaves.
+- This House would offer dictators immunity in return for leaving power.
+- This House supports free immigration.
+- This House believes that every region should have the right to independent statehood if a majority of its members wish.
+- This House would financially incentivise interfaith and interethnic marriages.
+- This House would prosecute communities for complicity in honour killings.
+- This House supports the promotion of collective guilt after large-scale crimes against humanity.
+- This House regrets the decline of labour union power in the West.
+- This House believes that the government should pay housewives and househusbands for their work.
+- This House supports mandatory quotas for women on corporate boards.
+- This House believes that states should be allowed to pay other states to relocate and settle refugees.
+- This House believes that the police should use racial profiling when fighting crime.
+- This House supports the use of special schools that teach in endangered indigenous languages.
+- This House supports the right of gay rights organisations to out gay public figures.
+- This House believes that Western states should provide extensive material support for the spread of atheism in Iraq.
+- This House supports strong government intervention to prevent gentrification when significant numbers of wealthier people move into a poor area.
+- This House believes that the European Union should decriminalise human smuggling.
+- This House supports the establishment of autonomous regional governments in areas with high levels of tourism.
+- This House believes that states should prioritise asylum seekers on the basis of cultural similarity with the existing population.
+- This House believes that African Americans should take individual responsibility for improving their socioeconomic position rather than relying on collective political action.
+- This House supports the use of public housing as the primary approach to social housing policy.
+- This House supports the introduction of universal basic income for all citizens.
+- This House believes that governments should guarantee universal primary education in developing countries.
+- This House would make voting in national elections mandatory.
+- This House supports the use of community-based rehabilitation programmes instead of imprisonment for non-violent offenders.
+- This House believes that governments should abandon the use of national identity cards.
+- This House would prohibit procedures intended to alter a person's racial appearance.
+- This House believes that states should provide financial compensation to victims of historical racial discrimination.
+- This House believes that states should be allowed to prioritise asylum seekers based on their cultural similarity to the existing population.
+- This House believes that developing nations should limit internal migration from rural areas to cities.
+- This House supports the use of school vouchers to give families greater choice over their children's education.
+- This House believes that governments should create special schools that teach in endangered indigenous languages.
+- This House supports the introduction of mandatory voting in national elections.
+- This House believes that states should enshrine socioeconomic rights in their constitutions.
+- This House would ban zero-hour employment contracts.
+- This House believes that governments should establish autonomous regions for indigenous communities.
+- Freedom of movement is more important than national sovereignty.
+- Social cohesion is more important than cultural diversity.
+- Economic equality is more important than economic growth.
+- A society should prioritise the needs of its poorest members.
+- Multiculturalism is preferable to assimilation.
+- National identity is more important than ethnic identity.
+- The state should prioritise social stability over rapid social change.
+- Resolved: The United States federal government should significantly increase its funding for affordable housing.
+- Resolved: The United States federal government should ban corporate acquisition of single-family residences.
+- Resolved: The United States should substantially expand pathways to legal permanent residency for undocumented immigrants.
+- Resolved: A just society ought to prioritise equality over individual liberty.
+- Resolved: The pursuit of social equality ought to take precedence over the protection of private property rights.
+- Resolved: In a democracy, civil disobedience in response to social injustice is morally justified.
+- This House supports granting megacities autonomous control over immigration, healthcare and criminal justice policies.
+- This House would abolish private ownership of residential property in major metropolitan areas.
+- This House believes that courts should not enforce wills that discriminate on the basis of race.
+- This House would forcibly break up exclusive ethnic enclaves.
+- This House believes that governments should provide financial incentives for people to move from overcrowded cities to declining rural areas.
+- This House would abolish citizenship by descent.
+- This House believes that states should grant permanent residency to all undocumented migrants who have lived in the country for more than ten years.
+- This House supports the right of indigenous communities to veto development projects on their ancestral lands.
+- This House believes that states should prioritise local residents over tourists when allocating public resources in popular tourist destinations.
+- This House would introduce inheritance taxes specifically targeting large transfers of intergenerational wealth.
+- This House believes that governments should prohibit employers from asking applicants about their criminal records.
+- This House would require large employers to publish the socioeconomic backgrounds of their employees.
+- This House believes that public institutions should use blind recruitment procedures to reduce discrimination.
+- This House would abolish unpaid domestic work as a recognised category of economic activity and compensate those performing it.
+- This House supports the right of minority communities to establish their own independent educational institutions.
+- This House believes that states should prohibit employers from imposing dress codes based on conventional standards of professionalism.
+- This House regrets the decline of multigenerational households in developed societies.
+- This House would prohibit landlords from discriminating against prospective tenants based on their occupation.
+- This House believes that governments should prioritise the construction of social housing over infrastructure projects intended to attract private investment.
+- This House supports the introduction of a maximum income for individuals.
+- This House believes that states should provide unconditional legal assistance to undocumented migrants facing deportation.
+- This House would grant refugees the right to choose the country in which they resettle.
+- This House regrets the increasing use of private security companies to provide services traditionally performed by public police forces.
+- This House believes that governments should prohibit the use of facial recognition technology in public spaces.
+- This House would abolish the legal distinction between citizens and permanent residents in access to public services.
+- This House supports the establishment of citizens' assemblies selected by lottery to make decisions on major social policy questions.
+- This House believes that states should recognise customary law systems alongside national legal systems in indigenous communities.
+- This House would ban employers from requiring employees to disclose their salaries to colleagues.
+- This House regrets the growing social expectation that young adults should leave their parents' homes as soon as possible.
+- This House believes that governments should restrict short-term holiday rentals in cities experiencing housing shortages.
+- This House would give local communities the right to reject the construction of new luxury developments in their neighbourhoods.
+- This House supports the introduction of a four-day working week without a reduction in wages.
+- This House believes that governments should compensate individuals who have been wrongfully denied access to public services because of their immigration status.
+- This House would prohibit the use of ethnic statistics in government policymaking.
+- This House regrets the increasing privatisation of public spaces in major cities.
+- This House believes that governments should impose strict limits on the concentration of land ownership.
+- This House believes that children of immigrants should be educated primarily in the language of their parents' country of origin.
+- This House would prohibit landlords from refusing tenants on the basis of their family size.
+- This House believes that cities should prioritise pedestrians and cyclists over private cars.
+- This House supports the introduction of compulsory community service for all high school students.
+- This House believes that governments should guarantee affordable childcare for every family.
+- This House would prohibit employers from using an applicant's educational institution as a hiring criterion.
+- This House believes that immigrants should be required to pass a language examination before receiving permanent residency.
+- This House would replace traditional prisons with restorative justice programmes for juvenile offenders.
+- This House believes that governments should provide free public transportation in major cities.
+- Cultural preservation is more important than cultural integration.
+- Every person deserves an equal opportunity regardless of their socioeconomic background.
+- The interests of local communities should outweigh the interests of private developers.
+- Immigration strengthens national identity.
+- Social mobility is more important than economic equality.
+- A person's contribution to society should determine their social status.
+- Resolved: The United States should establish a pathway to citizenship for all undocumented immigrants.
+- Resolved: The United States federal government should implement rent control policies nationwide.
+- Resolved: Economic justice ought to be valued above economic liberty.
+- Resolved: Individuals have a moral obligation to challenge discriminatory social institutions.

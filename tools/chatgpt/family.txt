@@ -1,6 +1,6 @@
 You are helping build a database of debate motions for an international debating app.
 
-Find 110 REAL debate motions for the category "family" (family, parenting, children, romantic relationships, marriage, friendship, ageing).
+Find 5 REAL debate motions for the category "family" (family, parenting, children, romantic relationships, marriage, friendship, ageing).
 Use real motions from debating tournaments and motion archives (WUDC, EUDC, WSDC, Australs, regional and
 school tournaments, Karl Popper leagues, NSDA Public Forum / Lincoln-Douglas topics, motion databases).
 Search the web for them. Prefer real ones; if you must write some yourself, make them indistinguishable
@@ -20,7 +20,7 @@ Rules:
 - Add an infoslide ("info", 1–3 sentences) only when the motion cannot be understood without one, otherwise "".
 
 Output ONLY a JSON array, no commentary, at most 60 items per answer. When I write "continue", give the next
-batch (again only a JSON array) until you reach 110. Format:
+batch (again only a JSON array) until you reach 5. Format:
 [
   {"cat": "family", "f": ["parl"], "en": "This House would ...", "info": ""},
   {"cat": "family", "f": ["wsdc", "parl"], "en": "This House believes that ...", "info": ""},
@@ -58,3 +58,108 @@ Existing motions in this category (do not repeat them):
 - This House would require people to obtain a licence before becoming parents.
 - This House would allow children to legally divorce their parents.
 - Family is more important than career.
+- This House would require parental leave to be equally divided between parents.
+- This House would provide universal, publicly funded childcare.
+- This House would make childcare costs tax-deductible.
+- This House would give children the right to choose which parent they live with after a divorce.
+- This House would presume equal shared custody after divorce.
+- This House would make divorce proceedings easier to access.
+- This House would abolish no-fault divorce.
+- This House would allow couples to enter legally binding cohabitation agreements without marrying.
+- This House would recognise chosen family as a legal category alongside biological and marital family.
+- This House would give grandparents a presumptive right to visitation with their grandchildren.
+- This House would allow children to sue their parents for having brought them into existence.
+- This House would give children the right to opt out of their parents' religious upbringing.
+- This House would allow parents to raise their children in any religion they choose.
+- This House would prohibit parents from posting identifiable images of their children online.
+- This House would give children ownership of the money earned from their work as influencers.
+- This House would ban children from appearing in monetised family vlogs.
+- This House would prohibit parents from tracking their children's locations without their consent.
+- This House would allow parents to read their children's private messages until they turn 18.
+- This House would ban parents from using genetic testing to select non-medical traits in their children.
+- This House would allow parents to genetically select embryos to prevent serious diseases.
+- This House would allow parents to choose the sex of their children before birth.
+- This House would abolish the legal presumption that a mother's husband is a child's father.
+- This House would guarantee access to assisted reproduction for single people and same-sex couples.
+- This House would ban commercial surrogacy.
+- This House would allow altruistic surrogates to change their minds about handing over a child after birth.
+- This House would allow people conceived through donor gametes to learn the identity of their donors at adulthood.
+- This House would prioritise keeping siblings together in foster care and adoption.
+- This House would prioritise finding adoptive homes for children over preserving their ties to their birth families.
+- This House would allow prospective parents to adopt across national borders without restrictions based on nationality.
+- This House would pay foster parents a salary comparable to that of professional caregivers.
+- This House would allow the state to remove children from homes where they are exposed to severe parental conflict.
+- This House would abolish residential care for children and place all children in family-based care.
+- This House would create a universal basic income for every child.
+- This House would make school attendance compulsory until the age of 18.
+- This House would give children voting rights in local elections.
+- This House would lower the voting age to 16 in all elections.
+- This House would allow teenagers to access reproductive healthcare without parental consent.
+- This House would give mature minors the right to refuse life-saving medical treatment against their parents' wishes.
+- This House would give children a legally enforceable right to be heard in all court proceedings affecting them.
+- This House would let teenagers emancipate themselves from their parents at 16.
+- This House would make parents financially responsible for crimes committed by their minor children.
+- This House would prohibit parents from sending their children to boarding school.
+- This House would ban competitive beauty pageants for children.
+- This House would abolish homework for children under 14.
+- This House would require schools to teach children how to manage conflict in friendships and relationships.
+- This House would prohibit schools from separating children by academic ability.
+- This House would require parents to disclose their children's adoption to them before adolescence.
+- This House would encourage parents to tell children the full truth about their family histories.
+- This House would prioritise a child's right to know their biological origins over a parent's right to privacy.
+- This House would make the care of elderly relatives a publicly funded service rather than a family responsibility.
+- This House would allow people to refuse to provide care for ageing parents without social stigma.
+- This House would require adult children to contribute to the cost of their parents' long-term care.
+- This House would support the right of terminally ill elderly people to access assisted dying.
+- This House would encourage older people to live in multigenerational households.
+- This House would prefer a world where close friendships receive the same legal recognition as romantic partnerships.
+- This House believes that people should be expected to maintain friendships with former romantic partners.
+- This House regrets the social expectation that parents should remain together for the sake of their children.
+- This House believes that romantic partners should make major life decisions jointly, even when one partner is more affected by them.
+- This House would require couples to attend counselling before filing for divorce.
+- This House would grant legal parenthood to adults who have raised a child alongside the child's legal parents.
+- This House believes that children should have more say in the rules their families follow.
+- This House believes that parents should encourage their children to pursue their own interests, even when those interests differ from the family's expectations.
+- This House believes that children should be taught to question the beliefs they inherit from their families.
+- This House would require schools to teach students about healthy friendships and relationships.
+- This House believes that children should be allowed to choose their own extracurricular activities without parental pressure.
+- This House believes that families should prioritise spending time together over individual hobbies.
+- This House believes that parents should encourage their children to take risks and learn from failure.
+- This House believes that children should be taught to care for elderly relatives.
+- This House would require parents to limit the amount of time their children spend on social media.
+- This House believes that children should be allowed to choose which parent they spend holidays with after a divorce.
+- This House believes that parents should reward children for good grades.
+- This House would encourage families to share household responsibilities equally among all members.
+- This House believes that parents should support their children who choose not to attend university.
+- This House believes that children should be allowed to keep secrets from their parents.
+- This House believes that parents should let teenagers make their own decisions about how they dress.
+- This House believes that children should be encouraged to maintain friendships with people their parents dislike.
+- This House believes that children should be taught to value kindness over achievement.
+- Parents should always put their children's needs before their own.
+- Children benefit more from strict rules than from freedom.
+- It is better to have a few close friends than many acquaintances.
+- Parents should be their children's closest friends.
+- Older people are happier living with their families than living alone.
+- Children should be raised by their biological parents whenever possible.
+- People should forgive friends who betray their trust.
+- Marriage makes people happier.
+- Families should make decisions together, even when parents disagree.
+- Grandparents play a more important role in children's lives than parents realise.
+- It is better for children to grow up with siblings than to grow up as only children.
+- Adult children should live near their parents.
+- Parents should encourage children to express difficult emotions openly.
+- A good friendship can survive long periods without contact.
+- Children learn more from their parents' example than from their advice.
+- People should remain friends with someone even when they strongly disagree with them.
+- Resolved: The benefits of multigenerational households outweigh the drawbacks.
+- Resolved: Social media does more harm than good to friendships among teenagers.
+- Resolved: The United States should establish a federal paid family and medical leave program.
+- Resolved: Children should have a legal right to privacy from their parents.
+- Resolved: The benefits of requiring parental consent for minors' medical treatment outweigh the harms.
+- Resolved: Schools should prohibit students from using cell phones during the school day.
+- Resolved: In matters of family law, the best interests of the child ought to be the primary consideration.
+- Resolved: Parents ought to prioritize their children's autonomy over their own values.
+- Resolved: The state ought to prioritize family preservation over child removal.
+- Resolved: The pursuit of romantic love ought to be considered a worthy life goal.
+- Resolved: A society ought to prioritize care for the elderly over the interests of working-age adults.
+- Resolved: Individuals ought to prioritize loyalty to friends over loyalty to family.
