@@ -2,85 +2,142 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0B14">
   <title>Debater</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 
   <div class="app">
-    <div class="glow-clip"><div class="bottom-glow"></div></div>
-    <button id="settings-btn" aria-haspopup="dialog" aria-controls="settings-sheet"><span id="settings-icon"></span></button>
-    <div id="settings-overlay" class="hidden">
-      <div id="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <!-- ===== СПЛЕШ: три карточки-резолюции раскрываются веером ===== -->
+    <div id="splash-screen" aria-hidden="true">
+      <div class="splash-stack">
+        <div class="splash-card c1"></div>
+        <div class="splash-card c2"></div>
+        <div class="splash-card c3"><span class="splash-spark"></span></div>
+      </div>
+      <div class="splash-word">Debater</div>
+      <div class="splash-tag" id="splash-tag"></div>
+    </div>
+
+    <button id="settings-btn" class="round-btn" aria-haspopup="dialog" aria-controls="settings-sheet"><span id="settings-icon"></span></button>
+
+    <!-- ===== ГЛАВНЫЙ ЭКРАН (рандом) ===== -->
+    <section id="main-screen" class="screen hidden">
+      <div class="screen-head"><h2 id="greeting"></h2></div>
+      <button id="refine-btn" class="refine-pill" aria-haspopup="dialog" aria-controls="refine-sheet"></button>
+      <div class="resolution-card" id="res-card">
+        <div class="card-top" id="card-cat"></div>
+        <div class="card-body" id="card-body">
+          <div class="card-text">
+            <p id="main-resolution"></p>
+            <p id="main-infoslide" class="info-slide-text"></p>
+          </div>
+        </div>
+        <div class="card-actions">
+          <button class="circle-btn" id="like-btn"><span id="like-icon"></span></button>
+          <button class="circle-btn" id="copy-btn"><span id="copy-icon"></span></button>
+          <button class="circle-btn accent" id="another-btn"><span id="another-icon"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== КАТЕГОРИИ ===== -->
+    <section id="categories-screen" class="screen list-screen hidden">
+      <div class="screen-head"><h2 data-i18n="categoriesTitle"></h2></div>
+      <div id="category-grid" class="scroller"></div>
+    </section>
+
+    <!-- ===== ВСЕ РЕЗОЛЮЦИИ ===== -->
+    <section id="all-screen" class="screen list-screen hidden">
+      <div class="screen-head"><h2 data-i18n="allTitle"></h2><p class="screen-sub"><span class="sub-dot"></span><span id="all-sub"></span></p></div>
+      <div id="all-list" class="scroller"></div>
+    </section>
+
+    <!-- ===== ИИ-ГЕНЕРАЦИЯ ===== -->
+    <section id="ai-screen" class="screen hidden">
+      <div class="ai-scroll scroller">
+        <div class="screen-head"><h2 data-i18n="aiTitle"></h2></div>
+        <div class="ai-row">
+          <span class="ai-label" data-i18n="aiTopic"></span>
+          <span class="ai-count" id="ai-count"></span>
+        </div>
+        <div id="ai-chips" class="chip-list"></div>
+        <button id="ai-generate" class="big-btn"><span id="ai-gen-icon"></span><span id="ai-gen-text"></span></button>
+        <div id="ai-result" class="ai-result empty">
+          <p id="ai-text"></p>
+          <div id="ai-cat"></div>
+        </div>
+        <div class="ai-actions" id="ai-actions">
+          <button class="pill-btn" id="ai-copy"><span class="pill-ic"></span><span class="pill-tx"></span></button>
+          <button class="pill-btn" id="ai-like"><span class="pill-ic"></span><span class="pill-tx"></span></button>
+          <button class="pill-btn" id="ai-new"><span class="pill-ic"></span><span class="pill-tx"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ЛАЙКНУТЫЕ ===== -->
+    <section id="liked-screen" class="screen list-screen hidden">
+      <div class="screen-head"><h2 data-i18n="likedTitle"></h2><p class="screen-sub"><span class="sub-dot red"></span><span id="liked-sub"></span></p></div>
+      <div id="liked-list" class="scroller"></div>
+    </section>
+
+    <!-- ===== НИЖНЯЯ ПАНЕЛЬ ===== -->
+    <nav id="bottom-nav">
+      <div class="nav-highlight" id="nav-highlight"></div>
+      <button class="nav-btn" data-screen="categories-screen"><span class="nav-icon-grid"></span></button>
+      <button class="nav-btn" data-screen="all-screen"><span class="nav-icon-list"></span></button>
+      <button class="nav-btn" data-screen="main-screen"><span class="nav-icon-dice"></span></button>
+      <button class="nav-btn" data-screen="ai-screen"><span class="nav-icon-ai"></span></button>
+      <button class="nav-btn" data-screen="liked-screen"><span class="nav-icon-heart"></span></button>
+    </nav>
+
+    <!-- ===== ПАНЕЛЬ «РАНДОМ ИЗ КАТЕГОРИЙ» (открывается с главного экрана) ===== -->
+    <div id="refine-overlay" class="sheet-overlay hidden">
+      <div id="refine-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="refine-title">
         <div class="sheet-handle"></div>
         <div class="sheet-head">
-          <h2 id="settings-title" data-i18n="settingsTitle">Настройки</h2>
+          <h2 id="refine-title" data-i18n="randomCatsTitle"></h2>
+          <button class="sheet-close" id="refine-close"></button>
+        </div>
+        <div class="sheet-row">
+          <p class="sheet-section" id="refine-count"></p>
+          <button class="sheet-all" id="cats-all" data-i18n="selectAll"></button>
+        </div>
+        <div id="cats-list" class="chip-list" role="group" aria-labelledby="refine-title"></div>
+        <button class="big-btn sheet-done" id="refine-done" data-i18n="done"></button>
+      </div>
+    </div>
+
+    <!-- ===== НАСТРОЙКИ ===== -->
+    <div id="settings-overlay" class="sheet-overlay hidden">
+      <div id="settings-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <h2 id="settings-title" data-i18n="settingsTitle"></h2>
           <button class="sheet-close" id="settings-close"></button>
         </div>
         <div class="sheet-row">
-          <p class="sheet-section" id="fmt-section-title" data-i18n="formatsTitle">Форматы</p>
-          <button class="sheet-all" id="fmt-all" data-i18n="selectAll">Все</button>
+          <p class="sheet-section" id="fmt-section-title" data-i18n="formatsTitle"></p>
+          <button class="sheet-all" id="fmt-all" data-i18n="selectAll"></button>
         </div>
         <div id="fmt-list" class="chip-list" role="group" aria-labelledby="fmt-section-title"></div>
-        <div class="sheet-row">
-          <p class="sheet-section" id="cats-section-title" data-i18n="randomCatsTitle">Рандом из категорий</p>
-          <button class="sheet-all" id="cats-all" data-i18n="selectAll">Все</button>
-        </div>
-        <div id="cats-list" class="chip-list" role="group" aria-labelledby="cats-section-title"></div>
-        <p class="sheet-section" id="lang-section-title" data-i18n="languageTitle">Язык</p>
+        <p class="sheet-section" id="lang-section-title" data-i18n="languageTitle"></p>
         <div id="lang-list" role="radiogroup" aria-labelledby="lang-section-title"></div>
       </div>
     </div>
-    <div id="splash-screen">
-      <div class="cube"></div>
-    </div>
-    <div id="main-screen" class="screen main-flow hidden">
-      <div class="greeting-card"><p id="greeting"></p></div>
-      <div class="resolution-card">
-        <div class="card-top-icons">
-          <button class="icon-btn" id="like-btn"><span id="like-icon"></span></button>
-          <button class="icon-btn" id="copy-btn"><span id="copy-icon"></span></button>
-        </div>
-        <div class="resolution-body">
-  <div class="resolution-text-wrap">
-    <p id="main-resolution"></p>
-    <p id="main-infoslide" class="info-slide-text"></p>
-  </div>
-  <div class="scroll-track"><div class="scroll-thumb" id="scroll-thumb"></div></div>
-</div>
-        <div class="card-bottom-icons">
-          <div class="card-cat" id="card-cat"></div>
-          <button class="icon-btn" id="another-btn"><span id="another-icon"></span></button>
-        </div>
-      </div>
-    </div>
-    <div id="categories-screen" class="screen hidden">
-  <div class="categories-header"><h2 data-i18n="categoriesTitle">Категории:</h2></div>
-  <div id="category-grid"></div>
-</div>
-       <div id="all-screen" class="screen hidden">
-      <div class="all-header"><h2 data-i18n="allTitle">Все резолюции:</h2><p class="screen-sub" id="all-sub"></p></div>
-      <div id="all-list"></div>
-    </div>
-    <div id="liked-screen" class="screen hidden">
-      <div class="liked-header"><h2 data-i18n="likedTitle">Мои резолюции:</h2><p class="screen-sub" id="liked-sub"></p></div>
-      <div id="liked-list"></div>
-    </div>
-    <div id="bottom-nav">
-      <div class="nav-highlight" id="nav-highlight"></div>
-            <button class="nav-btn" data-screen="categories-screen"><span class="nav-icon-grid"></span></button>
-      <button class="nav-btn" data-screen="all-screen"><span class="nav-icon-list"></span></button>
-      <button class="nav-btn" data-screen="main-screen"><span class="nav-icon-dice"></span></button>
-      <button class="nav-btn" data-screen="liked-screen"><span class="nav-icon-heart"></span></button>
-    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </div>
 <!-- ?v=… — версия файлов: при каждом обновлении сайта увеличивай число (и APP_VERSION в script.js),
      иначе браузер может взять старый файл из кэша и всё сломается -->
-<script src="motions.js?v=9"></script>
-  <script src="script.js?v=9"></script>
+<script src="motions.js?v=10"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>
