@@ -5,7 +5,7 @@
 // Поддерживаемые языки. en встроен в motions.js, остальные — в lang/*.js
 const SUPPORTED_LANGS = ["ru", "en", "de", "es", "pt", "fr", "hi", "ar", "id"];
 const RTL_LANGS = ["ar"];
-const APP_VERSION = 17; // то же число, что ?v=… в index.html
+const APP_VERSION = 18; // то же число, что ?v=… в index.html
 // Названия языков на них самих (для списка в настройках)
 const LANG_NAMES = {
   ru: "Русский", en: "English", de: "Deutsch", es: "Español", pt: "Português",
@@ -384,15 +384,15 @@ for (const code in i18nExtra) Object.assign(i18n[code], i18nExtra[code]);
 
 // ==== НАДПИСИ: таймер, позиции, поиск, «поделиться», фильтры ====
 const i18nExtra2 = {
-  ru: { filtersTitle: "Фильтры", timerTitle: "Таймер", prep: "Подготовка", speech: "Речь", start: "Старт", pause: "Пауза", resume: "Продолжить", reset: "Сбросить", protectedTime: "Защищённое время", timeUp: "Время вышло", overtime: "Сверх времени", positions: "Позиции", positionsTitle: "Позиции команд", twoTeams: "2 команды", fourTeams: "4 команды (BP)", teamsLabel: "Команды", teamN: n => `Команда ${n}`, shuffle: "Распределить", posBP: ["Открывающее правительство", "Открывающая оппозиция", "Закрывающее правительство", "Закрывающая оппозиция"], posTwo: ["Правительство", "Оппозиция"], share: "Поделиться", prevMotion: "Предыдущая резолюция", searchPh: "Поиск по резолюциям", noResults: "Ничего не нашлось", found: n => `Найдено: ${n}`, modeTeams: "Команды", modePeople: "Участники", perTeam: n => `По ${n} в команде`, participantN: n => `Участник ${n}`, speakerN: n => `Спикер ${n}`, judges: "Судьи", needMore: n => `Нужно ещё участников: ${n}`, peopleCount: (h, n) => `${h} из ${n}`, motionLabel: "Резолюция" },
-  en: { filtersTitle: "Filters", timerTitle: "Timer", prep: "Prep", speech: "Speech", start: "Start", pause: "Pause", resume: "Resume", reset: "Reset", protectedTime: "Protected time", timeUp: "Time's up", overtime: "Overtime", positions: "Positions", positionsTitle: "Team positions", twoTeams: "2 teams", fourTeams: "4 teams (BP)", teamsLabel: "Teams", teamN: n => `Team ${n}`, shuffle: "Assign", posBP: ["Opening Government", "Opening Opposition", "Closing Government", "Closing Opposition"], posTwo: ["Government", "Opposition"], share: "Share", prevMotion: "Previous motion", searchPh: "Search motions", noResults: "Nothing found", found: n => `Found: ${n}`, modeTeams: "Teams", modePeople: "Speakers", perTeam: n => `${n} per team`, participantN: n => `Participant ${n}`, speakerN: n => `Speaker ${n}`, judges: "Judges", needMore: n => `Add ${n} more participants`, peopleCount: (h, n) => `${h} of ${n}`, motionLabel: "Motion" },
-  de: { filtersTitle: "Filter", timerTitle: "Timer", prep: "Vorbereitung", speech: "Rede", start: "Start", pause: "Pause", resume: "Weiter", reset: "Zurücksetzen", protectedTime: "Geschützte Zeit", timeUp: "Zeit ist um", overtime: "Überzogen", positions: "Positionen", positionsTitle: "Teampositionen", twoTeams: "2 Teams", fourTeams: "4 Teams (BP)", teamsLabel: "Teams", teamN: n => `Team ${n}`, shuffle: "Verteilen", posBP: ["Eröffnende Regierung", "Eröffnende Opposition", "Schließende Regierung", "Schließende Opposition"], posTwo: ["Regierung", "Opposition"], share: "Teilen", prevMotion: "Vorheriges Thema", searchPh: "Themen durchsuchen", noResults: "Nichts gefunden", found: n => `Gefunden: ${n}`, modeTeams: "Teams", modePeople: "Teilnehmende", perTeam: n => `${n} pro Team`, participantN: n => `Person ${n}`, speakerN: n => `Redner·in ${n}`, judges: "Jury", needMore: n => `Noch ${n} Personen nötig`, peopleCount: (h, n) => `${h} von ${n}`, motionLabel: "Thema" },
-  es: { filtersTitle: "Filtros", timerTitle: "Temporizador", prep: "Preparación", speech: "Discurso", start: "Iniciar", pause: "Pausa", resume: "Reanudar", reset: "Reiniciar", protectedTime: "Tiempo protegido", timeUp: "Se acabó el tiempo", overtime: "Tiempo extra", positions: "Posiciones", positionsTitle: "Posiciones de los equipos", twoTeams: "2 equipos", fourTeams: "4 equipos (BP)", teamsLabel: "Equipos", teamN: n => `Equipo ${n}`, shuffle: "Repartir", posBP: ["Gobierno de apertura", "Oposición de apertura", "Gobierno de cierre", "Oposición de cierre"], posTwo: ["Gobierno", "Oposición"], share: "Compartir", prevMotion: "Moción anterior", searchPh: "Buscar mociones", noResults: "No se encontró nada", found: n => `Encontradas: ${n}`, modeTeams: "Equipos", modePeople: "Participantes", perTeam: n => `${n} por equipo`, participantN: n => `Participante ${n}`, speakerN: n => `Orador ${n}`, judges: "Jueces", needMore: n => `Faltan ${n} participantes`, peopleCount: (h, n) => `${h} de ${n}`, motionLabel: "Moción" },
-  pt: { filtersTitle: "Filtros", timerTitle: "Cronômetro", prep: "Preparação", speech: "Discurso", start: "Iniciar", pause: "Pausar", resume: "Continuar", reset: "Zerar", protectedTime: "Tempo protegido", timeUp: "O tempo acabou", overtime: "Tempo excedido", positions: "Posições", positionsTitle: "Posições das equipes", twoTeams: "2 equipes", fourTeams: "4 equipes (BP)", teamsLabel: "Equipes", teamN: n => `Equipe ${n}`, shuffle: "Sortear", posBP: ["Primeiro Governo", "Primeira Oposição", "Segundo Governo", "Segunda Oposição"], posTwo: ["Governo", "Oposição"], share: "Compartilhar", prevMotion: "Moção anterior", searchPh: "Buscar moções", noResults: "Nada encontrado", found: n => `Encontradas: ${n}`, modeTeams: "Equipes", modePeople: "Participantes", perTeam: n => `${n} por equipe`, participantN: n => `Participante ${n}`, speakerN: n => `Orador ${n}`, judges: "Juízes", needMore: n => `Faltam ${n} participantes`, peopleCount: (h, n) => `${h} de ${n}`, motionLabel: "Moção" },
-  fr: { filtersTitle: "Filtres", timerTitle: "Minuteur", prep: "Préparation", speech: "Discours", start: "Démarrer", pause: "Pause", resume: "Reprendre", reset: "Réinitialiser", protectedTime: "Temps protégé", timeUp: "Temps écoulé", overtime: "Dépassement", positions: "Positions", positionsTitle: "Positions des équipes", twoTeams: "2 équipes", fourTeams: "4 équipes (BP)", teamsLabel: "Équipes", teamN: n => `Équipe ${n}`, shuffle: "Répartir", posBP: ["Gouvernement d'ouverture", "Opposition d'ouverture", "Gouvernement de clôture", "Opposition de clôture"], posTwo: ["Gouvernement", "Opposition"], share: "Partager", prevMotion: "Motion précédente", searchPh: "Rechercher des motions", noResults: "Aucun résultat", found: n => `Trouvées : ${n}`, modeTeams: "Équipes", modePeople: "Participants", perTeam: n => `${n} par équipe`, participantN: n => `Participant ${n}`, speakerN: n => `Orateur ${n}`, judges: "Juges", needMore: n => `Il manque ${n} participants`, peopleCount: (h, n) => `${h} sur ${n}`, motionLabel: "Motion" },
-  hi: { filtersTitle: "फ़िल्टर", timerTitle: "टाइमर", prep: "तैयारी", speech: "भाषण", start: "शुरू करें", pause: "रोकें", resume: "जारी रखें", reset: "रीसेट करें", protectedTime: "संरक्षित समय", timeUp: "समय समाप्त", overtime: "अतिरिक्त समय", positions: "पोज़िशन", positionsTitle: "टीमों की पोज़िशन", twoTeams: "2 टीमें", fourTeams: "4 टीमें (BP)", teamsLabel: "टीमें", teamN: n => `टीम ${n}`, shuffle: "बाँटें", posBP: ["ओपनिंग गवर्नमेंट", "ओपनिंग ऑपोज़िशन", "क्लोज़िंग गवर्नमेंट", "क्लोज़िंग ऑपोज़िशन"], posTwo: ["पक्ष", "विपक्ष"], share: "शेयर करें", prevMotion: "पिछला प्रस्ताव", searchPh: "प्रस्ताव खोजें", noResults: "कुछ नहीं मिला", found: n => `मिले: ${n}`, modeTeams: "टीमें", modePeople: "प्रतिभागी", perTeam: n => `प्रति टीम ${n}`, participantN: n => `प्रतिभागी ${n}`, speakerN: n => `वक्ता ${n}`, judges: "निर्णायक", needMore: n => `${n} और प्रतिभागी चाहिए`, peopleCount: (h, n) => `${n} में से ${h}`, motionLabel: "प्रस्ताव" },
-  ar: { filtersTitle: "عوامل التصفية", timerTitle: "المؤقّت", prep: "التحضير", speech: "الخطاب", start: "ابدأ", pause: "إيقاف مؤقت", resume: "متابعة", reset: "إعادة ضبط", protectedTime: "الوقت المحمي", timeUp: "انتهى الوقت", overtime: "وقت إضافي", positions: "المواقع", positionsTitle: "مواقع الفرق", twoTeams: "فريقان", fourTeams: "4 فرق (BP)", teamsLabel: "الفرق", teamN: n => `الفريق ${n}`, shuffle: "وزّع", posBP: ["الحكومة الافتتاحية", "المعارضة الافتتاحية", "الحكومة الختامية", "المعارضة الختامية"], posTwo: ["الحكومة", "المعارضة"], share: "مشاركة", prevMotion: "المذكرة السابقة", searchPh: "ابحث في المذكرات", noResults: "لم يُعثر على شيء", found: n => `النتائج: ${n}`, modeTeams: "الفرق", modePeople: "المشاركون", perTeam: n => `${n} في كل فريق`, participantN: n => `المشارك ${n}`, speakerN: n => `المتحدث ${n}`, judges: "الحكّام", needMore: n => `يلزم ${n} مشاركين آخرين`, peopleCount: (h, n) => `${h} من ${n}`, motionLabel: "المذكرة" },
-  id: { filtersTitle: "Filter", timerTitle: "Timer", prep: "Persiapan", speech: "Pidato", start: "Mulai", pause: "Jeda", resume: "Lanjutkan", reset: "Atur ulang", protectedTime: "Waktu terlindungi", timeUp: "Waktu habis", overtime: "Lewat waktu", positions: "Posisi", positionsTitle: "Posisi tim", twoTeams: "2 tim", fourTeams: "4 tim (BP)", teamsLabel: "Tim", teamN: n => `Tim ${n}`, shuffle: "Bagi posisi", posBP: ["Pemerintah Pembuka", "Oposisi Pembuka", "Pemerintah Penutup", "Oposisi Penutup"], posTwo: ["Pemerintah", "Oposisi"], share: "Bagikan", prevMotion: "Mosi sebelumnya", searchPh: "Cari mosi", noResults: "Tidak ada hasil", found: n => `Ditemukan: ${n}`, modeTeams: "Tim", modePeople: "Peserta", perTeam: n => `${n} per tim`, participantN: n => `Peserta ${n}`, speakerN: n => `Pembicara ${n}`, judges: "Juri", needMore: n => `Butuh ${n} peserta lagi`, peopleCount: (h, n) => `${h} dari ${n}`, motionLabel: "Mosi" }
+  ru: { filtersTitle: "Фильтры", timerTitle: "Таймер", prep: "Подготовка", speech: "Речь", start: "Старт", pause: "Пауза", resume: "Продолжить", reset: "Сбросить", protectedTime: "Защищённое время", timeUp: "Время вышло", overtime: "Сверх времени", positions: "Позиции", positionsTitle: "Позиции команд", twoTeams: "2 команды", fourTeams: "4 команды (BP)", teamsLabel: "Команды", teamN: n => `Команда ${n}`, shuffle: "Распределить", posBP: ["Открывающее правительство", "Открывающая оппозиция", "Закрывающее правительство", "Закрывающая оппозиция"], posTwo: ["Правительство", "Оппозиция"], share: "Поделиться", prevMotion: "Предыдущая резолюция", searchPh: "Поиск по резолюциям", noResults: "Ничего не нашлось", found: n => `Найдено: ${n}`, modeTeams: "Команды", modePeople: "Участники", perTeam: n => `По ${n} в команде`, participantN: n => `Участник ${n}`, speakerN: n => `Спикер ${n}`, judges: "Судьи", needMore: n => `Нужно ещё участников: ${n}`, peopleCount: (h, n) => `${h} из ${n}`, motionLabel: "Резолюция", libraryTitle: "Библиотека", roundTitle: "Раунд", randomTitle: "Рандом", randomFromCat: "Рандом из этой категории", savePreset: x => `Сохранить ${x}`, removePreset: "Удалить" },
+  en: { filtersTitle: "Filters", timerTitle: "Timer", prep: "Prep", speech: "Speech", start: "Start", pause: "Pause", resume: "Resume", reset: "Reset", protectedTime: "Protected time", timeUp: "Time's up", overtime: "Overtime", positions: "Positions", positionsTitle: "Team positions", twoTeams: "2 teams", fourTeams: "4 teams (BP)", teamsLabel: "Teams", teamN: n => `Team ${n}`, shuffle: "Assign", posBP: ["Opening Government", "Opening Opposition", "Closing Government", "Closing Opposition"], posTwo: ["Government", "Opposition"], share: "Share", prevMotion: "Previous motion", searchPh: "Search motions", noResults: "Nothing found", found: n => `Found: ${n}`, modeTeams: "Teams", modePeople: "Speakers", perTeam: n => `${n} per team`, participantN: n => `Participant ${n}`, speakerN: n => `Speaker ${n}`, judges: "Judges", needMore: n => `Add ${n} more participants`, peopleCount: (h, n) => `${h} of ${n}`, motionLabel: "Motion", libraryTitle: "Library", roundTitle: "Round", randomTitle: "Random", randomFromCat: "Random from this category", savePreset: x => `Save ${x}`, removePreset: "Remove" },
+  de: { filtersTitle: "Filter", timerTitle: "Timer", prep: "Vorbereitung", speech: "Rede", start: "Start", pause: "Pause", resume: "Weiter", reset: "Zurücksetzen", protectedTime: "Geschützte Zeit", timeUp: "Zeit ist um", overtime: "Überzogen", positions: "Positionen", positionsTitle: "Teampositionen", twoTeams: "2 Teams", fourTeams: "4 Teams (BP)", teamsLabel: "Teams", teamN: n => `Team ${n}`, shuffle: "Verteilen", posBP: ["Eröffnende Regierung", "Eröffnende Opposition", "Schließende Regierung", "Schließende Opposition"], posTwo: ["Regierung", "Opposition"], share: "Teilen", prevMotion: "Vorheriges Thema", searchPh: "Themen durchsuchen", noResults: "Nichts gefunden", found: n => `Gefunden: ${n}`, modeTeams: "Teams", modePeople: "Teilnehmende", perTeam: n => `${n} pro Team`, participantN: n => `Person ${n}`, speakerN: n => `Redner·in ${n}`, judges: "Jury", needMore: n => `Noch ${n} Personen nötig`, peopleCount: (h, n) => `${h} von ${n}`, motionLabel: "Thema", libraryTitle: "Bibliothek", roundTitle: "Runde", randomTitle: "Zufall", randomFromCat: "Zufall aus dieser Kategorie", savePreset: x => `${x} speichern`, removePreset: "Entfernen" },
+  es: { filtersTitle: "Filtros", timerTitle: "Temporizador", prep: "Preparación", speech: "Discurso", start: "Iniciar", pause: "Pausa", resume: "Reanudar", reset: "Reiniciar", protectedTime: "Tiempo protegido", timeUp: "Se acabó el tiempo", overtime: "Tiempo extra", positions: "Posiciones", positionsTitle: "Posiciones de los equipos", twoTeams: "2 equipos", fourTeams: "4 equipos (BP)", teamsLabel: "Equipos", teamN: n => `Equipo ${n}`, shuffle: "Repartir", posBP: ["Gobierno de apertura", "Oposición de apertura", "Gobierno de cierre", "Oposición de cierre"], posTwo: ["Gobierno", "Oposición"], share: "Compartir", prevMotion: "Moción anterior", searchPh: "Buscar mociones", noResults: "No se encontró nada", found: n => `Encontradas: ${n}`, modeTeams: "Equipos", modePeople: "Participantes", perTeam: n => `${n} por equipo`, participantN: n => `Participante ${n}`, speakerN: n => `Orador ${n}`, judges: "Jueces", needMore: n => `Faltan ${n} participantes`, peopleCount: (h, n) => `${h} de ${n}`, motionLabel: "Moción", libraryTitle: "Biblioteca", roundTitle: "Ronda", randomTitle: "Aleatorio", randomFromCat: "Aleatorio de esta categoría", savePreset: x => `Guardar ${x}`, removePreset: "Eliminar" },
+  pt: { filtersTitle: "Filtros", timerTitle: "Cronômetro", prep: "Preparação", speech: "Discurso", start: "Iniciar", pause: "Pausar", resume: "Continuar", reset: "Zerar", protectedTime: "Tempo protegido", timeUp: "O tempo acabou", overtime: "Tempo excedido", positions: "Posições", positionsTitle: "Posições das equipes", twoTeams: "2 equipes", fourTeams: "4 equipes (BP)", teamsLabel: "Equipes", teamN: n => `Equipe ${n}`, shuffle: "Sortear", posBP: ["Primeiro Governo", "Primeira Oposição", "Segundo Governo", "Segunda Oposição"], posTwo: ["Governo", "Oposição"], share: "Compartilhar", prevMotion: "Moção anterior", searchPh: "Buscar moções", noResults: "Nada encontrado", found: n => `Encontradas: ${n}`, modeTeams: "Equipes", modePeople: "Participantes", perTeam: n => `${n} por equipe`, participantN: n => `Participante ${n}`, speakerN: n => `Orador ${n}`, judges: "Juízes", needMore: n => `Faltam ${n} participantes`, peopleCount: (h, n) => `${h} de ${n}`, motionLabel: "Moção", libraryTitle: "Biblioteca", roundTitle: "Rodada", randomTitle: "Aleatório", randomFromCat: "Aleatório desta categoria", savePreset: x => `Salvar ${x}`, removePreset: "Remover" },
+  fr: { filtersTitle: "Filtres", timerTitle: "Minuteur", prep: "Préparation", speech: "Discours", start: "Démarrer", pause: "Pause", resume: "Reprendre", reset: "Réinitialiser", protectedTime: "Temps protégé", timeUp: "Temps écoulé", overtime: "Dépassement", positions: "Positions", positionsTitle: "Positions des équipes", twoTeams: "2 équipes", fourTeams: "4 équipes (BP)", teamsLabel: "Équipes", teamN: n => `Équipe ${n}`, shuffle: "Répartir", posBP: ["Gouvernement d'ouverture", "Opposition d'ouverture", "Gouvernement de clôture", "Opposition de clôture"], posTwo: ["Gouvernement", "Opposition"], share: "Partager", prevMotion: "Motion précédente", searchPh: "Rechercher des motions", noResults: "Aucun résultat", found: n => `Trouvées : ${n}`, modeTeams: "Équipes", modePeople: "Participants", perTeam: n => `${n} par équipe`, participantN: n => `Participant ${n}`, speakerN: n => `Orateur ${n}`, judges: "Juges", needMore: n => `Il manque ${n} participants`, peopleCount: (h, n) => `${h} sur ${n}`, motionLabel: "Motion", libraryTitle: "Bibliothèque", roundTitle: "Manche", randomTitle: "Aléatoire", randomFromCat: "Aléatoire dans cette catégorie", savePreset: x => `Enregistrer ${x}`, removePreset: "Supprimer" },
+  hi: { filtersTitle: "फ़िल्टर", timerTitle: "टाइमर", prep: "तैयारी", speech: "भाषण", start: "शुरू करें", pause: "रोकें", resume: "जारी रखें", reset: "रीसेट करें", protectedTime: "संरक्षित समय", timeUp: "समय समाप्त", overtime: "अतिरिक्त समय", positions: "पोज़िशन", positionsTitle: "टीमों की पोज़िशन", twoTeams: "2 टीमें", fourTeams: "4 टीमें (BP)", teamsLabel: "टीमें", teamN: n => `टीम ${n}`, shuffle: "बाँटें", posBP: ["ओपनिंग गवर्नमेंट", "ओपनिंग ऑपोज़िशन", "क्लोज़िंग गवर्नमेंट", "क्लोज़िंग ऑपोज़िशन"], posTwo: ["पक्ष", "विपक्ष"], share: "शेयर करें", prevMotion: "पिछला प्रस्ताव", searchPh: "प्रस्ताव खोजें", noResults: "कुछ नहीं मिला", found: n => `मिले: ${n}`, modeTeams: "टीमें", modePeople: "प्रतिभागी", perTeam: n => `प्रति टीम ${n}`, participantN: n => `प्रतिभागी ${n}`, speakerN: n => `वक्ता ${n}`, judges: "निर्णायक", needMore: n => `${n} और प्रतिभागी चाहिए`, peopleCount: (h, n) => `${n} में से ${h}`, motionLabel: "प्रस्ताव", libraryTitle: "लाइब्रेरी", roundTitle: "राउंड", randomTitle: "रैंडम", randomFromCat: "इस श्रेणी से रैंडम", savePreset: x => `${x} सहेजें`, removePreset: "हटाएँ" },
+  ar: { filtersTitle: "عوامل التصفية", timerTitle: "المؤقّت", prep: "التحضير", speech: "الخطاب", start: "ابدأ", pause: "إيقاف مؤقت", resume: "متابعة", reset: "إعادة ضبط", protectedTime: "الوقت المحمي", timeUp: "انتهى الوقت", overtime: "وقت إضافي", positions: "المواقع", positionsTitle: "مواقع الفرق", twoTeams: "فريقان", fourTeams: "4 فرق (BP)", teamsLabel: "الفرق", teamN: n => `الفريق ${n}`, shuffle: "وزّع", posBP: ["الحكومة الافتتاحية", "المعارضة الافتتاحية", "الحكومة الختامية", "المعارضة الختامية"], posTwo: ["الحكومة", "المعارضة"], share: "مشاركة", prevMotion: "المذكرة السابقة", searchPh: "ابحث في المذكرات", noResults: "لم يُعثر على شيء", found: n => `النتائج: ${n}`, modeTeams: "الفرق", modePeople: "المشاركون", perTeam: n => `${n} في كل فريق`, participantN: n => `المشارك ${n}`, speakerN: n => `المتحدث ${n}`, judges: "الحكّام", needMore: n => `يلزم ${n} مشاركين آخرين`, peopleCount: (h, n) => `${h} من ${n}`, motionLabel: "المذكرة", libraryTitle: "المكتبة", roundTitle: "الجولة", randomTitle: "عشوائي", randomFromCat: "عشوائي من هذه الفئة", savePreset: x => `حفظ ${x}`, removePreset: "حذف" },
+  id: { filtersTitle: "Filter", timerTitle: "Timer", prep: "Persiapan", speech: "Pidato", start: "Mulai", pause: "Jeda", resume: "Lanjutkan", reset: "Atur ulang", protectedTime: "Waktu terlindungi", timeUp: "Waktu habis", overtime: "Lewat waktu", positions: "Posisi", positionsTitle: "Posisi tim", twoTeams: "2 tim", fourTeams: "4 tim (BP)", teamsLabel: "Tim", teamN: n => `Tim ${n}`, shuffle: "Bagi posisi", posBP: ["Pemerintah Pembuka", "Oposisi Pembuka", "Pemerintah Penutup", "Oposisi Penutup"], posTwo: ["Pemerintah", "Oposisi"], share: "Bagikan", prevMotion: "Mosi sebelumnya", searchPh: "Cari mosi", noResults: "Tidak ada hasil", found: n => `Ditemukan: ${n}`, modeTeams: "Tim", modePeople: "Peserta", perTeam: n => `${n} per tim`, participantN: n => `Peserta ${n}`, speakerN: n => `Pembicara ${n}`, judges: "Juri", needMore: n => `Butuh ${n} peserta lagi`, peopleCount: (h, n) => `${h} dari ${n}`, motionLabel: "Mosi", libraryTitle: "Perpustakaan", roundTitle: "Ronde", randomTitle: "Acak", randomFromCat: "Acak dari kategori ini", savePreset: x => `Simpan ${x}`, removePreset: "Hapus" }
 };
 for (const code in i18nExtra2) Object.assign(i18n[code], i18nExtra2[code]);
 
@@ -400,6 +400,8 @@ for (const code in i18nExtra2) Object.assign(i18n[code], i18nExtra2[code]);
 const ic = body => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
 const heartPath = `<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>`;
 const I = {
+  chevRight: ic(`<path d="m9 6 6 6-6 6"/>`),
+  chevLeft: ic(`<path d="m15 6-6 6 6 6"/>`),
   share: ic(`<path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v5a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-5"/>`),
   back: ic(`<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>`),
   timer: ic(`<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M10 2h4"/>`),
@@ -614,22 +616,18 @@ const resCard = $("res-card");
 const cardBody = $("card-body");
 const cardCat = $("card-cat");
 const refineBtn = $("refine-btn");
-const categoryGrid = $("category-grid");
 const likedList = $("liked-list");
-const allList = $("all-list");
 const navHighlight = $("nav-highlight");
 const navBtns = document.querySelectorAll(".nav-btn");
 
 document.querySelector(".nav-icon-grid").innerHTML = I.grid;
-document.querySelector(".nav-icon-list").innerHTML = I.list;
+document.querySelector(".nav-icon-round").innerHTML = I.timer;
 document.querySelector(".nav-icon-dice").innerHTML = I.cards;
 document.querySelector(".nav-icon-ai").innerHTML = I.sparkle;
 document.querySelector(".nav-icon-heart").innerHTML = I.heartFill;
 $("another-icon").innerHTML = I.refresh;
 $("share-icon").innerHTML = I.share;
 $("back-icon").innerHTML = I.back;
-$("timer-btn-ic").innerHTML = I.timer;
-$("pos-btn-ic").innerHTML = I.users;
 $("timer-mini-ic").innerHTML = I.timer;
 $("pos-shuffle-ic").innerHTML = I.shuffle;
 $("search-ic").innerHTML = I.search;
@@ -645,9 +643,9 @@ function showScreen(id) {
     btn.classList.toggle("active", on);
     if (on) moveHighlight(btn);
   });
-  if (id === "categories-screen") renderCategories();
+  if (id === "library-screen") renderLibrary();
   if (id === "liked-screen") renderLiked();
-  if (id === "all-screen") renderAll();
+  if (id === "round-screen") renderRound();
   if (id === "ai-screen") renderAi();
   document.querySelectorAll(`#${id} .scroller`).forEach(s => (s.scrollTop = 0));
 }
@@ -804,36 +802,161 @@ function renderRefinePill() {
   refineBtn.setAttribute("aria-label", `${t().filtersTitle}: ${tx.textContent}`);
 }
 
-// ==== ЭКРАН КАТЕГОРИЙ ====
+// ==== БИБЛИОТЕКА: поиск → сетка категорий → резолюции внутри категории ====
+const libList = $("lib-list");
+const searchInput = $("search-input");
+const searchClear = $("search-clear");
+const LIB_PAGE = 20;                 // сколько резолюций показывать за раз
+let libCat = null;                   // null — сетка; "all" — все резолюции; иначе ключ категории
+let searchTimer = null;
+const norm = str => str.toLocaleLowerCase().replace(/ё/g, "е");
+const noColon = str => str.replace(/\s*[:：]\s*$/, "");
+
 function categoryCard(key, name, count, onClick) {
   const card = document.createElement("button");
   card.className = "category-card";
   card.style.setProperty("--g", gradOf(key));
   card.style.setProperty("--sh", colorOf(key) + "99");
-  card.innerHTML = `<span class="cc-icon">${categoryIcons[key] || categoryIcons.all}</span><span class="cc-arrow">${I.arrow}</span><span class="cc-name"></span><span class="cc-count"></span>`;
+  card.innerHTML = `<span class="cc-icon">${categoryIcons[key] || categoryIcons.all}</span><span class="cc-arrow">${I.chevRight}</span><span class="cc-name"></span><span class="cc-count"></span>`;
   card.querySelector(".cc-name").textContent = name;
   card.querySelector(".cc-count").textContent = t().resolutions(count);
   card.addEventListener("click", onClick);
   return card;
 }
 
-function renderCategories() {
-  categoryGrid.innerHTML = "";
-  categoryGrid.appendChild(categoryCard("all", t().allCard, getAllResolutions().length, () => {
-    currentCategory = null;
+// Резолюция в списке: номер, текст, инфослайд, (категория), сердечко
+function motionItem(r, num, withCat, i) {
+  const div = document.createElement("div");
+  div.className = "acc-item";
+  div.style.setProperty("--i", Math.min(i, 10));
+  if (num) {
+    const n = document.createElement("span");
+    n.className = "acc-num";
+    n.textContent = String(num).padStart(2, "0");
+    div.appendChild(n);
+  }
+  const txt = document.createElement("div");
+  txt.className = "acc-text";
+  txt.textContent = textOf(r);
+  addInfoslide(txt, r);
+  if (withCat) {
+    const tags = document.createElement("div");
+    tags.className = "liked-tags";
+    tags.appendChild(catChip(r.cat));
+    txt.appendChild(tags);
+  }
+  div.append(txt, heartButton(r.id));
+  return div;
+}
+
+// Список с кнопкой «Показать ещё»
+function pagedList(list, withCat, numbered) {
+  const wrap = document.createElement("div");
+  wrap.className = "lib-items";
+  const more = document.createElement("button");
+  more.className = "acc-more";
+  let shown = 0;
+  function showMore() {
+    list.slice(shown, shown + LIB_PAGE).forEach((r, i) => wrap.insertBefore(motionItem(r, numbered ? shown + i + 1 : 0, withCat, i), more));
+    shown += LIB_PAGE;
+    more.classList.toggle("hidden", shown >= list.length);
+    if (shown < list.length) more.innerHTML = `<span>${t().showMore(Math.min(LIB_PAGE, list.length - shown))}</span>${I.chevron}`;
+    fxKick(500);
+  }
+  more.addEventListener("click", showMore);
+  wrap.appendChild(more);
+  showMore();
+  return wrap;
+}
+
+function openLibCat(key) {
+  libCat = key;
+  renderLibrary();
+  libList.scrollTop = 0;
+}
+
+function renderLibGrid() {
+  const grid = document.createElement("div");
+  grid.className = "cat-grid";
+  grid.appendChild(categoryCard("all", t().allCard, getAllResolutions().length, () => openLibCat("all")));
+  for (const key of catKeysInOrder()) {
+    grid.appendChild(categoryCard(key, catName(key), cats()[key].length, () => openLibCat(key)));
+  }
+  libList.appendChild(grid);
+}
+
+function renderLibCat() {
+  const isAll = libCat === "all";
+  const list = isAll ? getAllResolutions() : cats()[libCat];
+  // шапка: «назад к категориям», название, сколько резолюций, «Рандом из категории»
+  const bar = document.createElement("div");
+  bar.className = "lib-bar";
+  const back = document.createElement("button");
+  back.className = "lib-back";
+  back.innerHTML = `${I.chevLeft}<span></span>`;
+  back.lastChild.textContent = noColon(t().categoriesTitle);
+  back.addEventListener("click", () => { libCat = null; renderLibrary(); libList.scrollTop = 0; });
+  const title = document.createElement("div");
+  title.className = "lib-title";
+  const name = document.createElement("div");
+  name.className = "lib-name";
+  name.innerHTML = `<b></b><span></span>`;
+  name.querySelector("b").textContent = isAll ? t().allCard : catName(libCat);
+  name.querySelector("span").textContent = t().resolutions(list.length);
+  const rnd = document.createElement("button");
+  rnd.className = "tool-pill lib-random";
+  rnd.innerHTML = `<span class="tool-ic">${I.cards}</span><span class="tool-tx"></span>`;
+  rnd.querySelector(".tool-tx").textContent = t().randomTitle;
+  rnd.setAttribute("aria-label", t().randomFromCat);
+  rnd.addEventListener("click", () => {
+    currentCategory = isAll ? null : libCat;
     renderRefinePill();
     showMainResolution();
     showScreen("main-screen");
-  }));
-  for (const key of catKeysInOrder()) {
-    categoryGrid.appendChild(categoryCard(key, catName(key), cats()[key].length, () => {
-      currentCategory = key;
-      renderRefinePill();
-      showMainResolution();
-      showScreen("main-screen");
-    }));
-  }
+  });
+  const icon = catIcon(isAll ? "all" : libCat);
+  icon.classList.add("lib-ic");
+  title.append(icon, name, rnd);
+  bar.append(back, title);
+  libList.appendChild(bar);
+  libList.appendChild(pagedList(list, isAll, true));
 }
+
+// Поиск по всем резолюциям (на текущем языке и по английскому оригиналу)
+function renderSearch(query) {
+  const words = norm(query).split(/\s+/).filter(Boolean);
+  const hits = getAllResolutions().filter(r => {
+    const hay = norm(textOf(r) + " " + r.en);
+    return words.every(w => hay.includes(w));
+  });
+  const head = document.createElement("p");
+  head.className = "search-count";
+  head.textContent = hits.length ? t().found(hits.length) : t().noResults;
+  libList.appendChild(head);
+  if (hits.length) libList.appendChild(pagedList(hits, true, false));
+}
+
+function renderLibrary() {
+  $("lib-sub").textContent = `${t().resolutions(getAllResolutions().length)} · ${t().categories(Object.keys(cats()).length)}`;
+  libList.innerHTML = "";
+  const query = searchInput.value.trim();
+  if (query.length >= 2) renderSearch(query);
+  else if (libCat && (libCat === "all" || libCat in cats())) renderLibCat();
+  else { libCat = null; renderLibGrid(); }
+  fxKick(500);
+}
+
+searchInput.addEventListener("input", () => {
+  searchClear.classList.toggle("hidden", !searchInput.value);
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { renderLibrary(); libList.scrollTop = 0; }, 150);
+});
+searchClear.addEventListener("click", () => {
+  searchInput.value = "";
+  searchClear.classList.add("hidden");
+  renderLibrary();
+  searchInput.focus();
+});
 
 // Кнопка «Инфослайд» с раскрывающимся текстом (для списков)
 function addInfoslide(parent, r) {
@@ -872,127 +995,6 @@ function heartButton(id, onChange) {
     if (onChange) onChange(liked);
   });
   return like;
-}
-
-// ==== ЭКРАН «ВСЕ РЕЗОЛЮЦИИ» ====
-const PAGE_SIZE = 10; // сколько резолюций показывать за один раз
-
-// Поиск по всем резолюциям (на текущем языке и по английскому оригиналу)
-const searchInput = $("search-input");
-const searchClear = $("search-clear");
-const norm = str => str.toLocaleLowerCase().replace(/ё/g, "е");
-let searchTimer = null;
-
-function renderSearch(query) {
-  allList.innerHTML = "";
-  const words = norm(query).split(/\s+/).filter(Boolean);
-  const hits = getAllResolutions().filter(r => {
-    const hay = norm(textOf(r) + " " + r.en);
-    return words.every(w => hay.includes(w));
-  });
-  const head = document.createElement("p");
-  head.className = "search-count";
-  head.textContent = hits.length ? t().found(hits.length) : t().noResults;
-  allList.appendChild(head);
-  let shown = 0;
-  const more = document.createElement("button");
-  more.className = "acc-more";
-  function showMore() {
-    hits.slice(shown, shown + 30).forEach((r, i) => {
-      const div = document.createElement("div");
-      div.className = "acc-item search-item";
-      div.style.setProperty("--i", Math.min(i, 10));
-      const txt = document.createElement("div");
-      txt.className = "acc-text";
-      txt.textContent = textOf(r);
-      addInfoslide(txt, r);
-      const tags = document.createElement("div");
-      tags.className = "liked-tags";
-      tags.appendChild(catChip(r.cat));
-      txt.appendChild(tags);
-      div.append(txt, heartButton(r.id));
-      allList.insertBefore(div, more);
-    });
-    shown += 30;
-    more.classList.toggle("hidden", shown >= hits.length);
-    if (shown < hits.length) more.innerHTML = `<span>${t().showMore(Math.min(30, hits.length - shown))}</span>${I.chevron}`;
-  }
-  more.addEventListener("click", showMore);
-  allList.appendChild(more);
-  showMore();
-  allList.scrollTop = 0;
-}
-
-searchInput.addEventListener("input", () => {
-  searchClear.classList.toggle("hidden", !searchInput.value);
-  clearTimeout(searchTimer);
-  searchTimer = setTimeout(renderAll, 150);
-});
-searchClear.addEventListener("click", () => {
-  searchInput.value = "";
-  searchClear.classList.add("hidden");
-  renderAll();
-  searchInput.focus();
-});
-
-function renderAll() {
-  allList.innerHTML = "";
-  $("all-sub").textContent = `${t().resolutions(getAllResolutions().length)} · ${t().categories(Object.keys(cats()).length)}`;
-  const query = searchInput.value.trim();
-  if (query.length >= 2) { renderSearch(query); fxKick(400); return; }
-
-  for (const key of catKeysInOrder()) {
-    const list = cats()[key];
-    let shown = 0; // сколько резолюций уже выведено в этой категории
-
-    const card = document.createElement("div");
-    card.className = "acc-card";
-    card.innerHTML = `
-      <button class="acc-head" aria-expanded="false">
-        <span class="acc-title"></span>
-        <span class="acc-chevron">${I.chevron}</span>
-      </button>
-      <div class="acc-body"><div class="acc-inner"><div class="acc-pad">
-        <div class="acc-items"></div>
-        <button class="acc-more hidden"></button>
-      </div></div></div>`;
-    const head = card.querySelector(".acc-head");
-    head.prepend(catIcon(key));
-    card.querySelector(".acc-title").textContent = catName(key);
-    const items = card.querySelector(".acc-items");
-    const more = card.querySelector(".acc-more");
-
-    function showMore() {
-      const next = list.slice(shown, shown + PAGE_SIZE);
-      next.forEach((r, i) => {
-        const div = document.createElement("div");
-        div.className = "acc-item";
-        div.style.setProperty("--i", i); // задержка анимации появления
-        const num = document.createElement("span");
-        num.className = "acc-num";
-        num.textContent = String(shown + i + 1).padStart(2, "0");
-        const txt = document.createElement("div");
-        txt.className = "acc-text";
-        txt.textContent = textOf(r);
-        addInfoslide(txt, r);
-        div.append(num, txt, heartButton(r.id));
-        items.appendChild(div);
-      });
-      shown += next.length;
-      const left = list.length - shown;
-      more.classList.toggle("hidden", left <= 0);
-      if (left > 0) more.innerHTML = `<span>${t().showMore(Math.min(PAGE_SIZE, left))}</span>${I.chevron}`;
-    }
-
-    head.addEventListener("click", () => {
-      const opening = !card.classList.contains("open");
-      card.classList.toggle("open", opening);
-      head.setAttribute("aria-expanded", String(opening));
-      if (opening && shown === 0) showMore(); // резолюции рисуются при первом открытии
-    });
-    more.addEventListener("click", showMore);
-    allList.appendChild(card);
-  }
 }
 
 // ==== ЭКРАН ЛАЙКНУТЫХ ====
@@ -1446,13 +1448,16 @@ settingsBtn.addEventListener("click", openSettings);
 settingsClose.addEventListener("click", closeSettings);
 settingsOverlay.addEventListener("click", e => { if (e.target === settingsOverlay) closeSettings(); });
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") { closeSettings(); closeRefine(); closeTimer(); closePos(); return; }
+  if (e.key === "Escape") { closeSettings(); closeRefine(); return; }
   // горячие клавиши на ноутбуке: пробел / → — новая резолюция, L — лайк (только на экране рандома)
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const sheetOpen = [...document.querySelectorAll(".sheet-overlay")].some(o => !o.classList.contains("hidden"));
   const onMain = !$("main-screen").classList.contains("hidden");
+  const onRound = !$("round-screen").classList.contains("hidden");
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName);
-  if (sheetOpen || !onMain || typing || !currentResolution) return;
+  if (sheetOpen || typing) return;
+  if (onRound && e.key === " ") { e.preventDefault(); toggleTimer(); return; }  // пробел — старт/пауза таймера
+  if (!onMain || !currentResolution) return;
   if (e.key === " " || e.key === "ArrowRight") { e.preventDefault(); showMainResolution(); }
   else if (e.key === "ArrowLeft") { e.preventDefault(); showPrevResolution(); }
   else if (e.key === "l" || e.key === "L" || e.key === "д" || e.key === "Д") { if (toggleLike(currentResolution.id)) pop(likeIcon); }
@@ -1476,15 +1481,13 @@ function applyStaticTexts() {
   $("copy-btn").setAttribute("aria-label", t().copyLabel);
   $("share-btn").setAttribute("aria-label", t().share);
   $("back-btn").setAttribute("aria-label", t().prevMotion);
-  $("timer-close").setAttribute("aria-label", t().close);
-  $("pos-close").setAttribute("aria-label", t().close);
-  $("pos-btn").setAttribute("aria-label", t().positionsTitle);
   timerMini.setAttribute("aria-label", t().timerTitle);
   searchInput.placeholder = t().searchPh;
   searchInput.setAttribute("aria-label", t().searchPh);
   searchClear.setAttribute("aria-label", t().close);
-  $("timer-close").innerHTML = I.close;
-  $("pos-close").innerHTML = I.close;
+  // подписи кнопок навбара для экранных читалок и подсказок при наведении
+  const navNames = { "library-screen": t().libraryTitle, "ai-screen": t().aiTitle, "main-screen": t().randomTitle, "round-screen": t().roundTitle, "liked-screen": noColon(t().likedTitle) };
+  navBtns.forEach(b => { b.setAttribute("aria-label", navNames[b.dataset.screen]); b.title = navNames[b.dataset.screen]; });
   $("another-btn").setAttribute("aria-label", t().newLabel);
   renderRefinePill();
 }
@@ -1499,7 +1502,7 @@ function rerenderLang() {
   if (!settingsOverlay.classList.contains("hidden")) renderLangList();
   if (!refineOverlay.classList.contains("hidden")) { renderFormatList(); renderCatsList(); }
   renderTimer();
-  if (!posOverlay.classList.contains("hidden")) renderPosTeams();
+
 }
 
 async function setLang(code) {
@@ -1512,20 +1515,29 @@ async function setLang(code) {
   if (active) active.focus({ preventScroll: true });
 }
 
-// ==== ТАЙМЕР: подготовка и речи ====
+// ==== ТАЙМЕР: подготовка и речи (экран «Раунд») ====
 // Время считается от отметки «когда закончится», поэтому таймер не сбивается,
 // если вкладку свернуть или телефон заблокировать. Состояние переживает перезагрузку.
+// Пресеты свои у каждого режима: любое время можно сохранить кнопкой «Сохранить 7:30».
 const TIMER_KEY = "randomizer-timer";
-const PREP_PRESETS = [10, 15, 20, 30];      // минуты
-const SPEECH_PRESETS = [3, 4, 5, 7, 8];
+const PRESETS_KEY = "randomizer-timer-presets";
+const DEFAULT_PRESETS = { prep: [600, 900, 1200, 1800], speech: [240, 300, 360, 420, 480] }; // секунды
+const STEP = 30;                            // шаг кнопок −/+ (секунд)
 const GRACE = 15;                           // секунд льготного времени после конца речи
 const timer = Object.assign(
-  { mode: "prep", total: 15 * 60, endAt: 0, left: 15 * 60, running: false, fired: [] },
+  { mode: "prep", total: 900, endAt: 0, left: 900, running: false, fired: [], last: { prep: 900, speech: 420 } },
   (() => { try { return JSON.parse(localStorage.getItem(TIMER_KEY)) || {}; } catch (e) { return {}; } })()
 );
+if (!timer.last) timer.last = { prep: 900, speech: 420 };
+let presets = (() => {
+  try {
+    const p = JSON.parse(localStorage.getItem(PRESETS_KEY));
+    if (p && Array.isArray(p.prep) && Array.isArray(p.speech)) return p;
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_PRESETS));
+})();
 const saveTimer = () => { try { localStorage.setItem(TIMER_KEY, JSON.stringify(timer)); } catch (e) {} };
-const timerOverlay = $("timer-overlay");
-const timerBtn = $("timer-btn");
+const savePresets = () => { try { localStorage.setItem(PRESETS_KEY, JSON.stringify(presets)); } catch (e) {} };
 const timerMini = $("timer-mini");
 const RING_LEN = 2 * Math.PI * 90;
 let timerTick = null, audioCtx = null, wakeLock = null;
@@ -1537,6 +1549,7 @@ const fmtTime = s => {
   const neg = s < 0, a = Math.abs(s);
   return (neg ? "+" : "") + Math.floor(a / 60) + ":" + String(a % 60).padStart(2, "0");
 };
+const roundVisible = () => !$("round-screen").classList.contains("hidden");
 
 // Короткие сигналы через Web Audio (+ вибрация на Android)
 function beep(times = 1) {
@@ -1558,7 +1571,7 @@ function beep(times = 1) {
   if (times > 0 && navigator.vibrate) navigator.vibrate(Array.from({ length: times * 2 - 1 }, (_, i) => (i % 2 ? 120 : 200)));
 }
 
-// Сигналы: речь — конец 1-й минуты, начало последней минуты (защищённое время), конец, конец льготного времени.
+// Сигналы: речь — конец 1-й минуты и начало последней (защищённое время), конец, конец льготного времени.
 // Подготовка — за 5 минут, за 1 минуту и в конце.
 function timerSignals() {
   const s = [];
@@ -1576,9 +1589,14 @@ function timerSignals() {
 function renderTimer() {
   const left = timerLeft();
   const label = fmtTime(left);
+  // мини-таймер над панелью — на всех экранах, кроме «Раунда», пока идёт отсчёт
+  $("timer-mini-tx").textContent = label;
+  timerMini.classList.toggle("hidden", !timer.running || roundVisible());
+  timerMini.classList.toggle("over", left < 0);
+  if (!roundVisible()) return;
+
   $("timer-time").textContent = label;
   $("timer-time").classList.toggle("over", left < 0);
-  // полоска по кругу: сколько осталось
   const frac = Math.max(0, Math.min(1, left / timer.total));
   const ring = $("timer-ring");
   ring.style.strokeDasharray = RING_LEN;
@@ -1591,34 +1609,46 @@ function renderTimer() {
   $("timer-note").textContent = note;
   $("timer-start").innerHTML = `<span class="tool-ic">${timer.running ? I.pause : I.play}</span><span>${timer.running ? t().pause : (left !== timer.total ? t().resume : t().start)}</span>`;
   document.querySelectorAll("#timer-mode button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.mode === timer.mode)));
-  // ярлыки на главном и мини-таймер на других экранах
-  const active = timer.running || left !== timer.total;
-  $("timer-btn-tx").textContent = active ? label : t().timerTitle;
-  timerBtn.classList.toggle("live", timer.running);
-  timerBtn.classList.toggle("idle", !active);
-  timerBtn.setAttribute("aria-label", active ? `${t().timerTitle}: ${label}` : t().timerTitle);
-  timerBtn.classList.toggle("over", active && left < 0);
-  $("timer-mini-tx").textContent = label;
-  const onMain = !$("main-screen").classList.contains("hidden");
-  timerMini.classList.toggle("hidden", !timer.running || onMain || !timerOverlay.classList.contains("hidden"));
-  timerMini.classList.toggle("over", left < 0);
+  // «Сохранить 7:30» — только если такого времени ещё нет среди пресетов
+  const save = $("timer-save");
+  const known = presets[timer.mode].includes(timer.total);
+  save.classList.toggle("hidden", known);
+  save.textContent = t().savePreset(fmtTime(timer.total));
 }
 
 function renderTimerPresets() {
   const box = $("timer-presets");
   box.innerHTML = "";
-  (timer.mode === "speech" ? SPEECH_PRESETS : PREP_PRESETS).forEach(m => {
+  presets[timer.mode].slice().sort((a, b) => a - b).forEach(sec => {
     const chip = document.createElement("button");
-    chip.className = "chip plain";
-    chip.setAttribute("aria-pressed", String(timer.total === m * 60));
-    chip.textContent = `${m}:00`;
-    chip.addEventListener("click", () => setTimerTotal(m * 60));
+    const on = timer.total === sec;
+    chip.className = "chip plain preset-chip";
+    chip.setAttribute("aria-pressed", String(on));
+    chip.textContent = fmtTime(sec);
+    chip.addEventListener("click", () => { if (!on) setTimerTotal(sec); });
+    // у выбранного пресета — крестик «удалить» (последний не удаляется)
+    if (on && presets[timer.mode].length > 1) {
+      const x = document.createElement("span");
+      x.className = "preset-x";
+      x.setAttribute("role", "button");
+      x.setAttribute("aria-label", `${t().removePreset} ${fmtTime(sec)}`);
+      x.innerHTML = I.close;
+      x.addEventListener("click", e => {
+        e.stopPropagation();
+        presets[timer.mode] = presets[timer.mode].filter(v => v !== sec);
+        savePresets();
+        renderTimerPresets();
+        renderTimer();
+      });
+      chip.appendChild(x);
+    }
     box.appendChild(chip);
   });
 }
 
 function setTimerTotal(sec) {
-  timer.total = Math.max(60, Math.min(90 * 60, sec));
+  timer.total = Math.max(30, Math.min(90 * 60, sec));
+  timer.last[timer.mode] = timer.total;
   timer.left = timer.total;
   timer.running = false;
   timer.endAt = 0;
@@ -1648,7 +1678,7 @@ function startTick() {
         saveTimer();
       }
     }
-    // после льготного времени подготовка останавливается на нуле, речь продолжает считать «сверх»
+    // подготовка останавливается на нуле, речь продолжает считать «сверх времени»
     if (timer.mode === "prep" && left <= 0) {
       timer.running = false; timer.left = 0; saveTimer(); stopTick();
     }
@@ -1675,26 +1705,28 @@ function toggleTimer() {
 
 $("timer-start").addEventListener("click", toggleTimer);
 $("timer-reset").addEventListener("click", () => setTimerTotal(timer.total));
-$("timer-minus").addEventListener("click", () => setTimerTotal(timer.total - 60));
-$("timer-plus").addEventListener("click", () => setTimerTotal(timer.total + 60));
+$("timer-minus").addEventListener("click", () => setTimerTotal(timer.total - STEP));
+$("timer-plus").addEventListener("click", () => setTimerTotal(timer.total + STEP));
+$("timer-save").addEventListener("click", () => {
+  if (!presets[timer.mode].includes(timer.total)) presets[timer.mode].push(timer.total);
+  savePresets();
+  renderTimerPresets();
+  renderTimer();
+});
 document.querySelectorAll("#timer-mode button").forEach(b => b.addEventListener("click", () => {
   if (b.dataset.mode === timer.mode) return;
   timer.mode = b.dataset.mode;
-  setTimerTotal(timer.mode === "speech" ? 7 * 60 : 15 * 60);
+  setTimerTotal(timer.last[timer.mode] || (timer.mode === "speech" ? 420 : 900));
 }));
-function openTimer(opener) {
-  renderTimerPresets();
-  renderTimer();
-  openSheet(timerOverlay, opener);
-  renderTimer();
-}
-function closeTimer() { if (closeSheet(timerOverlay, timerBtn)) setTimeout(renderTimer, 300); }
-timerBtn.addEventListener("click", () => openTimer(timerBtn));
-timerMini.addEventListener("click", () => openTimer(timerMini));
-$("timer-close").addEventListener("click", closeTimer);
-timerOverlay.addEventListener("click", e => { if (e.target === timerOverlay) closeTimer(); });
+timerMini.addEventListener("click", () => showScreen("round-screen"));
 if (timer.running) startTick();
 document.addEventListener("visibilitychange", () => { if (!document.hidden && timer.running) { keepAwake(true); renderTimer(); } });
+
+function renderRound() {
+  renderTimerPresets();
+  renderTimer();
+  renderPosTeams();
+}
 
 // ==== ПОЗИЦИИ КОМАНД ====
 // Режим «Команды»: вписываешь названия команд, позиции раздаются командам.
@@ -1704,8 +1736,6 @@ const POS_KEY = "randomizer-positions";
 const posState = Object.assign({ mode: "teams", n: 4, per: 2, teams: ["", "", "", ""], people: [] },
   (() => { try { return JSON.parse(localStorage.getItem(POS_KEY)) || {}; } catch (e) { return {}; } })());
 const savePos = () => { try { localStorage.setItem(POS_KEY, JSON.stringify(posState)); } catch (e) {} };
-const posOverlay = $("pos-overlay");
-const posBtn = $("pos-btn");
 const POS_COLORS = ["#8B7BFF", "#FF7A93", "#4FD1C5", "#FDBA74"];
 const MAX_PEOPLE = 16;
 let posLastText = "";   // результат текстом — для «Поделиться»
@@ -1870,10 +1900,6 @@ $("pos-share").addEventListener("click", () => {
   if (navigator.share) navigator.share({ text: `${posLastText}\n\n— Debavly` }).catch(() => {});
   else copyText(posLastText);
 });
-function closePos() { closeSheet(posOverlay, posBtn); }
-posBtn.addEventListener("click", () => { renderPosTeams(); openSheet(posOverlay, posBtn); });
-$("pos-close").addEventListener("click", closePos);
-posOverlay.addEventListener("click", e => { if (e.target === posOverlay) closePos(); });
 
 // ==== СТАРТ ====
 greetingIndex = Math.floor(Math.random() * t().greetings.length);
@@ -1895,8 +1921,7 @@ const FX_INSET = 30;
 const FX_MIN_SCALE = 0.8;
 const FX_MIN_OPACITY = 0.25;
 const FX_LISTS = [
-  { scroller: "#category-grid", items: ".category-card" },
-  { scroller: "#all-list",      items: ".acc-card, .search-item" },
+  { scroller: "#lib-list",      items: ".category-card, .acc-item" },
   { scroller: "#liked-list",    items: ".liked-item" }
 ];
 const fxClamp = v => Math.min(1, Math.max(0, v));

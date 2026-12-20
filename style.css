@@ -72,7 +72,7 @@ button { font-family: inherit; color: inherit; }
   to   { opacity: 1; transform: none; }
 }
 
-.screen-head { flex: none; padding-right: 52px; margin-bottom: 22px; }
+.screen-head { flex: none; margin-bottom: 22px; }
 .screen-head h2 {
   margin: 0;
   font-size: 30px;
@@ -118,9 +118,7 @@ button { font-family: inherit; color: inherit; }
 .round-btn:active, .circle-btn:active { transform: scale(0.92); }
 
 #settings-btn {
-  position: absolute;
-  top: calc(var(--top) - 3px);
-  right: var(--side);
+  flex: none;
   width: 42px;
   height: 42px;
   background: var(--surface-2);
@@ -343,7 +341,7 @@ button { font-family: inherit; color: inherit; }
 .nav-btn:active svg { transform: scale(0.88); }
 
 /* ===== КАТЕГОРИИ (цветные карточки) ===== */
-#category-grid {
+.cat-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-auto-rows: auto;
@@ -987,10 +985,11 @@ button:focus-visible { outline: 2px solid #A99DFF; outline-offset: 2px; }
     padding-left: max(var(--side), calc((100vw - var(--col)) / 2));
     padding-right: max(var(--side), calc((100vw - var(--col)) / 2));
   }
-  #categories-screen { --col: 1040px; }
+  #library-screen { --col: 920px; }
+  #round-screen { --col: 640px; }
   #liked-screen { --col: 1040px; }
   #main-screen { --col: 680px; }
-  .ai-scroll {
+  .ai-scroll, .round-scroll {
     padding-left: max(var(--side), calc((100% - var(--col)) / 2));
     padding-right: max(var(--side), calc((100% - var(--col)) / 2));
   }
@@ -998,9 +997,6 @@ button:focus-visible { outline: 2px solid #A99DFF; outline-offset: 2px; }
   .screen-head h2 { font-size: 38px; }
   .screen-head { margin-bottom: 26px; padding-right: 0; }
 
-  /* шестерёнка — у правого края колонки, а не у края экрана */
-  #settings-btn { right: max(var(--side), calc((100% - 1040px) / 2)); top: calc(var(--top) - 1px); }
-  #main-screen .screen-head, #ai-screen .screen-head, #all-screen .screen-head { padding-right: 56px; }
 
   /* главный экран: карточка пропорциональная, а не во весь экран */
   .resolution-card { max-height: 760px; padding: 28px 32px 30px; }
@@ -1013,7 +1009,7 @@ button:focus-visible { outline: 2px solid #A99DFF; outline-offset: 2px; }
   .circle-btn svg { width: 21px; height: 21px; }
 
   /* категории: столько колонок, сколько влезает */
-  #category-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; }
+  .cat-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; }
   .cc-name { font-size: 19px; }
 
   /* лайкнутые: две колонки */
@@ -1265,7 +1261,7 @@ button:focus-visible { outline: 2px solid #A99DFF; outline-offset: 2px; }
 
 /* телефон боком: ряд инструментов — во вторую колонку рядом с заголовком */
 @media (max-height: 520px) {
-  #main-screen .tools-row { grid-column: 2; grid-row: 1; margin: 0 48px 8px 0; padding: 0; }
+  #main-screen .tools-row { grid-column: 2; grid-row: 1; margin: 0 0 8px; padding: 0; }
   .timer-face { width: 150px; margin: 10px auto; }
   .timer-time { font-size: 34px; }
 }
@@ -1291,3 +1287,79 @@ button:focus-visible { outline: 2px solid #A99DFF; outline-offset: 2px; }
 .pos-names { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; min-width: 0; }
 .pos-row .pos-name { font-size: 15.5px; }
 .pos-share { width: 100%; margin-top: 12px; flex: none; }
+
+
+/* =====================================================================
+   ШАПКА С ШЕСТЕРЁНКОЙ, БИБЛИОТЕКА, РАУНД
+   ===================================================================== */
+.head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.head-row h2 { min-width: 0; }
+.head-row #settings-btn { margin-top: 2px; }
+
+/* библиотека: шапка открытой категории */
+.lib-bar { margin-bottom: 14px; }
+.lib-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 12px -6px;
+  padding: 4px 8px 4px 2px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #B5ACFF;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lib-back svg { width: 18px; height: 18px; }
+.lib-title { display: flex; align-items: center; gap: 12px; }
+.lib-title .lib-ic { width: 44px; height: 44px; border-radius: 13px; }
+.lib-title .lib-ic svg { width: 22px; height: 22px; }
+.lib-name { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.lib-name b { font-size: 19px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.lib-name span { font-size: 13px; color: var(--muted); }
+.lib-random { flex: none; }
+.lib-items { display: flex; flex-direction: column; gap: 8px; }
+.lib-items .liked-tags { margin-top: 10px; }
+.cc-arrow svg { width: 18px; height: 18px; }
+
+/* раунд */
+#round-screen { padding: 0; }
+.round-scroll { padding: var(--top) var(--side) calc(var(--nav-space) + 24px); }
+.round-card {
+  margin-bottom: 14px;
+  padding: 16px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.round-card > .seg:first-child, .round-h + .seg { margin-top: 0; }
+.round-h { margin: 2px 2px 14px; font-size: 18px; font-weight: 700; }
+.timer-sub { display: flex; justify-content: center; gap: 22px; margin-top: 12px; }
+.timer-sub .sheet-all { margin: 0; }
+.timer-controls .circle-btn { font-size: 14px; }
+.preset-chip { gap: 6px; font-variant-numeric: tabular-nums; }
+.preset-x {
+  width: 18px;
+  height: 18px;
+  margin-right: -5px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+}
+.preset-x svg { width: 10px; height: 10px; }
+@media (hover: hover) and (pointer: fine) {
+  .lib-back:hover { background: rgba(117, 99, 255, 0.1); }
+  .preset-x:hover { background: rgba(255, 94, 122, 0.5); }
+}
+@media (max-height: 520px) {
+  .head-row #settings-btn { margin-top: 0; }
+}
+@media (min-width: 700px) and (min-height: 521px) {
+  .round-scroll {
+    padding-left: max(var(--side), calc((100% - 640px) / 2));
+    padding-right: max(var(--side), calc((100% - 640px) / 2));
+  }
+}

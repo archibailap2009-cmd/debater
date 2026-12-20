@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 
@@ -26,15 +26,14 @@
       <div class="splash-tag" id="splash-tag"></div>
     </div>
 
-    <button id="settings-btn" class="round-btn" aria-haspopup="dialog" aria-controls="settings-sheet"><span id="settings-icon"></span></button>
-
     <!-- ===== ГЛАВНЫЙ ЭКРАН (рандом) ===== -->
     <section id="main-screen" class="screen hidden">
-      <div class="screen-head"><h2 id="greeting"></h2></div>
+      <div class="screen-head head-row">
+        <h2 id="greeting"></h2>
+        <button id="settings-btn" class="round-btn" aria-haspopup="dialog" aria-controls="settings-sheet"><span id="settings-icon"></span></button>
+      </div>
       <div class="tools-row">
         <button id="refine-btn" class="refine-pill" aria-haspopup="dialog" aria-controls="refine-sheet"></button>
-        <button id="timer-btn" class="tool-pill" aria-haspopup="dialog" aria-controls="timer-sheet"><span class="tool-ic" id="timer-btn-ic"></span><span class="tool-tx" id="timer-btn-tx"></span></button>
-        <button id="pos-btn" class="tool-pill" aria-haspopup="dialog" aria-controls="pos-sheet"><span class="tool-ic" id="pos-btn-ic"></span><span class="tool-tx" data-i18n="positions"></span></button>
       </div>
       <div class="resolution-card" id="res-card">
         <div class="card-top" id="card-cat"></div>
@@ -54,21 +53,15 @@
       </div>
     </section>
 
-    <!-- ===== КАТЕГОРИИ ===== -->
-    <section id="categories-screen" class="screen list-screen hidden">
-      <div class="screen-head"><h2 data-i18n="categoriesTitle"></h2></div>
-      <div id="category-grid" class="scroller"></div>
-    </section>
-
-    <!-- ===== ВСЕ РЕЗОЛЮЦИИ ===== -->
-    <section id="all-screen" class="screen list-screen hidden">
-      <div class="screen-head"><h2 data-i18n="allTitle"></h2><p class="screen-sub"><span class="sub-dot"></span><span id="all-sub"></span></p></div>
+    <!-- ===== БИБЛИОТЕКА: поиск, сетка категорий, резолюции внутри категории ===== -->
+    <section id="library-screen" class="screen list-screen hidden">
+      <div class="screen-head"><h2 data-i18n="libraryTitle"></h2><p class="screen-sub"><span class="sub-dot"></span><span id="lib-sub"></span></p></div>
       <div class="search-box">
         <span class="search-ic" id="search-ic"></span>
         <input id="search-input" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
         <button id="search-clear" class="search-clear hidden"></button>
       </div>
-      <div id="all-list" class="scroller"></div>
+      <div id="lib-list" class="scroller"></div>
     </section>
 
     <!-- ===== ИИ-ГЕНЕРАЦИЯ ===== -->
@@ -93,6 +86,64 @@
       </div>
     </section>
 
+    <!-- ===== РАУНД: таймер и позиции ===== -->
+    <section id="round-screen" class="screen hidden">
+      <div class="round-scroll scroller">
+        <div class="screen-head"><h2 data-i18n="roundTitle"></h2></div>
+
+        <div class="round-card">
+          <div class="seg" id="timer-mode" role="tablist">
+            <button data-mode="prep" role="tab" data-i18n="prep"></button>
+            <button data-mode="speech" role="tab" data-i18n="speech"></button>
+          </div>
+          <div class="timer-face">
+            <svg class="timer-ring" viewBox="0 0 200 200" aria-hidden="true">
+              <circle class="ring-bg" cx="100" cy="100" r="90"/>
+              <circle class="ring-fg" id="timer-ring" cx="100" cy="100" r="90"/>
+            </svg>
+            <div class="timer-center">
+              <div id="timer-time" class="timer-time" role="timer" aria-live="off">15:00</div>
+              <div id="timer-note" class="timer-note"></div>
+            </div>
+          </div>
+          <div class="chip-list timer-presets" id="timer-presets"></div>
+          <div class="timer-controls">
+            <button class="circle-btn" id="timer-minus">−30</button>
+            <button class="big-btn" id="timer-start"></button>
+            <button class="circle-btn" id="timer-plus">+30</button>
+          </div>
+          <div class="timer-sub">
+            <button class="sheet-all" id="timer-reset" data-i18n="reset"></button>
+            <button class="sheet-all hidden" id="timer-save"></button>
+          </div>
+        </div>
+
+        <div class="round-card">
+          <h3 class="round-h" data-i18n="positionsTitle"></h3>
+          <div class="seg" id="pos-mode">
+            <button data-mode="teams" data-i18n="modeTeams"></button>
+            <button data-mode="people" data-i18n="modePeople"></button>
+          </div>
+          <div class="seg seg-small" id="pos-count">
+            <button data-n="2" data-i18n="twoTeams"></button>
+            <button data-n="4" data-i18n="fourTeams"></button>
+          </div>
+          <div class="seg seg-small" id="pos-per">
+            <button data-per="2"></button>
+            <button data-per="3"></button>
+          </div>
+          <div class="sheet-row">
+            <p class="sheet-section" id="pos-section"></p>
+            <span class="pos-count-note" id="pos-count-note"></span>
+          </div>
+          <div id="pos-teams" class="pos-teams"></div>
+          <button class="big-btn sheet-done" id="pos-shuffle"><span id="pos-shuffle-ic"></span><span data-i18n="shuffle"></span></button>
+          <div id="pos-result" class="pos-result"></div>
+          <button class="pill-btn pos-share hidden" id="pos-share"><span class="pill-ic" id="pos-share-ic"></span><span class="pill-tx" data-i18n="share"></span></button>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== ЛАЙКНУТЫЕ ===== -->
     <section id="liked-screen" class="screen list-screen hidden">
       <div class="screen-head"><h2 data-i18n="likedTitle"></h2><p class="screen-sub"><span class="sub-dot red"></span><span id="liked-sub"></span></p></div>
@@ -102,10 +153,10 @@
     <!-- ===== НИЖНЯЯ ПАНЕЛЬ ===== -->
     <nav id="bottom-nav">
       <div class="nav-highlight" id="nav-highlight"></div>
-      <button class="nav-btn" data-screen="categories-screen"><span class="nav-icon-grid"></span></button>
-      <button class="nav-btn" data-screen="all-screen"><span class="nav-icon-list"></span></button>
-      <button class="nav-btn" data-screen="main-screen"><span class="nav-icon-dice"></span></button>
+      <button class="nav-btn" data-screen="library-screen"><span class="nav-icon-grid"></span></button>
       <button class="nav-btn" data-screen="ai-screen"><span class="nav-icon-ai"></span></button>
+      <button class="nav-btn" data-screen="main-screen"><span class="nav-icon-dice"></span></button>
+      <button class="nav-btn" data-screen="round-screen"><span class="nav-icon-round"></span></button>
       <button class="nav-btn" data-screen="liked-screen"><span class="nav-icon-heart"></span></button>
     </nav>
 
@@ -144,77 +195,14 @@
       </div>
     </div>
 
-    <!-- ===== ТАЙМЕР (подготовка и речи) ===== -->
-    <div id="timer-overlay" class="sheet-overlay hidden">
-      <div id="timer-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="timer-title">
-        <div class="sheet-handle"></div>
-        <div class="sheet-head">
-          <h2 id="timer-title" data-i18n="timerTitle"></h2>
-          <button class="sheet-close" id="timer-close"></button>
-        </div>
-        <div class="seg" id="timer-mode" role="tablist">
-          <button data-mode="prep" role="tab" data-i18n="prep"></button>
-          <button data-mode="speech" role="tab" data-i18n="speech"></button>
-        </div>
-        <div class="timer-face">
-          <svg class="timer-ring" viewBox="0 0 200 200" aria-hidden="true">
-            <circle class="ring-bg" cx="100" cy="100" r="90"/>
-            <circle class="ring-fg" id="timer-ring" cx="100" cy="100" r="90"/>
-          </svg>
-          <div class="timer-center">
-            <div id="timer-time" class="timer-time" role="timer" aria-live="off">15:00</div>
-            <div id="timer-note" class="timer-note"></div>
-          </div>
-        </div>
-        <div class="chip-list timer-presets" id="timer-presets"></div>
-        <div class="timer-controls">
-          <button class="circle-btn" id="timer-minus">−1</button>
-          <button class="big-btn" id="timer-start"></button>
-          <button class="circle-btn" id="timer-plus">+1</button>
-        </div>
-        <button class="sheet-all timer-reset" id="timer-reset" data-i18n="reset"></button>
-      </div>
-    </div>
-
-    <!-- ===== ПОЗИЦИИ КОМАНД ===== -->
-    <div id="pos-overlay" class="sheet-overlay hidden">
-      <div id="pos-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="pos-title">
-        <div class="sheet-handle"></div>
-        <div class="sheet-head">
-          <h2 id="pos-title" data-i18n="positionsTitle"></h2>
-          <button class="sheet-close" id="pos-close"></button>
-        </div>
-        <div class="seg" id="pos-mode">
-          <button data-mode="teams" data-i18n="modeTeams"></button>
-          <button data-mode="people" data-i18n="modePeople"></button>
-        </div>
-        <div class="seg seg-small" id="pos-count">
-          <button data-n="2" data-i18n="twoTeams"></button>
-          <button data-n="4" data-i18n="fourTeams"></button>
-        </div>
-        <div class="seg seg-small" id="pos-per">
-          <button data-per="2"></button>
-          <button data-per="3"></button>
-        </div>
-        <div class="sheet-row">
-          <p class="sheet-section" id="pos-section"></p>
-          <span class="pos-count-note" id="pos-count-note"></span>
-        </div>
-        <div id="pos-teams" class="pos-teams"></div>
-        <button class="big-btn sheet-done" id="pos-shuffle"><span id="pos-shuffle-ic"></span><span data-i18n="shuffle"></span></button>
-        <div id="pos-result" class="pos-result"></div>
-        <button class="pill-btn pos-share hidden" id="pos-share"><span class="pill-ic" id="pos-share-ic"></span><span class="pill-tx" data-i18n="share"></span></button>
-      </div>
-    </div>
-
     <!-- мини-таймер поверх других экранов, пока идёт отсчёт -->
-    <button id="timer-mini" class="timer-mini hidden" aria-haspopup="dialog" aria-controls="timer-sheet"><span class="tool-ic" id="timer-mini-ic"></span><span id="timer-mini-tx"></span></button>
+    <button id="timer-mini" class="timer-mini hidden"><span class="tool-ic" id="timer-mini-ic"></span><span id="timer-mini-tx"></span></button>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </div>
 <!-- ?v=… — версия файлов: при каждом обновлении сайта увеличивай число (и APP_VERSION в script.js),
      иначе браузер может взять старый файл из кэша и всё сломается -->
-<script src="motions.js?v=17"></script>
-  <script src="script.js?v=17"></script>
+<script src="motions.js?v=18"></script>
+  <script src="script.js?v=18"></script>
 </body>
 </html>
