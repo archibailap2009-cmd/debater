@@ -5,7 +5,7 @@
 // Поддерживаемые языки. en встроен в motions.js, остальные — в lang/*.js
 const SUPPORTED_LANGS = ["ru", "en", "de", "es", "pt", "fr", "hi", "ar", "id"];
 const RTL_LANGS = ["ar"];
-const APP_VERSION = 16; // то же число, что ?v=… в index.html
+const APP_VERSION = 17; // то же число, что ?v=… в index.html
 // Названия языков на них самих (для списка в настройках)
 const LANG_NAMES = {
   ru: "Русский", en: "English", de: "Deutsch", es: "Español", pt: "Português",
@@ -384,15 +384,15 @@ for (const code in i18nExtra) Object.assign(i18n[code], i18nExtra[code]);
 
 // ==== НАДПИСИ: таймер, позиции, поиск, «поделиться», фильтры ====
 const i18nExtra2 = {
-  ru: { filtersTitle: "Фильтры", timerTitle: "Таймер", prep: "Подготовка", speech: "Речь", start: "Старт", pause: "Пауза", resume: "Продолжить", reset: "Сбросить", protectedTime: "Защищённое время", timeUp: "Время вышло", overtime: "Сверх времени", positions: "Позиции", positionsTitle: "Позиции команд", twoTeams: "2 команды", fourTeams: "4 команды (BP)", teamsLabel: "Команды", teamN: n => `Команда ${n}`, shuffle: "Распределить", posBP: ["Открывающее правительство", "Открывающая оппозиция", "Закрывающее правительство", "Закрывающая оппозиция"], posTwo: ["Правительство", "Оппозиция"], share: "Поделиться", prevMotion: "Предыдущая резолюция", searchPh: "Поиск по резолюциям", noResults: "Ничего не нашлось", found: n => `Найдено: ${n}` },
-  en: { filtersTitle: "Filters", timerTitle: "Timer", prep: "Prep", speech: "Speech", start: "Start", pause: "Pause", resume: "Resume", reset: "Reset", protectedTime: "Protected time", timeUp: "Time's up", overtime: "Overtime", positions: "Positions", positionsTitle: "Team positions", twoTeams: "2 teams", fourTeams: "4 teams (BP)", teamsLabel: "Teams", teamN: n => `Team ${n}`, shuffle: "Assign", posBP: ["Opening Government", "Opening Opposition", "Closing Government", "Closing Opposition"], posTwo: ["Government", "Opposition"], share: "Share", prevMotion: "Previous motion", searchPh: "Search motions", noResults: "Nothing found", found: n => `Found: ${n}` },
-  de: { filtersTitle: "Filter", timerTitle: "Timer", prep: "Vorbereitung", speech: "Rede", start: "Start", pause: "Pause", resume: "Weiter", reset: "Zurücksetzen", protectedTime: "Geschützte Zeit", timeUp: "Zeit ist um", overtime: "Überzogen", positions: "Positionen", positionsTitle: "Teampositionen", twoTeams: "2 Teams", fourTeams: "4 Teams (BP)", teamsLabel: "Teams", teamN: n => `Team ${n}`, shuffle: "Verteilen", posBP: ["Eröffnende Regierung", "Eröffnende Opposition", "Schließende Regierung", "Schließende Opposition"], posTwo: ["Regierung", "Opposition"], share: "Teilen", prevMotion: "Vorheriges Thema", searchPh: "Themen durchsuchen", noResults: "Nichts gefunden", found: n => `Gefunden: ${n}` },
-  es: { filtersTitle: "Filtros", timerTitle: "Temporizador", prep: "Preparación", speech: "Discurso", start: "Iniciar", pause: "Pausa", resume: "Reanudar", reset: "Reiniciar", protectedTime: "Tiempo protegido", timeUp: "Se acabó el tiempo", overtime: "Tiempo extra", positions: "Posiciones", positionsTitle: "Posiciones de los equipos", twoTeams: "2 equipos", fourTeams: "4 equipos (BP)", teamsLabel: "Equipos", teamN: n => `Equipo ${n}`, shuffle: "Repartir", posBP: ["Gobierno de apertura", "Oposición de apertura", "Gobierno de cierre", "Oposición de cierre"], posTwo: ["Gobierno", "Oposición"], share: "Compartir", prevMotion: "Moción anterior", searchPh: "Buscar mociones", noResults: "No se encontró nada", found: n => `Encontradas: ${n}` },
-  pt: { filtersTitle: "Filtros", timerTitle: "Cronômetro", prep: "Preparação", speech: "Discurso", start: "Iniciar", pause: "Pausar", resume: "Continuar", reset: "Zerar", protectedTime: "Tempo protegido", timeUp: "O tempo acabou", overtime: "Tempo excedido", positions: "Posições", positionsTitle: "Posições das equipes", twoTeams: "2 equipes", fourTeams: "4 equipes (BP)", teamsLabel: "Equipes", teamN: n => `Equipe ${n}`, shuffle: "Sortear", posBP: ["Primeiro Governo", "Primeira Oposição", "Segundo Governo", "Segunda Oposição"], posTwo: ["Governo", "Oposição"], share: "Compartilhar", prevMotion: "Moção anterior", searchPh: "Buscar moções", noResults: "Nada encontrado", found: n => `Encontradas: ${n}` },
-  fr: { filtersTitle: "Filtres", timerTitle: "Minuteur", prep: "Préparation", speech: "Discours", start: "Démarrer", pause: "Pause", resume: "Reprendre", reset: "Réinitialiser", protectedTime: "Temps protégé", timeUp: "Temps écoulé", overtime: "Dépassement", positions: "Positions", positionsTitle: "Positions des équipes", twoTeams: "2 équipes", fourTeams: "4 équipes (BP)", teamsLabel: "Équipes", teamN: n => `Équipe ${n}`, shuffle: "Répartir", posBP: ["Gouvernement d'ouverture", "Opposition d'ouverture", "Gouvernement de clôture", "Opposition de clôture"], posTwo: ["Gouvernement", "Opposition"], share: "Partager", prevMotion: "Motion précédente", searchPh: "Rechercher des motions", noResults: "Aucun résultat", found: n => `Trouvées : ${n}` },
-  hi: { filtersTitle: "फ़िल्टर", timerTitle: "टाइमर", prep: "तैयारी", speech: "भाषण", start: "शुरू करें", pause: "रोकें", resume: "जारी रखें", reset: "रीसेट करें", protectedTime: "संरक्षित समय", timeUp: "समय समाप्त", overtime: "अतिरिक्त समय", positions: "पोज़िशन", positionsTitle: "टीमों की पोज़िशन", twoTeams: "2 टीमें", fourTeams: "4 टीमें (BP)", teamsLabel: "टीमें", teamN: n => `टीम ${n}`, shuffle: "बाँटें", posBP: ["ओपनिंग गवर्नमेंट", "ओपनिंग ऑपोज़िशन", "क्लोज़िंग गवर्नमेंट", "क्लोज़िंग ऑपोज़िशन"], posTwo: ["पक्ष", "विपक्ष"], share: "शेयर करें", prevMotion: "पिछला प्रस्ताव", searchPh: "प्रस्ताव खोजें", noResults: "कुछ नहीं मिला", found: n => `मिले: ${n}` },
-  ar: { filtersTitle: "عوامل التصفية", timerTitle: "المؤقّت", prep: "التحضير", speech: "الخطاب", start: "ابدأ", pause: "إيقاف مؤقت", resume: "متابعة", reset: "إعادة ضبط", protectedTime: "الوقت المحمي", timeUp: "انتهى الوقت", overtime: "وقت إضافي", positions: "المواقع", positionsTitle: "مواقع الفرق", twoTeams: "فريقان", fourTeams: "4 فرق (BP)", teamsLabel: "الفرق", teamN: n => `الفريق ${n}`, shuffle: "وزّع", posBP: ["الحكومة الافتتاحية", "المعارضة الافتتاحية", "الحكومة الختامية", "المعارضة الختامية"], posTwo: ["الحكومة", "المعارضة"], share: "مشاركة", prevMotion: "المذكرة السابقة", searchPh: "ابحث في المذكرات", noResults: "لم يُعثر على شيء", found: n => `النتائج: ${n}` },
-  id: { filtersTitle: "Filter", timerTitle: "Timer", prep: "Persiapan", speech: "Pidato", start: "Mulai", pause: "Jeda", resume: "Lanjutkan", reset: "Atur ulang", protectedTime: "Waktu terlindungi", timeUp: "Waktu habis", overtime: "Lewat waktu", positions: "Posisi", positionsTitle: "Posisi tim", twoTeams: "2 tim", fourTeams: "4 tim (BP)", teamsLabel: "Tim", teamN: n => `Tim ${n}`, shuffle: "Bagi posisi", posBP: ["Pemerintah Pembuka", "Oposisi Pembuka", "Pemerintah Penutup", "Oposisi Penutup"], posTwo: ["Pemerintah", "Oposisi"], share: "Bagikan", prevMotion: "Mosi sebelumnya", searchPh: "Cari mosi", noResults: "Tidak ada hasil", found: n => `Ditemukan: ${n}` }
+  ru: { filtersTitle: "Фильтры", timerTitle: "Таймер", prep: "Подготовка", speech: "Речь", start: "Старт", pause: "Пауза", resume: "Продолжить", reset: "Сбросить", protectedTime: "Защищённое время", timeUp: "Время вышло", overtime: "Сверх времени", positions: "Позиции", positionsTitle: "Позиции команд", twoTeams: "2 команды", fourTeams: "4 команды (BP)", teamsLabel: "Команды", teamN: n => `Команда ${n}`, shuffle: "Распределить", posBP: ["Открывающее правительство", "Открывающая оппозиция", "Закрывающее правительство", "Закрывающая оппозиция"], posTwo: ["Правительство", "Оппозиция"], share: "Поделиться", prevMotion: "Предыдущая резолюция", searchPh: "Поиск по резолюциям", noResults: "Ничего не нашлось", found: n => `Найдено: ${n}`, modeTeams: "Команды", modePeople: "Участники", perTeam: n => `По ${n} в команде`, participantN: n => `Участник ${n}`, speakerN: n => `Спикер ${n}`, judges: "Судьи", needMore: n => `Нужно ещё участников: ${n}`, peopleCount: (h, n) => `${h} из ${n}`, motionLabel: "Резолюция" },
+  en: { filtersTitle: "Filters", timerTitle: "Timer", prep: "Prep", speech: "Speech", start: "Start", pause: "Pause", resume: "Resume", reset: "Reset", protectedTime: "Protected time", timeUp: "Time's up", overtime: "Overtime", positions: "Positions", positionsTitle: "Team positions", twoTeams: "2 teams", fourTeams: "4 teams (BP)", teamsLabel: "Teams", teamN: n => `Team ${n}`, shuffle: "Assign", posBP: ["Opening Government", "Opening Opposition", "Closing Government", "Closing Opposition"], posTwo: ["Government", "Opposition"], share: "Share", prevMotion: "Previous motion", searchPh: "Search motions", noResults: "Nothing found", found: n => `Found: ${n}`, modeTeams: "Teams", modePeople: "Speakers", perTeam: n => `${n} per team`, participantN: n => `Participant ${n}`, speakerN: n => `Speaker ${n}`, judges: "Judges", needMore: n => `Add ${n} more participants`, peopleCount: (h, n) => `${h} of ${n}`, motionLabel: "Motion" },
+  de: { filtersTitle: "Filter", timerTitle: "Timer", prep: "Vorbereitung", speech: "Rede", start: "Start", pause: "Pause", resume: "Weiter", reset: "Zurücksetzen", protectedTime: "Geschützte Zeit", timeUp: "Zeit ist um", overtime: "Überzogen", positions: "Positionen", positionsTitle: "Teampositionen", twoTeams: "2 Teams", fourTeams: "4 Teams (BP)", teamsLabel: "Teams", teamN: n => `Team ${n}`, shuffle: "Verteilen", posBP: ["Eröffnende Regierung", "Eröffnende Opposition", "Schließende Regierung", "Schließende Opposition"], posTwo: ["Regierung", "Opposition"], share: "Teilen", prevMotion: "Vorheriges Thema", searchPh: "Themen durchsuchen", noResults: "Nichts gefunden", found: n => `Gefunden: ${n}`, modeTeams: "Teams", modePeople: "Teilnehmende", perTeam: n => `${n} pro Team`, participantN: n => `Person ${n}`, speakerN: n => `Redner·in ${n}`, judges: "Jury", needMore: n => `Noch ${n} Personen nötig`, peopleCount: (h, n) => `${h} von ${n}`, motionLabel: "Thema" },
+  es: { filtersTitle: "Filtros", timerTitle: "Temporizador", prep: "Preparación", speech: "Discurso", start: "Iniciar", pause: "Pausa", resume: "Reanudar", reset: "Reiniciar", protectedTime: "Tiempo protegido", timeUp: "Se acabó el tiempo", overtime: "Tiempo extra", positions: "Posiciones", positionsTitle: "Posiciones de los equipos", twoTeams: "2 equipos", fourTeams: "4 equipos (BP)", teamsLabel: "Equipos", teamN: n => `Equipo ${n}`, shuffle: "Repartir", posBP: ["Gobierno de apertura", "Oposición de apertura", "Gobierno de cierre", "Oposición de cierre"], posTwo: ["Gobierno", "Oposición"], share: "Compartir", prevMotion: "Moción anterior", searchPh: "Buscar mociones", noResults: "No se encontró nada", found: n => `Encontradas: ${n}`, modeTeams: "Equipos", modePeople: "Participantes", perTeam: n => `${n} por equipo`, participantN: n => `Participante ${n}`, speakerN: n => `Orador ${n}`, judges: "Jueces", needMore: n => `Faltan ${n} participantes`, peopleCount: (h, n) => `${h} de ${n}`, motionLabel: "Moción" },
+  pt: { filtersTitle: "Filtros", timerTitle: "Cronômetro", prep: "Preparação", speech: "Discurso", start: "Iniciar", pause: "Pausar", resume: "Continuar", reset: "Zerar", protectedTime: "Tempo protegido", timeUp: "O tempo acabou", overtime: "Tempo excedido", positions: "Posições", positionsTitle: "Posições das equipes", twoTeams: "2 equipes", fourTeams: "4 equipes (BP)", teamsLabel: "Equipes", teamN: n => `Equipe ${n}`, shuffle: "Sortear", posBP: ["Primeiro Governo", "Primeira Oposição", "Segundo Governo", "Segunda Oposição"], posTwo: ["Governo", "Oposição"], share: "Compartilhar", prevMotion: "Moção anterior", searchPh: "Buscar moções", noResults: "Nada encontrado", found: n => `Encontradas: ${n}`, modeTeams: "Equipes", modePeople: "Participantes", perTeam: n => `${n} por equipe`, participantN: n => `Participante ${n}`, speakerN: n => `Orador ${n}`, judges: "Juízes", needMore: n => `Faltam ${n} participantes`, peopleCount: (h, n) => `${h} de ${n}`, motionLabel: "Moção" },
+  fr: { filtersTitle: "Filtres", timerTitle: "Minuteur", prep: "Préparation", speech: "Discours", start: "Démarrer", pause: "Pause", resume: "Reprendre", reset: "Réinitialiser", protectedTime: "Temps protégé", timeUp: "Temps écoulé", overtime: "Dépassement", positions: "Positions", positionsTitle: "Positions des équipes", twoTeams: "2 équipes", fourTeams: "4 équipes (BP)", teamsLabel: "Équipes", teamN: n => `Équipe ${n}`, shuffle: "Répartir", posBP: ["Gouvernement d'ouverture", "Opposition d'ouverture", "Gouvernement de clôture", "Opposition de clôture"], posTwo: ["Gouvernement", "Opposition"], share: "Partager", prevMotion: "Motion précédente", searchPh: "Rechercher des motions", noResults: "Aucun résultat", found: n => `Trouvées : ${n}`, modeTeams: "Équipes", modePeople: "Participants", perTeam: n => `${n} par équipe`, participantN: n => `Participant ${n}`, speakerN: n => `Orateur ${n}`, judges: "Juges", needMore: n => `Il manque ${n} participants`, peopleCount: (h, n) => `${h} sur ${n}`, motionLabel: "Motion" },
+  hi: { filtersTitle: "फ़िल्टर", timerTitle: "टाइमर", prep: "तैयारी", speech: "भाषण", start: "शुरू करें", pause: "रोकें", resume: "जारी रखें", reset: "रीसेट करें", protectedTime: "संरक्षित समय", timeUp: "समय समाप्त", overtime: "अतिरिक्त समय", positions: "पोज़िशन", positionsTitle: "टीमों की पोज़िशन", twoTeams: "2 टीमें", fourTeams: "4 टीमें (BP)", teamsLabel: "टीमें", teamN: n => `टीम ${n}`, shuffle: "बाँटें", posBP: ["ओपनिंग गवर्नमेंट", "ओपनिंग ऑपोज़िशन", "क्लोज़िंग गवर्नमेंट", "क्लोज़िंग ऑपोज़िशन"], posTwo: ["पक्ष", "विपक्ष"], share: "शेयर करें", prevMotion: "पिछला प्रस्ताव", searchPh: "प्रस्ताव खोजें", noResults: "कुछ नहीं मिला", found: n => `मिले: ${n}`, modeTeams: "टीमें", modePeople: "प्रतिभागी", perTeam: n => `प्रति टीम ${n}`, participantN: n => `प्रतिभागी ${n}`, speakerN: n => `वक्ता ${n}`, judges: "निर्णायक", needMore: n => `${n} और प्रतिभागी चाहिए`, peopleCount: (h, n) => `${n} में से ${h}`, motionLabel: "प्रस्ताव" },
+  ar: { filtersTitle: "عوامل التصفية", timerTitle: "المؤقّت", prep: "التحضير", speech: "الخطاب", start: "ابدأ", pause: "إيقاف مؤقت", resume: "متابعة", reset: "إعادة ضبط", protectedTime: "الوقت المحمي", timeUp: "انتهى الوقت", overtime: "وقت إضافي", positions: "المواقع", positionsTitle: "مواقع الفرق", twoTeams: "فريقان", fourTeams: "4 فرق (BP)", teamsLabel: "الفرق", teamN: n => `الفريق ${n}`, shuffle: "وزّع", posBP: ["الحكومة الافتتاحية", "المعارضة الافتتاحية", "الحكومة الختامية", "المعارضة الختامية"], posTwo: ["الحكومة", "المعارضة"], share: "مشاركة", prevMotion: "المذكرة السابقة", searchPh: "ابحث في المذكرات", noResults: "لم يُعثر على شيء", found: n => `النتائج: ${n}`, modeTeams: "الفرق", modePeople: "المشاركون", perTeam: n => `${n} في كل فريق`, participantN: n => `المشارك ${n}`, speakerN: n => `المتحدث ${n}`, judges: "الحكّام", needMore: n => `يلزم ${n} مشاركين آخرين`, peopleCount: (h, n) => `${h} من ${n}`, motionLabel: "المذكرة" },
+  id: { filtersTitle: "Filter", timerTitle: "Timer", prep: "Persiapan", speech: "Pidato", start: "Mulai", pause: "Jeda", resume: "Lanjutkan", reset: "Atur ulang", protectedTime: "Waktu terlindungi", timeUp: "Waktu habis", overtime: "Lewat waktu", positions: "Posisi", positionsTitle: "Posisi tim", twoTeams: "2 tim", fourTeams: "4 tim (BP)", teamsLabel: "Tim", teamN: n => `Tim ${n}`, shuffle: "Bagi posisi", posBP: ["Pemerintah Pembuka", "Oposisi Pembuka", "Pemerintah Penutup", "Oposisi Penutup"], posTwo: ["Pemerintah", "Oposisi"], share: "Bagikan", prevMotion: "Mosi sebelumnya", searchPh: "Cari mosi", noResults: "Tidak ada hasil", found: n => `Ditemukan: ${n}`, modeTeams: "Tim", modePeople: "Peserta", perTeam: n => `${n} per tim`, participantN: n => `Peserta ${n}`, speakerN: n => `Pembicara ${n}`, judges: "Juri", needMore: n => `Butuh ${n} peserta lagi`, peopleCount: (h, n) => `${h} dari ${n}`, motionLabel: "Mosi" }
 };
 for (const code in i18nExtra2) Object.assign(i18n[code], i18nExtra2[code]);
 
@@ -1697,63 +1697,179 @@ if (timer.running) startTick();
 document.addEventListener("visibilitychange", () => { if (!document.hidden && timer.running) { keepAwake(true); renderTimer(); } });
 
 // ==== ПОЗИЦИИ КОМАНД ====
+// Режим «Команды»: вписываешь названия команд, позиции раздаются командам.
+// Режим «Участники»: вписываешь имена людей — приложение само делит их на команды,
+// раздаёт позиции и номера спикеров; лишние становятся судьями.
 const POS_KEY = "randomizer-positions";
-const posState = Object.assign({ n: 4, teams: ["", "", "", ""] },
+const posState = Object.assign({ mode: "teams", n: 4, per: 2, teams: ["", "", "", ""], people: [] },
   (() => { try { return JSON.parse(localStorage.getItem(POS_KEY)) || {}; } catch (e) { return {}; } })());
 const savePos = () => { try { localStorage.setItem(POS_KEY, JSON.stringify(posState)); } catch (e) {} };
 const posOverlay = $("pos-overlay");
 const posBtn = $("pos-btn");
 const POS_COLORS = ["#8B7BFF", "#FF7A93", "#4FD1C5", "#FDBA74"];
+const MAX_PEOPLE = 16;
+let posLastText = "";   // результат текстом — для «Поделиться»
+
+const perTeam = () => (posState.n === 4 ? 2 : posState.per);
+const needPeople = () => posState.n * perTeam();
+const filledPeople = () => posState.people.map(x => (x || "").trim()).filter(Boolean);
+
+function shuffled(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
 
 function renderPosTeams() {
+  const people = posState.mode === "people";
+  document.querySelectorAll("#pos-mode button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.mode === posState.mode)));
+  document.querySelectorAll("#pos-count button").forEach(b => b.setAttribute("aria-selected", String(Number(b.dataset.n) === posState.n)));
+  const perSeg = $("pos-per");
+  perSeg.classList.toggle("hidden", !people || posState.n === 4);
+  perSeg.querySelectorAll("button").forEach(b => {
+    b.textContent = t().perTeam(Number(b.dataset.per));
+    b.setAttribute("aria-selected", String(Number(b.dataset.per) === posState.per));
+  });
+  $("pos-section").textContent = people ? t().modePeople : t().teamsLabel;
+
   const box = $("pos-teams");
   box.innerHTML = "";
-  for (let i = 0; i < posState.n; i++) {
+  box.classList.toggle("people", people);
+  if (!people) {
+    $("pos-count-note").textContent = "";
+    for (let i = 0; i < posState.n; i++) {
+      const input = document.createElement("input");
+      input.className = "pos-input";
+      input.type = "text";
+      input.maxLength = 40;
+      input.placeholder = t().teamN(i + 1);
+      input.value = posState.teams[i] || "";
+      input.style.setProperty("--c", POS_COLORS[i]);
+      input.addEventListener("input", () => { posState.teams[i] = input.value; savePos(); });
+      box.appendChild(input);
+    }
+    return;
+  }
+  // участники: нужное число полей + одно пустое в конце, пока не дошли до максимума
+  const updateNote = () => {
+    const have = filledPeople().length, need = needPeople();
+    const note = $("pos-count-note");
+    note.textContent = t().peopleCount(have, need);
+    note.classList.toggle("ok", have >= need);
+  };
+  const rows = Math.min(MAX_PEOPLE, Math.max(needPeople(), posState.people.length + 1));
+  for (let i = 0; i < rows; i++) {
     const input = document.createElement("input");
     input.className = "pos-input";
     input.type = "text";
     input.maxLength = 40;
-    input.placeholder = t().teamN(i + 1);
-    input.value = posState.teams[i] || "";
-    input.style.setProperty("--c", POS_COLORS[i]);
-    input.addEventListener("input", () => { posState.teams[i] = input.value; savePos(); });
+    input.placeholder = t().participantN(i + 1);
+    input.value = posState.people[i] || "";
+    input.style.setProperty("--c", i < needPeople() ? "#8B7BFF" : "rgba(255,255,255,0.18)");
+    input.addEventListener("input", () => {
+      posState.people[i] = input.value;
+      // убираем пустые хвосты, чтобы список не разрастался
+      while (posState.people.length && !(posState.people[posState.people.length - 1] || "").trim()) posState.people.pop();
+      savePos();
+      updateNote();
+      // заполнили последнее поле — добавляем ещё одно пустое
+      if (i === box.children.length - 1 && input.value.trim() && box.children.length < MAX_PEOPLE) {
+        renderPosTeams();
+        box.children[i].focus();
+        const v = box.children[i].value; box.children[i].setSelectionRange(v.length, v.length);
+      }
+    });
+    input.addEventListener("keydown", e => {
+      if (e.key === "Enter" && box.children[i + 1]) { e.preventDefault(); box.children[i + 1].focus(); }
+    });
     box.appendChild(input);
   }
-  document.querySelectorAll("#pos-count button").forEach(b => b.setAttribute("aria-selected", String(Number(b.dataset.n) === posState.n)));
+  updateNote();
+}
+
+function addPosRow(box, label, names, color, i) {
+  const row = document.createElement("div");
+  row.className = "pos-row";
+  row.style.setProperty("--i", i);
+  row.style.setProperty("--c", color);
+  const l = document.createElement("span");
+  l.className = "pos-label";
+  l.textContent = label;
+  const list = document.createElement("span");
+  list.className = "pos-names";
+  names.forEach(n => {
+    const el = document.createElement("span");
+    el.className = "pos-name";
+    el.textContent = n;
+    list.appendChild(el);
+  });
+  row.append(l, list);
+  box.appendChild(row);
 }
 
 function shufflePositions() {
-  const names = Array.from({ length: posState.n }, (_, i) => (posState.teams[i] || "").trim() || t().teamN(i + 1));
-  for (let i = names.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [names[i], names[j]] = [names[j], names[i]];
-  }
   const labels = posState.n === 4 ? t().posBP : t().posTwo;
   const box = $("pos-result");
-  box.innerHTML = "";
-  labels.forEach((label, i) => {
-    const row = document.createElement("div");
-    row.className = "pos-row";
-    row.style.setProperty("--i", i);
-    row.style.setProperty("--c", POS_COLORS[i]);
-    const l = document.createElement("span");
-    l.className = "pos-label";
-    l.textContent = label;
-    const n = document.createElement("span");
-    n.className = "pos-name";
-    n.textContent = names[i];
-    row.append(l, n);
-    box.appendChild(row);
-  });
+  const lines = [];
+  if (currentResolution) lines.push(`${t().motionLabel}: ${textOf(currentResolution)}`, "");
+
+  if (posState.mode === "people") {
+    const people = filledPeople();
+    const need = needPeople();
+    if (people.length < need) {
+      toast(t().needMore(need - people.length));
+      const firstEmpty = [...$("pos-teams").children].find(inp => !inp.value.trim());
+      if (firstEmpty) firstEmpty.focus();
+      return;
+    }
+    const mixed = shuffled(people);
+    const per = perTeam();
+    box.innerHTML = "";
+    labels.forEach((label, ti) => {
+      const team = mixed.slice(ti * per, ti * per + per);   // порядок внутри команды — тоже по жребию
+      addPosRow(box, label, team.map((n, k) => `${k + 1}. ${n}`), POS_COLORS[ti], ti);
+      lines.push(`${label}: ${team.map((n, k) => `${t().speakerN(k + 1)} — ${n}`).join(", ")}`);
+    });
+    const judges = mixed.slice(need);
+    if (judges.length) {
+      addPosRow(box, t().judges, judges, "rgba(255,255,255,0.3)", labels.length);
+      lines.push(`${t().judges}: ${judges.join(", ")}`);
+    }
+  } else {
+    const names = shuffled(Array.from({ length: posState.n }, (_, i) => (posState.teams[i] || "").trim() || t().teamN(i + 1)));
+    box.innerHTML = "";
+    labels.forEach((label, i) => {
+      addPosRow(box, label, [names[i]], POS_COLORS[i], i);
+      lines.push(`${label}: ${names[i]}`);
+    });
+  }
+  posLastText = lines.join("\n");
+  $("pos-share").classList.remove("hidden");
 }
 
-document.querySelectorAll("#pos-count button").forEach(b => b.addEventListener("click", () => {
-  posState.n = Number(b.dataset.n);
-  savePos();
-  renderPosTeams();
+function resetPosResult() {
   $("pos-result").innerHTML = "";
+  $("pos-share").classList.add("hidden");
+}
+document.querySelectorAll("#pos-mode button").forEach(b => b.addEventListener("click", () => {
+  posState.mode = b.dataset.mode; savePos(); renderPosTeams(); resetPosResult();
+}));
+document.querySelectorAll("#pos-count button").forEach(b => b.addEventListener("click", () => {
+  posState.n = Number(b.dataset.n); savePos(); renderPosTeams(); resetPosResult();
+}));
+document.querySelectorAll("#pos-per button").forEach(b => b.addEventListener("click", () => {
+  posState.per = Number(b.dataset.per); savePos(); renderPosTeams(); resetPosResult();
 }));
 $("pos-shuffle").addEventListener("click", shufflePositions);
+$("pos-share-ic").innerHTML = I.share;
+$("pos-share").addEventListener("click", () => {
+  if (!posLastText) return;
+  if (navigator.share) navigator.share({ text: `${posLastText}\n\n— Debavly` }).catch(() => {});
+  else copyText(posLastText);
+});
 function closePos() { closeSheet(posOverlay, posBtn); }
 posBtn.addEventListener("click", () => { renderPosTeams(); openSheet(posOverlay, posBtn); });
 $("pos-close").addEventListener("click", closePos);

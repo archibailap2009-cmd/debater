@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 
@@ -184,14 +184,26 @@
           <h2 id="pos-title" data-i18n="positionsTitle"></h2>
           <button class="sheet-close" id="pos-close"></button>
         </div>
-        <div class="seg" id="pos-count">
+        <div class="seg" id="pos-mode">
+          <button data-mode="teams" data-i18n="modeTeams"></button>
+          <button data-mode="people" data-i18n="modePeople"></button>
+        </div>
+        <div class="seg seg-small" id="pos-count">
           <button data-n="2" data-i18n="twoTeams"></button>
           <button data-n="4" data-i18n="fourTeams"></button>
         </div>
-        <p class="sheet-section" data-i18n="teamsLabel"></p>
+        <div class="seg seg-small" id="pos-per">
+          <button data-per="2"></button>
+          <button data-per="3"></button>
+        </div>
+        <div class="sheet-row">
+          <p class="sheet-section" id="pos-section"></p>
+          <span class="pos-count-note" id="pos-count-note"></span>
+        </div>
         <div id="pos-teams" class="pos-teams"></div>
         <button class="big-btn sheet-done" id="pos-shuffle"><span id="pos-shuffle-ic"></span><span data-i18n="shuffle"></span></button>
         <div id="pos-result" class="pos-result"></div>
+        <button class="pill-btn pos-share hidden" id="pos-share"><span class="pill-ic" id="pos-share-ic"></span><span class="pill-tx" data-i18n="share"></span></button>
       </div>
     </div>
 
@@ -202,7 +214,7 @@
   </div>
 <!-- ?v=… — версия файлов: при каждом обновлении сайта увеличивай число (и APP_VERSION в script.js),
      иначе браузер может взять старый файл из кэша и всё сломается -->
-<script src="motions.js?v=16"></script>
-  <script src="script.js?v=16"></script>
+<script src="motions.js?v=17"></script>
+  <script src="script.js?v=17"></script>
 </body>
 </html>

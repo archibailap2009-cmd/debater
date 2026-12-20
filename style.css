@@ -1282,3 +1282,12 @@ button:focus-visible { outline: 2px solid #A99DFF; outline-offset: 2px; }
   .tool-pill.idle, #pos-btn { padding: 4px; gap: 0; }
   .tool-pill.idle .tool-tx, #pos-btn .tool-tx { display: none; }
 }
+
+/* позиции: режим «Участники» */
+.seg-small { margin-top: 8px; }
+.seg-small button { min-height: 32px; font-size: 13px; }
+.pos-count-note { font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pos-count-note.ok { color: #7EE2B8; }
+.pos-names { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; min-width: 0; }
+.pos-row .pos-name { font-size: 15.5px; }
+.pos-share { width: 100%; margin-top: 12px; flex: none; }
