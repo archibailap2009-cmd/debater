@@ -1363,3 +1363,223 @@ button:focus-visible { outline: 2px solid #A99DFF; outline-offset: 2px; }
     padding-right: max(var(--side), calc((100% - 640px) / 2));
   }
 }
+
+/* =====================================================================
+   ЯЗЫК РЕЗОЛЮЦИЙ, ЖАЛОБЫ, СЧЁТЧИК ИИ, ФОРМАТЫ ПОЗИЦИЙ, ГЛАДИАТОРЫ
+   ===================================================================== */
+/* текст резолюций может быть на другом языке (в том числе арабском) — направление по самому тексту */
+.acc-text, .liked-body p, .report-motion { unicode-bidi: plaintext; }
+
+/* «Назад» на карточке появляется, только когда есть куда возвращаться */
+.back-btn:disabled { display: none; }
+.back-btn:disabled + .circle-btn.accent { margin-left: auto; }
+
+/* флажок «сообщить о проблеме» в углу карточки */
+.card-flag {
+  margin-left: auto;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+.card-flag svg { width: 16px; height: 16px; }
+.card-flag:active { transform: scale(0.92); }
+@media (hover: hover) and (pointer: fine) {
+  .card-flag:hover { opacity: 1; background: rgba(255, 255, 255, 0.08); }
+}
+
+/* окно жалобы */
+.report-motion {
+  margin: 4px 0 16px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: #D6D6E6;
+}
+.report-comment {
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  resize: vertical;
+  outline: none;
+}
+.report-comment::placeholder { color: var(--muted); }
+.report-comment:focus { border-color: rgba(117, 99, 255, 0.7); }
+.big-btn:disabled { opacity: 0.4; cursor: default; filter: none; }
+
+/* язык резолюций в настройках */
+#mlang-list .chip { min-height: 36px; }
+
+/* сколько генераций ИИ осталось */
+.ai-left { margin: 10px 0 0; text-align: center; font-size: 13px; color: var(--muted); min-height: 18px; }
+.ai-left.none { color: #FFB3C0; }
+
+/* позиции: формат и свои настройки */
+.pos-fmt { margin-top: 10px; }
+.pos-fmt .chip { min-height: 34px; }
+.pos-custom.hidden { display: none; }
+
+/* поле участника с кнопкой «гладиатор» */
+.pos-person { position: relative; min-width: 0; display: flex; }
+.pos-person .pos-input { width: 100%; padding-right: 40px; }
+.pos-glad {
+  position: absolute;
+  top: 50%;
+  right: 5px;
+  width: 34px;
+  height: 34px;
+  margin-top: -17px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  opacity: 0.55;
+  cursor: pointer;
+  transition: opacity 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.pos-glad svg { width: 16px; height: 16px; }
+.pos-glad.hidden { display: none; }
+.pos-glad[aria-pressed="true"] { opacity: 1; color: #FDBA74; background: rgba(253, 186, 116, 0.14); }
+.pos-person.is-glad .pos-input { border-left-color: #FDBA74; }
+html.rtl .pos-glad { right: auto; left: 5px; }
+html.rtl .pos-person .pos-input { padding-right: 12px; padding-left: 40px; }
+
+/* результат: имена — кнопки, их можно менять местами */
+.pos-row { animation: none; }
+.pos-row.in { animation: item-in 0.35s ease both; animation-delay: calc(var(--i) * 90ms); }
+.pos-names { gap: 4px; }
+button.pos-name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  max-width: 100%;
+  padding: 4px 8px;
+  margin: -2px -8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 15.5px;
+  font-weight: 700;
+  text-align: right;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+button.pos-name small { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+button.pos-name.sel { border-color: var(--c); background: rgba(255, 255, 255, 0.08); }
+html.rtl button.pos-name { align-items: flex-start; text-align: left; }
+@media (hover: hover) and (pointer: fine) {
+  button.pos-name:hover { background: rgba(255, 255, 255, 0.06); }
+}
+.pos-hint { margin: 10px 0 0; text-align: center; font-size: 12.5px; color: var(--muted); }
+.pos-hint.hidden { display: none; }
+
+/* результат «Участники»: название позиции сверху, ниже строки «роль — имя» */
+.pos-row.people { flex-direction: column; align-items: stretch; gap: 6px; }
+.pos-row.people .pos-label { font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--c); }
+.pos-row.people .pos-names { align-items: stretch; gap: 2px; }
+.pos-row.people button.pos-name {
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 -8px;
+  text-align: right;
+}
+.pos-row.people button.pos-name small { font-size: 13px; text-align: left; flex: 0 1 auto; min-width: 0; }
+.pos-row.people button.pos-name .pn { flex: none; max-width: 60%; overflow-wrap: anywhere; }
+button.pos-name small.glad { display: inline-flex; align-items: center; gap: 5px; color: #FDBA74; }
+button.pos-name small.glad svg { width: 14px; height: 14px; flex: none; }
+html.rtl .pos-row.people button.pos-name { text-align: left; }
+html.rtl .pos-row.people button.pos-name small { text-align: right; }
+
+/* =====================================================================
+   КАТЕГОРИЯ: ЗАКРЕПЛЁННАЯ ШАПКА; ЛАЙКИ: КОПИРОВАТЬ/ПОДЕЛИТЬСЯ; ПОЗИЦИИ: ВРУЧНУЮ/СБРОС
+   ===================================================================== */
+/* шапка открытой категории остаётся наверху при прокрутке — «назад» всегда под рукой */
+.lib-bar {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: rgba(20, 20, 34, 0.92);
+  -webkit-backdrop-filter: blur(16px);
+          backdrop-filter: blur(16px);
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.8);
+  transform: translateZ(0);   /* свой слой — поверх карточек, у которых will-change */
+}
+.lib-title { gap: 10px; }
+.lib-back {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: #fff;
+}
+.lib-back svg { width: 20px; height: 20px; }
+.lib-back:active { transform: scale(0.92); }
+html.rtl .lib-back svg { transform: scaleX(-1); }
+.lib-title .lib-ic { width: 38px; height: 38px; border-radius: 11px; }
+.lib-title .lib-ic svg { width: 19px; height: 19px; }
+.lib-name b { font-size: 17px; }
+@media (max-width: 380px) { .lib-title .lib-ic { display: none; } }
+
+/* лайки: маленькие кнопки «копировать» и «поделиться» */
+.liked-acts { display: inline-flex; gap: 6px; margin-left: auto; }
+html.rtl .liked-acts { margin-left: 0; margin-right: auto; }
+.mini-btn {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: #D9D9EA;
+  cursor: pointer;
+}
+.mini-btn svg { width: 15px; height: 15px; }
+.mini-btn:active { transform: scale(0.92); }
+@media (hover: hover) and (pointer: fine) {
+  .mini-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+}
+
+/* позиции: «Распределить» + «Вручную», под результатом «Поделиться» + «Сбросить» */
+.pos-row-end { display: inline-flex; align-items: baseline; gap: 12px; }
+.pos-go { display: flex; gap: 10px; margin-top: 18px; }
+.pos-go .big-btn { flex: 1 1 auto; min-width: 0; }
+.pos-manual { flex: none; min-height: 56px; padding: 0 18px; border-radius: 18px; }
+.pos-after { display: flex; gap: 10px; margin-top: 12px; }
+.pos-after .pill-btn { flex: 1 1 0; min-width: 0; }
+.pos-after.hidden { display: none; }

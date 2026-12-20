@@ -6,6 +6,10 @@
     "api/generate.js": {
       "maxDuration": 30,
       "includeFiles": "motions.js"
+    },
+    "api/report.js": {
+      "maxDuration": 10,
+      "includeFiles": "motions.js"
     }
   }
 }

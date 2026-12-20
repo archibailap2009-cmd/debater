@@ -1,8 +1,9 @@
 // Сервер ИИ-генерации резолюций для Debavly (Vercel Function).
 //
+// GET  /api/generate  → 200 { remaining, limit } — сколько генераций осталось сегодня (счётчик не меняется)
 // POST /api/generate  { cats: ["politics", ...], lang: "ru", avoid?: ["...", ...] }
-//   → 200 { text, info, cat }
-//   → 429 { error: "limit" }   — исчерпан лимит (на человека или общий на день)
+//   → 200 { text, info, cat, remaining }
+//   → 429 { error: "limit", remaining: 0 }   — исчерпан лимит (на человека или общий на день)
 //   → 4xx/5xx { error: "..." }
 //
 // Переменные окружения (Vercel → Project → Settings → Environment Variables):
@@ -11,6 +12,7 @@
 //   ALLOWED_ORIGINS          — с каких сайтов можно звать сервер, через запятую.
 //   PER_IP_DAILY             — генераций в сутки на один IP (по умолчанию 3).
 //   GLOBAL_DAILY             — генераций в сутки на всех (по умолчанию 500). Это потолок расходов.
+//   IP_SALT                  — необязательно: «соль» для хеша IP (IP в Redis не хранится, только хеш).
 //   UPSTASH_REDIS_REST_URL,
 //   UPSTASH_REDIS_REST_TOKEN — (или KV_REST_API_URL / KV_REST_API_TOKEN) необязательно, но лучше задать: тогда лимиты общие для всех
 //                              копий функции. Без них лимиты считаются в памяти одной копии.
@@ -18,13 +20,11 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { applyCors, bump, peek, readBody, today, visitorId } from "../lib/shared.js";
 
 const MODEL = process.env.MODEL || "claude-opus-5-5";
 const PER_IP_DAILY = Number(process.env.PER_IP_DAILY || 3);
 const GLOBAL_DAILY = Number(process.env.GLOBAL_DAILY || 500);
-const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS ||
-  "https://archibailap2009-cmd.github.io,http://localhost:3000,http://127.0.0.1:8765")
-  .split(",").map(s => s.trim()).filter(Boolean);
 
 const client = new Anthropic(); // ключ берётся из ANTHROPIC_API_KEY
 const SUPPORTS_FALLBACK = /^claude-(opus-5|sonnet-5-5|fable-5|mythos-5)/;
@@ -99,72 +99,24 @@ const OUTPUT_SCHEMA = {
   additionalProperties: false
 };
 
-// ==== ЛИМИТЫ ====
-const memCounters = new Map(); // запасной вариант без Redis: живёт, пока жива копия функции
-const today = () => new Date().toISOString().slice(0, 10);
-
-let limitStore = "memory";   // где считаются лимиты: "redis" или "memory" (видно в заголовке X-Limit-Store)
-async function bump(key) {
-  // Upstash, подключённый через Vercel, может назвать переменные по-разному — понимаем оба варианта
-  const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
-  if (url && token) {
-    try {
-      const res = await fetch(`${url.replace(/\/$/, "")}/pipeline`, {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-        body: JSON.stringify([["INCR", key], ["EXPIRE", key, 90000]])
-      });
-      if (res.ok) {
-        const data = await res.json();
-        const n = Number(data[0] && data[0].result);
-        if (Number.isFinite(n)) { limitStore = "redis"; return n; }
-      }
-      console.error("Upstash error", res.status);
-    } catch (e) {
-      console.error("Upstash unreachable", e.message);
-    }
-  }
-  limitStore = "memory";
-  const n = (memCounters.get(key) || 0) + 1;
-  memCounters.set(key, n);
-  return n;
-}
-
-function clientIp(req) {
-  const fwd = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
-  return fwd || String(req.headers["x-real-ip"] || "unknown");
-}
-
-// ==== CORS ====
-function applyCors(req, res) {
-  const origin = req.headers.origin;
-  if (origin && ALLOWED_ORIGINS.includes(origin)) {
-    res.setHeader("Access-Control-Allow-Origin", origin);
-    res.setHeader("Vary", "Origin");
-    res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
-    res.setHeader("Access-Control-Max-Age", "86400");
-  }
-  // запрос без Origin — тот же сайт на Vercel или curl; чужой сайт с Origin не пускаем
-  return !origin || ALLOWED_ORIGINS.includes(origin) || isSameHost(req, origin);
-}
-function isSameHost(req, origin) {
-  try { return new URL(origin).host === req.headers.host; } catch (e) { return false; }
-}
-
 // ==== ОБРАБОТЧИК ====
 export default async function handler(req, res) {
-  const allowed = applyCors(req, res);
+  const allowed = applyCors(req, res, "GET, POST, OPTIONS");
   if (req.method === "OPTIONS") return res.status(allowed ? 204 : 403).end();
-  if (req.method !== "POST") return res.status(405).json({ error: "method" });
+  if (req.method !== "POST" && req.method !== "GET") return res.status(405).json({ error: "method" });
   if (!allowed) return res.status(403).json({ error: "origin" });
+  res.setHeader("Cache-Control", "no-store");
+
+  const day = today();
+  const ipKey = `gen:ip:${visitorId(req)}:${day}`;
+  if (req.method === "GET") {
+    const used = await peek(ipKey);
+    return res.status(200).json({ remaining: Math.max(0, PER_IP_DAILY - used), limit: PER_IP_DAILY });
+  }
   if (!process.env.ANTHROPIC_API_KEY) return res.status(500).json({ error: "not_configured" });
 
   // --- проверка входа: только известные категории и языки ---
-  let body = req.body;
-  if (typeof body === "string") { try { body = JSON.parse(body); } catch (e) { body = {}; } }
-  body = body || {};
+  const body = readBody(req);
   const lang = LANG_STYLE[body.lang] ? body.lang : "en";
   let cats = Array.isArray(body.cats) ? body.cats.filter(c => CATEGORIES[c]) : [];
   if (!cats.length) cats = Object.keys(CATEGORIES);
@@ -173,12 +125,12 @@ export default async function handler(req, res) {
     .filter(s => typeof s === "string").slice(0, 5).map(s => s.slice(0, 300));
 
   // --- лимиты: сначала на человека, потом общий на день ---
-  const day = today();
-  const perIp = await bump(`gen:ip:${clientIp(req)}:${day}`);
-  res.setHeader("X-Limit-Store", limitStore);
-  res.setHeader("X-Limit-Remaining", String(Math.max(0, PER_IP_DAILY - perIp)));
-  if (perIp > PER_IP_DAILY) return res.status(429).json({ error: "limit" });
-  if (await bump(`gen:all:${day}`) > GLOBAL_DAILY) return res.status(429).json({ error: "limit" });
+  const perIp = await bump(ipKey);
+  const remaining = Math.max(0, PER_IP_DAILY - perIp.n);
+  res.setHeader("X-Limit-Store", perIp.store);
+  res.setHeader("X-Limit-Remaining", String(remaining));
+  if (perIp.n > PER_IP_DAILY) return res.status(429).json({ error: "limit", remaining: 0 });
+  if ((await bump(`gen:all:${day}`)).n > GLOBAL_DAILY) return res.status(429).json({ error: "limit", remaining });
 
   const examples = sample(loadBank()[cat] || [], 8);
   const prompt = [
@@ -214,11 +166,11 @@ export default async function handler(req, res) {
     if (!out || typeof out.text !== "string" || !out.text.trim()) {
       return res.status(502).json({ error: "bad_output" });
     }
-    res.setHeader("Cache-Control", "no-store");
     return res.status(200).json({
       text: out.text.trim().slice(0, 600),
       info: (out.info || "").trim().slice(0, 800),
-      cat
+      cat,
+      remaining
     });
   } catch (error) {
     if (error instanceof Anthropic.RateLimitError) return res.status(429).json({ error: "busy" });

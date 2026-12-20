@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
 
@@ -74,6 +74,7 @@
         </div>
         <div id="ai-chips" class="chip-list"></div>
         <button id="ai-generate" class="big-btn"><span id="ai-gen-icon"></span><span id="ai-gen-text"></span></button>
+        <p class="ai-left" id="ai-left" aria-live="polite"></p>
         <div id="ai-result" class="ai-result empty">
           <p id="ai-text"></p>
           <div id="ai-cat"></div>
@@ -119,27 +120,41 @@
         </div>
 
         <div class="round-card">
-          <h3 class="round-h" data-i18n="positionsTitle"></h3>
+          <h3 class="round-h" id="pos-h" data-i18n="positionsTitle"></h3>
           <div class="seg" id="pos-mode">
             <button data-mode="teams" data-i18n="modeTeams"></button>
             <button data-mode="people" data-i18n="modePeople"></button>
           </div>
-          <div class="seg seg-small" id="pos-count">
-            <button data-n="2" data-i18n="twoTeams"></button>
-            <button data-n="4" data-i18n="fourTeams"></button>
-          </div>
-          <div class="seg seg-small" id="pos-per">
-            <button data-per="2"></button>
-            <button data-per="3"></button>
+          <div class="chip-list pos-fmt" id="pos-fmt" role="radiogroup" aria-labelledby="pos-h"></div>
+          <div class="pos-custom" id="pos-custom">
+            <div class="seg seg-small" id="pos-count">
+              <button data-n="2" data-i18n="twoTeams"></button>
+              <button data-n="4" data-i18n="fourTeams"></button>
+            </div>
+            <div class="seg seg-small" id="pos-per">
+              <button data-per="1"></button>
+              <button data-per="2"></button>
+              <button data-per="3"></button>
+            </div>
           </div>
           <div class="sheet-row">
             <p class="sheet-section" id="pos-section"></p>
-            <span class="pos-count-note" id="pos-count-note"></span>
+            <span class="pos-row-end">
+              <span class="pos-count-note" id="pos-count-note"></span>
+              <button class="sheet-all hidden" id="pos-clear" data-i18n="clearNames"></button>
+            </span>
           </div>
           <div id="pos-teams" class="pos-teams"></div>
-          <button class="big-btn sheet-done" id="pos-shuffle"><span id="pos-shuffle-ic"></span><span data-i18n="shuffle"></span></button>
+          <div class="pos-go">
+            <button class="big-btn" id="pos-shuffle"><span id="pos-shuffle-ic"></span><span data-i18n="shuffle"></span></button>
+            <button class="pill-btn pos-manual" id="pos-manual"><span class="pill-ic" id="pos-manual-ic"></span><span class="pill-tx" data-i18n="manualLabel"></span></button>
+          </div>
           <div id="pos-result" class="pos-result"></div>
-          <button class="pill-btn pos-share hidden" id="pos-share"><span class="pill-ic" id="pos-share-ic"></span><span class="pill-tx" data-i18n="share"></span></button>
+          <p class="pos-hint hidden" id="pos-hint"></p>
+          <div class="pos-after hidden" id="pos-after">
+            <button class="pill-btn" id="pos-share"><span class="pill-ic" id="pos-share-ic"></span><span class="pill-tx" data-i18n="share"></span></button>
+            <button class="pill-btn" id="pos-reset"><span class="pill-ic" id="pos-reset-ic"></span><span class="pill-tx" data-i18n="reset"></span></button>
+          </div>
         </div>
       </div>
     </section>
@@ -192,6 +207,23 @@
         </div>
         <p class="sheet-section" id="lang-section-title" data-i18n="languageTitle"></p>
         <div id="lang-list" role="radiogroup" aria-labelledby="lang-section-title"></div>
+        <p class="sheet-section" id="mlang-section-title" data-i18n="motionLangTitle"></p>
+        <div id="mlang-list" class="chip-list" role="group" aria-labelledby="mlang-section-title"></div>
+      </div>
+    </div>
+
+    <!-- ===== ЖАЛОБА НА РЕЗОЛЮЦИЮ ===== -->
+    <div id="report-overlay" class="sheet-overlay hidden">
+      <div id="report-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="report-title">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <h2 id="report-title" data-i18n="reportTitle"></h2>
+          <button class="sheet-close" id="report-close"></button>
+        </div>
+        <p class="report-motion" id="report-motion"></p>
+        <div id="report-reasons" class="chip-list" role="group" aria-labelledby="report-title"></div>
+        <textarea id="report-comment" class="report-comment" maxlength="500" rows="3"></textarea>
+        <button class="big-btn sheet-done" id="report-send" data-i18n="reportSend" disabled></button>
       </div>
     </div>
 
@@ -202,7 +234,7 @@
   </div>
 <!-- ?v=… — версия файлов: при каждом обновлении сайта увеличивай число (и APP_VERSION в script.js),
      иначе браузер может взять старый файл из кэша и всё сломается -->
-<script src="motions.js?v=18"></script>
-  <script src="script.js?v=18"></script>
+<script src="motions.js?v=20"></script>
+  <script src="script.js?v=20"></script>
 </body>
 </html>

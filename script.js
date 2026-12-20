@@ -5,7 +5,7 @@
 // Поддерживаемые языки. en встроен в motions.js, остальные — в lang/*.js
 const SUPPORTED_LANGS = ["ru", "en", "de", "es", "pt", "fr", "hi", "ar", "id"];
 const RTL_LANGS = ["ar"];
-const APP_VERSION = 18; // то же число, что ?v=… в index.html
+const APP_VERSION = 20; // то же число, что ?v=… в index.html
 // Названия языков на них самих (для списка в настройках)
 const LANG_NAMES = {
   ru: "Русский", en: "English", de: "Deutsch", es: "Español", pt: "Português",
@@ -293,6 +293,13 @@ function initialLang() {
 }
 let lang = initialLang();
 
+// Язык резолюций можно выбрать отдельно от интерфейса (например, интерфейс русский, резолюции английские).
+// Пустая строка — «как в приложении».
+const MLANG_KEY = "randomizer-motion-lang";
+let motionLangPref = (() => { try { const v = localStorage.getItem(MLANG_KEY); return SUPPORTED_LANGS.includes(v) ? v : ""; } catch (e) { return ""; } })();
+const mlang = () => motionLangPref || lang;
+const motionDir = () => (RTL_LANGS.includes(mlang()) ? "rtl" : "ltr");
+
 // Подгрузка файла с переводами lang/<код>.js (для en не нужна)
 window.TRANSLATIONS = window.TRANSLATIONS || {};
 const langLoading = {};
@@ -313,11 +320,11 @@ function loadLang(code) {
 const t = () => i18n[lang];
 const catName = key => (categoryNames[lang] || {})[key] || categoryNames.en[key] || key;
 function textOf(r) {
-  const tr = lang === "en" ? null : window.TRANSLATIONS[lang];
+  const tr = mlang() === "en" ? null : window.TRANSLATIONS[mlang()];
   return (tr && tr.m[r.id]) || r.en;
 }
 function infoOf(r) {
-  const tr = lang === "en" ? null : window.TRANSLATIONS[lang];
+  const tr = mlang() === "en" ? null : window.TRANSLATIONS[mlang()];
   return (tr && tr.i[r.id]) || r.info || "";
 }
 
@@ -396,11 +403,28 @@ const i18nExtra2 = {
 };
 for (const code in i18nExtra2) Object.assign(i18n[code], i18nExtra2[code]);
 
+// ==== НАДПИСИ: язык резолюций, счётчик ИИ, жалобы, форматы позиций, гладиаторы ====
+const i18nExtra3 = {
+  ru: { manualLabel: "Вручную", clearNames: "Очистить", motionLangTitle: "Язык резолюций", motionLangSame: "Как в приложении", aiLeft: (n, total) => `Осталось сегодня: ${n} из ${total}`, aiLeftNone: "ИИ-генерации на сегодня закончились — база работает как обычно", reportLabel: "Сообщить о проблеме", reportTitle: "Что не так с резолюцией?", reportReasons: { translation: "Ошибка в переводе", unclear: "Непонятная формулировка", outdated: "Устарела", offensive: "Оскорбительная", other: "Другое" }, reportComment: "Комментарий (необязательно)", reportSend: "Отправить", reportThanks: "Спасибо! Посмотрим", reportFail: "Не получилось отправить — попробуй позже", fmtApf: "АПФ", fmtBp: "БП", fmtHalf: "Полубританка", fmtCustom: "Свой", gladiator: "Гладиатор", gladToggle: "Сделать гладиатором", gladNote: n => `гладиаторов: ${n}`, tooManyGlad: "Гладиаторов больше, чем команд", swapHint: "Нажми на двух людей, чтобы поменять их местами", swapHintTeams: "Нажми на две команды, чтобы поменять их местами", rolesApf: [["Премьер-министр", "Член правительства"], ["Лидер оппозиции", "Член оппозиции"]], rolesBp: [["Премьер-министр", "Заместитель премьер-министра"], ["Лидер оппозиции", "Заместитель лидера оппозиции"], ["Член правительства", "Секретарь правительства"], ["Член оппозиции", "Секретарь оппозиции"]] },
+  en: { manualLabel: "Manually", clearNames: "Clear", motionLangTitle: "Motion language", motionLangSame: "Same as the app", aiLeft: (n, total) => `Left today: ${n} of ${total}`, aiLeftNone: "No AI generations left today — the library works as usual", reportLabel: "Report a problem", reportTitle: "What's wrong with this motion?", reportReasons: { translation: "Bad translation", unclear: "Unclear wording", outdated: "Outdated", offensive: "Offensive", other: "Something else" }, reportComment: "Comment (optional)", reportSend: "Send", reportThanks: "Thanks! We'll take a look", reportFail: "Couldn't send — try again later", fmtApf: "AP", fmtBp: "BP", fmtHalf: "Half BP", fmtCustom: "Custom", gladiator: "Ironman", gladToggle: "Make an ironman", gladNote: n => `ironmen: ${n}`, tooManyGlad: "More ironmen than teams", swapHint: "Tap two people to swap them", swapHintTeams: "Tap two teams to swap them", rolesApf: [["Prime Minister", "Member of Government"], ["Leader of Opposition", "Member of Opposition"]], rolesBp: [["Prime Minister", "Deputy Prime Minister"], ["Leader of Opposition", "Deputy Leader of Opposition"], ["Member of Government", "Government Whip"], ["Member of Opposition", "Opposition Whip"]] },
+  de: { manualLabel: "Manuell", clearNames: "Leeren", motionLangTitle: "Sprache der Themen", motionLangSame: "Wie die App", aiLeft: (n, total) => `Heute übrig: ${n} von ${total}`, aiLeftNone: "Heute keine KI-Generierungen mehr – die Sammlung funktioniert wie gewohnt", reportLabel: "Problem melden", reportTitle: "Was stimmt mit diesem Thema nicht?", reportReasons: { translation: "Fehlerhafte Übersetzung", unclear: "Unklare Formulierung", outdated: "Veraltet", offensive: "Beleidigend", other: "Etwas anderes" }, reportComment: "Kommentar (optional)", reportSend: "Senden", reportThanks: "Danke! Wir schauen es uns an", reportFail: "Senden fehlgeschlagen – versuch es später noch einmal", fmtApf: "AP", fmtBp: "BP", fmtHalf: "Halbes BP", fmtCustom: "Eigenes", gladiator: "Ironman", gladToggle: "Als Ironman einsetzen", gladNote: n => `Ironman: ${n}`, tooManyGlad: "Mehr Ironmen als Teams", swapHint: "Tippe auf zwei Personen, um sie zu tauschen", swapHintTeams: "Tippe auf zwei Teams, um sie zu tauschen", rolesApf: [["Premierminister·in", "Regierungsmitglied"], ["Oppositionsführer·in", "Oppositionsmitglied"]], rolesBp: [["Premierminister·in", "Stellv. Premierminister·in"], ["Oppositionsführer·in", "Stellv. Oppositionsführer·in"], ["Regierungsmitglied", "Regierungs-Whip"], ["Oppositionsmitglied", "Oppositions-Whip"]] },
+  es: { manualLabel: "A mano", clearNames: "Borrar", motionLangTitle: "Idioma de las mociones", motionLangSame: "Igual que la app", aiLeft: (n, total) => `Quedan hoy: ${n} de ${total}`, aiLeftNone: "Hoy ya no quedan generaciones con IA; la biblioteca funciona como siempre", reportLabel: "Reportar un problema", reportTitle: "¿Qué falla en esta moción?", reportReasons: { translation: "Mala traducción", unclear: "Redacción confusa", outdated: "Desactualizada", offensive: "Ofensiva", other: "Otra cosa" }, reportComment: "Comentario (opcional)", reportSend: "Enviar", reportThanks: "¡Gracias! Lo revisaremos", reportFail: "No se pudo enviar; inténtalo más tarde", fmtApf: "AP", fmtBp: "BP", fmtHalf: "Medio BP", fmtCustom: "Personalizado", gladiator: "Ironman", gladToggle: "Hacer ironman", gladNote: n => `ironman: ${n}`, tooManyGlad: "Hay más ironman que equipos", swapHint: "Toca dos personas para intercambiarlas", swapHintTeams: "Toca dos equipos para intercambiarlos", rolesApf: [["Primer ministro", "Miembro del gobierno"], ["Líder de la oposición", "Miembro de la oposición"]], rolesBp: [["Primer ministro", "Viceprimer ministro"], ["Líder de la oposición", "Vicelíder de la oposición"], ["Miembro del gobierno", "Látigo del gobierno"], ["Miembro de la oposición", "Látigo de la oposición"]] },
+  pt: { manualLabel: "Manual", clearNames: "Limpar", motionLangTitle: "Idioma das moções", motionLangSame: "Igual ao app", aiLeft: (n, total) => `Restam hoje: ${n} de ${total}`, aiLeftNone: "Acabaram as gerações com IA de hoje — o banco funciona normalmente", reportLabel: "Relatar um problema", reportTitle: "O que há de errado com esta moção?", reportReasons: { translation: "Tradução ruim", unclear: "Redação confusa", outdated: "Desatualizada", offensive: "Ofensiva", other: "Outra coisa" }, reportComment: "Comentário (opcional)", reportSend: "Enviar", reportThanks: "Obrigado! Vamos verificar", reportFail: "Não foi possível enviar — tente mais tarde", fmtApf: "AP", fmtBp: "BP", fmtHalf: "Meio BP", fmtCustom: "Personalizado", gladiator: "Ironman", gladToggle: "Tornar ironman", gladNote: n => `ironman: ${n}`, tooManyGlad: "Há mais ironman do que equipes", swapHint: "Toque em duas pessoas para trocá-las", swapHintTeams: "Toque em duas equipes para trocá-las", rolesApf: [["Primeiro-ministro", "Membro do governo"], ["Líder da oposição", "Membro da oposição"]], rolesBp: [["Primeiro-ministro", "Vice-primeiro-ministro"], ["Líder da oposição", "Vice-líder da oposição"], ["Membro do governo", "Whip do governo"], ["Membro da oposição", "Whip da oposição"]] },
+  fr: { manualLabel: "Manuellement", clearNames: "Effacer", motionLangTitle: "Langue des motions", motionLangSame: "Comme l'appli", aiLeft: (n, total) => `Restant aujourd'hui : ${n} sur ${total}`, aiLeftNone: "Plus de générations IA aujourd'hui — la bibliothèque fonctionne comme d'habitude", reportLabel: "Signaler un problème", reportTitle: "Qu'est-ce qui ne va pas avec cette motion ?", reportReasons: { translation: "Mauvaise traduction", unclear: "Formulation peu claire", outdated: "Dépassée", offensive: "Offensante", other: "Autre chose" }, reportComment: "Commentaire (facultatif)", reportSend: "Envoyer", reportThanks: "Merci ! Nous allons regarder", reportFail: "Envoi impossible — réessayez plus tard", fmtApf: "AP", fmtBp: "BP", fmtHalf: "Demi-BP", fmtCustom: "Personnalisé", gladiator: "Ironman", gladToggle: "Mettre en ironman", gladNote: n => `ironman : ${n}`, tooManyGlad: "Plus d'ironmen que d'équipes", swapHint: "Touchez deux personnes pour les échanger", swapHintTeams: "Touchez deux équipes pour les échanger", rolesApf: [["Premier ministre", "Membre du gouvernement"], ["Chef de l'opposition", "Membre de l'opposition"]], rolesBp: [["Premier ministre", "Vice-Premier ministre"], ["Chef de l'opposition", "Chef adjoint de l'opposition"], ["Membre du gouvernement", "Whip du gouvernement"], ["Membre de l'opposition", "Whip de l'opposition"]] },
+  hi: { manualLabel: "खुद से", clearNames: "साफ़ करें", motionLangTitle: "प्रस्तावों की भाषा", motionLangSame: "ऐप जैसी", aiLeft: (n, total) => `आज बाकी: ${total} में से ${n}`, aiLeftNone: "आज की एआई जनरेशन खत्म — संग्रह पहले की तरह काम करता है", reportLabel: "समस्या बताएँ", reportTitle: "इस प्रस्ताव में क्या गलत है?", reportReasons: { translation: "गलत अनुवाद", unclear: "अस्पष्ट शब्द", outdated: "पुराना", offensive: "आपत्तिजनक", other: "कुछ और" }, reportComment: "टिप्पणी (वैकल्पिक)", reportSend: "भेजें", reportThanks: "धन्यवाद! हम देखेंगे", reportFail: "भेजा नहीं जा सका — बाद में कोशिश करें", fmtApf: "AP", fmtBp: "BP", fmtHalf: "हाफ़ BP", fmtCustom: "अपना", gladiator: "आयरनमैन", gladToggle: "आयरनमैन बनाएँ", gladNote: n => `आयरनमैन: ${n}`, tooManyGlad: "टीमों से ज़्यादा आयरनमैन", swapHint: "अदला-बदली के लिए दो लोगों पर टैप करें", swapHintTeams: "अदला-बदली के लिए दो टीमों पर टैप करें", rolesApf: [["प्रधानमंत्री", "सरकार के सदस्य"], ["विपक्ष के नेता", "विपक्ष के सदस्य"]], rolesBp: [["प्रधानमंत्री", "उप प्रधानमंत्री"], ["विपक्ष के नेता", "विपक्ष के उप नेता"], ["सरकार के सदस्य", "सरकार के व्हिप"], ["विपक्ष के सदस्य", "विपक्ष के व्हिप"]] },
+  ar: { manualLabel: "يدويًا", clearNames: "مسح", motionLangTitle: "لغة المذكرات", motionLangSame: "مثل التطبيق", aiLeft: (n, total) => `المتبقي اليوم: ${n} من ${total}`, aiLeftNone: "انتهت عمليات التوليد لهذا اليوم — المكتبة تعمل كالمعتاد", reportLabel: "الإبلاغ عن مشكلة", reportTitle: "ما المشكلة في هذه المذكرة؟", reportReasons: { translation: "ترجمة خاطئة", unclear: "صياغة غير واضحة", outdated: "قديمة", offensive: "مسيئة", other: "شيء آخر" }, reportComment: "تعليق (اختياري)", reportSend: "إرسال", reportThanks: "شكرًا! سنراجعها", reportFail: "تعذّر الإرسال — حاول لاحقًا", fmtApf: "AP", fmtBp: "BP", fmtHalf: "نصف BP", fmtCustom: "مخصص", gladiator: "متحدث منفرد", gladToggle: "اجعله متحدثًا منفردًا", gladNote: n => `متحدثون منفردون: ${n}`, tooManyGlad: "عدد المتحدثين المنفردين أكبر من عدد الفرق", swapHint: "اضغط على شخصين لتبديل مكانيهما", swapHintTeams: "اضغط على فريقين لتبديل مكانيهما", rolesApf: [["رئيس الوزراء", "عضو الحكومة"], ["زعيم المعارضة", "عضو المعارضة"]], rolesBp: [["رئيس الوزراء", "نائب رئيس الوزراء"], ["زعيم المعارضة", "نائب زعيم المعارضة"], ["عضو الحكومة", "سوط الحكومة"], ["عضو المعارضة", "سوط المعارضة"]] },
+  id: { manualLabel: "Manual", clearNames: "Hapus", motionLangTitle: "Bahasa mosi", motionLangSame: "Sama dengan aplikasi", aiLeft: (n, total) => `Sisa hari ini: ${n} dari ${total}`, aiLeftNone: "Generasi AI hari ini sudah habis — koleksi tetap berfungsi seperti biasa", reportLabel: "Laporkan masalah", reportTitle: "Apa yang salah dengan mosi ini?", reportReasons: { translation: "Terjemahan keliru", unclear: "Kalimat tidak jelas", outdated: "Sudah usang", offensive: "Menyinggung", other: "Lainnya" }, reportComment: "Komentar (opsional)", reportSend: "Kirim", reportThanks: "Terima kasih! Akan kami periksa", reportFail: "Gagal mengirim — coba lagi nanti", fmtApf: "AP", fmtBp: "BP", fmtHalf: "Setengah BP", fmtCustom: "Kustom", gladiator: "Ironman", gladToggle: "Jadikan ironman", gladNote: n => `ironman: ${n}`, tooManyGlad: "Ironman lebih banyak daripada tim", swapHint: "Ketuk dua orang untuk menukar posisi", swapHintTeams: "Ketuk dua tim untuk menukar posisi", rolesApf: [["Perdana Menteri", "Anggota Pemerintah"], ["Pemimpin Oposisi", "Anggota Oposisi"]], rolesBp: [["Perdana Menteri", "Wakil Perdana Menteri"], ["Pemimpin Oposisi", "Wakil Pemimpin Oposisi"], ["Anggota Pemerintah", "Whip Pemerintah"], ["Anggota Oposisi", "Whip Oposisi"]] }
+};
+for (const code in i18nExtra3) Object.assign(i18n[code], i18nExtra3[code]);
+
 // ==== ИКОНКИ (белые, в стиле макета; цвет берут из currentColor) ====
 const ic = body => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
 const heartPath = `<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>`;
 const I = {
   chevRight: ic(`<path d="m9 6 6 6-6 6"/>`),
+  hand: ic(`<path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>`),
+  flag: ic(`<path d="M5 21V4"/><path d="M5 4c3-2 6 2 9 0s5-1 5-1v10s-2-1-5 1-6-2-9 0"/>`),
+  swords: ic(`<path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="m5 14 4 4"/><path d="m7 17-3 3"/><path d="m3 19 2 2"/>`),
   chevLeft: ic(`<path d="m15 6-6 6 6 6"/>`),
   share: ic(`<path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v5a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-5"/>`),
   back: ic(`<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>`),
@@ -695,9 +719,19 @@ function displayPick(pick, animate = true) {
     void resCard.offsetWidth;          // перезапуск анимации
     resCard.classList.add("swap");
   }
+  // жалоба на резолюцию — маленький флажок в углу карточки
+  const flag = document.createElement("button");
+  flag.className = "card-flag";
+  flag.innerHTML = I.flag;
+  flag.setAttribute("aria-label", t().reportLabel);
+  flag.title = t().reportLabel;
+  flag.addEventListener("click", openReport);
+  cardCat.appendChild(flag);
   const text = textOf(pick);
   mainResolutionEl.textContent = text;
   mainResolutionEl.className = sizeClass(text);
+  mainResolutionEl.dir = mainInfoslideEl.dir = motionDir();
+  mainResolutionEl.lang = mainInfoslideEl.lang = mlang();
   mainInfoslideEl.textContent = infoOf(pick);
   copyIcon.innerHTML = I.copy;
   cardBody.scrollTop = 0;
@@ -721,13 +755,30 @@ function randomFrom(pool, avoidId) {
   return pick;
 }
 
+// Без повторов: показанные резолюции не выпадают снова, пока не закончится выбранный набор
+const SEEN_KEY = "randomizer-seen";
+let seenIds = new Set(readList(SEEN_KEY) || []);
+function pickFresh(pool, avoidId) {
+  let fresh = pool.filter(r => !seenIds.has(r.id));
+  if (!fresh.length) {               // всё уже видели — начинаем этот набор заново
+    pool.forEach(r => seenIds.delete(r.id));
+    fresh = pool;
+  }
+  const pick = randomFrom(fresh, avoidId);
+  if (!pick) return null;
+  seenIds.add(pick.id);
+  if (seenIds.size > 3000) seenIds = new Set([...seenIds].slice(-2000));
+  writeList(SEEN_KEY, seenIds);
+  return pick;
+}
+
 // История: можно вернуться к предыдущим резолюциям, если случайно нажал «ещё»
 const motionHistory = [];
 function updateBackBtn() { $("back-btn").disabled = motionHistory.length === 0; }
 
 function showMainResolution() {
   const pool = cats()[currentCategory] || mixPool();
-  const pick = randomFrom(pool, currentResolution && currentResolution.id);
+  const pick = pickFresh(pool, currentResolution && currentResolution.id);
   if (!pick) return;
   if (currentResolution) {
     motionHistory.push(currentResolution);
@@ -869,11 +920,45 @@ function pagedList(list, withCat, numbered) {
   return wrap;
 }
 
+// Открытая категория — отдельный шаг в истории браузера: «назад» на Android, свайп от края в iOS
+// и свайп вправо по списку возвращают к сетке категорий.
 function openLibCat(key) {
   libCat = key;
+  try { history.pushState({ libCat: key }, ""); } catch (e) {}
   renderLibrary();
   libList.scrollTop = 0;
 }
+function closeLibCat() {
+  if (libCat === null) return;
+  if (history.state && history.state.libCat) { history.back(); return; }   // дальше — popstate
+  libCat = null;
+  renderLibrary();
+  libList.scrollTop = 0;
+}
+window.addEventListener("popstate", () => {
+  if (libCat === null) return;
+  libCat = null;
+  renderLibrary();
+  libList.scrollTop = 0;
+});
+// свайп вправо (в арабском — влево) по экрану категории
+(() => {
+  let x0 = null, y0 = 0;
+  const screen = $("library-screen");
+  screen.addEventListener("touchstart", e => {
+    if (libCat === null || e.touches.length !== 1) { x0 = null; return; }
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+  }, { passive: true });
+  screen.addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const t0 = e.changedTouches[0];
+    let dx = t0.clientX - x0;
+    const dy = t0.clientY - y0;
+    if (RTL_LANGS.includes(lang)) dx = -dx;
+    x0 = null;
+    if (dx > 70 && Math.abs(dy) < dx * 0.6) closeLibCat();
+  }, { passive: true });
+})();
 
 function renderLibGrid() {
   const grid = document.createElement("div");
@@ -893,9 +978,10 @@ function renderLibCat() {
   bar.className = "lib-bar";
   const back = document.createElement("button");
   back.className = "lib-back";
-  back.innerHTML = `${I.chevLeft}<span></span>`;
-  back.lastChild.textContent = noColon(t().categoriesTitle);
-  back.addEventListener("click", () => { libCat = null; renderLibrary(); libList.scrollTop = 0; });
+  back.innerHTML = I.chevLeft;
+  back.setAttribute("aria-label", noColon(t().categoriesTitle));
+  back.title = noColon(t().categoriesTitle);
+  back.addEventListener("click", closeLibCat);
   const title = document.createElement("div");
   title.className = "lib-title";
   const name = document.createElement("div");
@@ -916,8 +1002,8 @@ function renderLibCat() {
   });
   const icon = catIcon(isAll ? "all" : libCat);
   icon.classList.add("lib-ic");
-  title.append(icon, name, rnd);
-  bar.append(back, title);
+  title.append(back, icon, name, rnd);
+  bar.append(title);
   libList.appendChild(bar);
   libList.appendChild(pagedList(list, isAll, true));
 }
@@ -1018,7 +1104,7 @@ function renderLiked() {
     return;
   }
   // карточка: номер, текст, инфослайд, плашка категории, сердечко справа
-  function likedItem(n, text, cat, addInfo, heart, isAi) {
+  function likedItem(n, text, cat, addInfo, heart, isAi, info) {
     const item = document.createElement("div");
     item.className = "liked-item";
     const num = document.createElement("span");
@@ -1040,6 +1126,27 @@ function renderLiked() {
       ai.title = t().aiTitle;
       tags.appendChild(ai);
     }
+    // копировать и поделиться — маленькие кнопки справа в строке тегов
+    const acts = document.createElement("span");
+    acts.className = "liked-acts";
+    const copy = document.createElement("button");
+    copy.className = "mini-btn";
+    copy.innerHTML = I.copy;
+    copy.setAttribute("aria-label", t().copyLabel);
+    copy.title = t().copyLabel;
+    copy.addEventListener("click", () => {
+      copyText(text);
+      swapIcon(copy, I.check);
+      setTimeout(() => { copy.innerHTML = I.copy; }, 1400);
+    });
+    const share = document.createElement("button");
+    share.className = "mini-btn";
+    share.innerHTML = I.share;
+    share.setAttribute("aria-label", t().share);
+    share.title = t().share;
+    share.addEventListener("click", () => shareMotion(text, info));
+    acts.append(copy, share);
+    tags.appendChild(acts);
     body.appendChild(tags);
     item.append(num, body, heart);
     likedList.appendChild(item);
@@ -1047,7 +1154,7 @@ function renderLiked() {
   // снять лайк: карточка остаётся до следующего открытия экрана, чтобы можно было вернуть
   likedResolutions.slice().forEach((id, i) => {
     const r = resolutionById.get(id);
-    likedItem(i + 1, textOf(r), r.cat, body => addInfoslide(body, r), heartButton(id, updateSub), false);
+    likedItem(i + 1, textOf(r), r.cat, body => addInfoslide(body, r), heartButton(id, updateSub), false, infoOf(r));
   });
   aiLikes.slice().forEach((x, i) => {
     const heart = document.createElement("button");
@@ -1072,7 +1179,7 @@ function renderLiked() {
       if (!x.info) return;
       addInfoslide(body, { info: x.info, id: -1 });
     };
-    likedItem(likedResolutions.length + i + 1, x.text, x.cat in allCategories ? x.cat : null, addInfo, heart, true);
+    likedItem(likedResolutions.length + i + 1, x.text, x.cat in allCategories ? x.cat : null, addInfo, heart, true, x.info || "");
   });
 }
 
@@ -1132,6 +1239,34 @@ function renderAi() {
   aiBtns.new.querySelector(".pill-tx").textContent = t().newLabel;
   aiBtns.like.querySelector(".pill-tx").textContent = t().likeLabel;
   paintAiResult(false);
+  renderAiLeft();
+  if (aiLeft.n === null) fetchAiLeft();
+}
+
+// Сколько генераций осталось сегодня: спрашиваем у сервера (GET не тратит попытку)
+const aiLeft = { n: null, total: 3, loading: false };
+function setAiLeft(n, total) {
+  aiLeft.n = Math.max(0, n);
+  if (total) aiLeft.total = total;
+  renderAiLeft();
+}
+function renderAiLeft() {
+  const el = $("ai-left");
+  if (!AI_ENDPOINT || aiLeft.n === null) { el.textContent = ""; return; }
+  el.textContent = aiLeft.n > 0 ? t().aiLeft(aiLeft.n, aiLeft.total) : t().aiLeftNone;
+  el.classList.toggle("none", aiLeft.n === 0);
+}
+async function fetchAiLeft() {
+  if (!AI_ENDPOINT || aiLeft.loading) return;
+  aiLeft.loading = true;
+  try {
+    const res = await fetch(AI_ENDPOINT, { method: "GET" });
+    if (res.ok) {
+      const data = await res.json();
+      if (data && Number.isFinite(data.remaining)) setAiLeft(data.remaining, data.limit);
+    }
+  } catch (e) { /* сервер недоступен — просто не показываем счётчик */ }
+  aiLeft.loading = false;
 }
 
 function aiCurrentText() {
@@ -1151,6 +1286,7 @@ function paintAiResult(animate) {
   } else {
     aiResult.classList.remove("empty");
     aiText.textContent = aiCurrentText();
+    aiText.dir = motionDir();
     const info = aiCurrent.ai ? aiCurrent.info : infoOf(resolutionById.get(aiCurrent.id));
     if (info) {
       const p = document.createElement("p");
@@ -1183,7 +1319,7 @@ async function pickFromBank(keys) {
   keys.forEach(k => { if (cats()[k]) pool = pool.concat(cats()[k]); });
   if (!pool.length) pool = getAllResolutions();
   await new Promise(r => setTimeout(r, 450));
-  const pick = randomFrom(pool, aiCurrent && aiCurrent.id);
+  const pick = pickFresh(pool, aiCurrent && aiCurrent.id);
   return { id: pick.id, cat: pick.cat };
 }
 
@@ -1197,18 +1333,21 @@ async function generateMotion() {
     const res = await fetch(AI_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ cats: keys, lang, avoid: aiRecent }),
+      body: JSON.stringify({ cats: keys, lang: mlang(), avoid: aiRecent }),
       signal: ctrl.signal
     });
     clearTimeout(timer);
     if (res.ok) {
       const data = await res.json();
+      if (data && Number.isFinite(data.remaining)) setAiLeft(data.remaining);
       if (data && typeof data.text === "string" && data.text) {
         aiRecent = [data.text, ...aiRecent].slice(0, 5);
         return { ai: true, text: data.text, info: typeof data.info === "string" ? data.info : "", cat: keys.includes(data.cat) ? data.cat : null };
       }
     } else if (res.status === 429) {
       reason = "aiLimit";
+      const data = await res.json().catch(() => null);
+      if (data && data.error === "limit") setAiLeft(Number.isFinite(data.remaining) ? data.remaining : 0);
     }
   } catch (e) { /* сеть или сервер недоступны */ }
   toast(t()[reason]);
@@ -1439,8 +1578,33 @@ function filtersChanged() {
   if (active && active.dataset.screen !== "main-screen") showScreen(active.dataset.screen);
 }
 
+// Язык резолюций: «как в приложении» или любой из поддерживаемых
+function renderMotionLangList() {
+  const box = $("mlang-list");
+  box.innerHTML = "";
+  ["", ...SUPPORTED_LANGS].forEach(code => {
+    const chip = document.createElement("button");
+    chip.className = "chip plain";
+    chip.setAttribute("aria-pressed", String(code === motionLangPref));
+    chip.textContent = code ? LANG_NAMES[code] : t().motionLangSame;
+    if (code) { chip.lang = code; chip.dir = RTL_LANGS.includes(code) ? "rtl" : "ltr"; }
+    chip.addEventListener("click", () => setMotionLang(code));
+    box.appendChild(chip);
+  });
+}
+async function setMotionLang(code) {
+  if (code === motionLangPref) return;
+  await loadLang(code || lang);
+  motionLangPref = code;
+  try { localStorage.setItem(MLANG_KEY, code); } catch (e) {}
+  renderMotionLangList();
+  if (currentResolution) displayPick(currentResolution, false);
+  aiRecent = [];
+}
+
 function openSettings() {
   renderLangList();
+  renderMotionLangList();
   openSheet(settingsOverlay, settingsBtn);
 }
 function closeSettings() { closeSheet(settingsOverlay, settingsBtn); }
@@ -1448,7 +1612,7 @@ settingsBtn.addEventListener("click", openSettings);
 settingsClose.addEventListener("click", closeSettings);
 settingsOverlay.addEventListener("click", e => { if (e.target === settingsOverlay) closeSettings(); });
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") { closeSettings(); closeRefine(); return; }
+  if (e.key === "Escape") { closeSettings(); closeRefine(); closeReport(); return; }
   // горячие клавиши на ноутбуке: пробел / → — новая резолюция, L — лайк (только на экране рандома)
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const sheetOpen = [...document.querySelectorAll(".sheet-overlay")].some(o => !o.classList.contains("hidden"));
@@ -1499,7 +1663,7 @@ function rerenderLang() {
   if (currentResolution) displayPick(currentResolution, false); // та же резолюция, но на другом языке
   const active = document.querySelector(".nav-btn.active");
   if (active && active.dataset.screen !== "main-screen") showScreen(active.dataset.screen);
-  if (!settingsOverlay.classList.contains("hidden")) renderLangList();
+  if (!settingsOverlay.classList.contains("hidden")) { renderLangList(); renderMotionLangList(); }
   if (!refineOverlay.classList.contains("hidden")) { renderFormatList(); renderCatsList(); }
   renderTimer();
 
@@ -1551,21 +1715,27 @@ const fmtTime = s => {
 };
 const roundVisible = () => !$("round-screen").classList.contains("hidden");
 
-// Короткие сигналы через Web Audio (+ вибрация на Android)
+// Сигналы-звонки через Web Audio (+ вибрация на Android)
 function beep(times = 1) {
   try {
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === "suspended") audioCtx.resume();
+    // настольный звонок, как на турнирах: несколько негармоничных обертонов с затуханием
+    const PARTIALS = [[1, 0.5, 1.6], [2.76, 0.22, 0.9], [5.4, 0.12, 0.5], [8.93, 0.06, 0.3]]; // [множитель, громкость, затухание с]
+    const BASE = 1320;
     for (let i = 0; i < times; i++) {
-      const t0 = audioCtx.currentTime + i * 0.32;
-      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-      osc.frequency.value = 880;
-      gain.gain.setValueAtTime(0.0001, t0);
-      gain.gain.exponentialRampToValueAtTime(0.35, t0 + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.22);
-      osc.connect(gain).connect(audioCtx.destination);
-      osc.start(t0);
-      osc.stop(t0 + 0.25);
+      const t0 = audioCtx.currentTime + 0.02 + i * 0.42;
+      PARTIALS.forEach(([mult, vol, decay]) => {
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = BASE * mult;
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(vol * 0.6, t0 + 0.004);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + decay);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(t0);
+        osc.stop(t0 + decay + 0.05);
+      });
     }
   } catch (e) {}
   if (times > 0 && navigator.vibrate) navigator.vibrate(Array.from({ length: times * 2 - 1 }, (_, i) => (i % 2 ? 120 : 200)));
@@ -1729,20 +1899,41 @@ function renderRound() {
 }
 
 // ==== ПОЗИЦИИ КОМАНД ====
+// Формат: АПФ (2×2), БП (4×2), полубританка (2×2, открывающая половина БП) или свой (2/4 команды, 1–3 человека).
 // Режим «Команды»: вписываешь названия команд, позиции раздаются командам.
-// Режим «Участники»: вписываешь имена людей — приложение само делит их на команды,
-// раздаёт позиции и номера спикеров; лишние становятся судьями.
+// Режим «Участники»: вписываешь имена — приложение делит людей на команды и раздаёт роли.
+//   Гладиатор — один человек за всю команду. Его можно отметить мечами у имени, а если людей
+//   не хватает, гладиаторы назначаются сами. Лишние становятся судьями.
+// После распределения можно поменять любых двух людей (или две команды) местами нажатием.
 const POS_KEY = "randomizer-positions";
-const posState = Object.assign({ mode: "teams", n: 4, per: 2, teams: ["", "", "", ""], people: [] },
+const POS_FORMATS = ["apf", "bp", "half", "custom"];
+const posState = Object.assign({ mode: "teams", fmt: "", n: 4, per: 2, teams: ["", "", "", ""], people: [], glad: [], result: null },
   (() => { try { return JSON.parse(localStorage.getItem(POS_KEY)) || {}; } catch (e) { return {}; } })());
+if (!POS_FORMATS.includes(posState.fmt)) posState.fmt = posState.n === 4 ? "bp" : "apf";   // старые настройки
+if (![1, 2, 3].includes(posState.per)) posState.per = 2;
+if (!Array.isArray(posState.glad)) posState.glad = [];
 const savePos = () => { try { localStorage.setItem(POS_KEY, JSON.stringify(posState)); } catch (e) {} };
 const POS_COLORS = ["#8B7BFF", "#FF7A93", "#4FD1C5", "#FDBA74"];
+const JUDGE_COLOR = "rgba(255,255,255,0.3)";
 const MAX_PEOPLE = 16;
-let posLastText = "";   // результат текстом — для «Поделиться»
+let posSel = null;      // выбранное место для обмена: { r, k }
 
-const perTeam = () => (posState.n === 4 ? 2 : posState.per);
-const needPeople = () => posState.n * perTeam();
-const filledPeople = () => posState.people.map(x => (x || "").trim()).filter(Boolean);
+const teamCount = () => ({ apf: 2, half: 2, bp: 4 })[posState.fmt] || posState.n;
+const perTeam = () => (posState.fmt === "custom" ? posState.per : 2);
+const needPeople = () => teamCount() * perTeam();
+const gladAllowed = () => perTeam() > 1;
+function teamLabels(fmt = posState.fmt, n = teamCount()) {
+  if (fmt === "apf") return t().posTwo;
+  if (fmt === "half") return t().posBP.slice(0, 2);
+  if (fmt === "bp") return t().posBP;
+  return n === 4 ? t().posBP : t().posTwo;
+}
+// роли спикеров в команде ti (для формата результата)
+function teamRoles(res, ti) {
+  if (res.fmt === "apf") return t().rolesApf[ti];
+  if (res.fmt === "bp" || res.fmt === "half") return t().rolesBp[ti];
+  return res.per > 1 ? Array.from({ length: res.per }, (_, k) => t().speakerN(k + 1)) : [];
+}
 
 function shuffled(arr) {
   const a = arr.slice();
@@ -1753,12 +1944,53 @@ function shuffled(arr) {
   return a;
 }
 
+// Кто есть и сколько гладиаторов понадобится
+function planSeats() {
+  const T = teamCount(), P = perTeam();
+  const list = posState.people.map((x, i) => ({ name: (x || "").trim(), i })).filter(p => p.name);
+  const marked = gladAllowed() ? list.filter(p => posState.glad.includes(p.i)) : [];
+  const rest = list.filter(p => !marked.includes(p));
+  if (marked.length > T) return { error: "tooMany", list };
+  if (list.length < T || (!gladAllowed() && list.length < T * P)) {
+    return { short: (gladAllowed() ? T : T * P) - list.length, list };
+  }
+  const regularSlots = g => (T - marked.length - g) * P;
+  let auto = 0;
+  while (gladAllowed() && rest.length - auto < regularSlots(auto) && marked.length + auto < T) auto++;
+  return { ok: true, list, marked, rest, auto, T, P };
+}
+
+function renderPosFormats() {
+  const box = $("pos-fmt");
+  box.innerHTML = "";
+  const names = { apf: t().fmtApf, bp: t().fmtBp, half: t().fmtHalf, custom: t().fmtCustom };
+  POS_FORMATS.forEach(code => {
+    const chip = document.createElement("button");
+    chip.className = "chip plain";
+    chip.setAttribute("role", "radio");
+    chip.setAttribute("aria-checked", String(code === posState.fmt));
+    chip.setAttribute("aria-pressed", String(code === posState.fmt));
+    chip.textContent = names[code];
+    chip.addEventListener("click", () => {
+      if (posState.fmt === code) return;
+      posState.fmt = code; savePos(); resetPosResult(); renderPosTeams();
+    });
+    box.appendChild(chip);
+  });
+}
+
 function renderPosTeams() {
   const people = posState.mode === "people";
+  renderPosFormats();
   document.querySelectorAll("#pos-mode button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.mode === posState.mode)));
-  document.querySelectorAll("#pos-count button").forEach(b => b.setAttribute("aria-selected", String(Number(b.dataset.n) === posState.n)));
+  const custom = posState.fmt === "custom";
+  $("pos-custom").classList.toggle("hidden", !custom);
+  document.querySelectorAll("#pos-count button").forEach(b => {
+    b.setAttribute("aria-selected", String(Number(b.dataset.n) === posState.n));
+    b.textContent = (b.dataset.n === "4" ? t().fourTeams : t().twoTeams).replace(/\s*\(BP\)/, ""); // БП — отдельный формат
+  });
   const perSeg = $("pos-per");
-  perSeg.classList.toggle("hidden", !people || posState.n === 4);
+  perSeg.classList.toggle("hidden", !people);
   perSeg.querySelectorAll("button").forEach(b => {
     b.textContent = t().perTeam(Number(b.dataset.per));
     b.setAttribute("aria-selected", String(Number(b.dataset.per) === posState.per));
@@ -1769,8 +2001,8 @@ function renderPosTeams() {
   box.innerHTML = "";
   box.classList.toggle("people", people);
   if (!people) {
-    $("pos-count-note").textContent = "";
-    for (let i = 0; i < posState.n; i++) {
+    updatePosNote();
+    for (let i = 0; i < teamCount(); i++) {
       const input = document.createElement("input");
       input.className = "pos-input";
       input.type = "text";
@@ -1778,20 +2010,17 @@ function renderPosTeams() {
       input.placeholder = t().teamN(i + 1);
       input.value = posState.teams[i] || "";
       input.style.setProperty("--c", POS_COLORS[i]);
-      input.addEventListener("input", () => { posState.teams[i] = input.value; savePos(); });
+      input.addEventListener("input", () => { posState.teams[i] = input.value; savePos(); updatePosNote(); });
       box.appendChild(input);
     }
+    renderPosResult();
     return;
   }
   // участники: нужное число полей + одно пустое в конце, пока не дошли до максимума
-  const updateNote = () => {
-    const have = filledPeople().length, need = needPeople();
-    const note = $("pos-count-note");
-    note.textContent = t().peopleCount(have, need);
-    note.classList.toggle("ok", have >= need);
-  };
   const rows = Math.min(MAX_PEOPLE, Math.max(needPeople(), posState.people.length + 1));
   for (let i = 0; i < rows; i++) {
+    const wrap = document.createElement("div");
+    wrap.className = "pos-person";
     const input = document.createElement("input");
     input.className = "pos-input";
     input.type = "text";
@@ -1799,114 +2028,288 @@ function renderPosTeams() {
     input.placeholder = t().participantN(i + 1);
     input.value = posState.people[i] || "";
     input.style.setProperty("--c", i < needPeople() ? "#8B7BFF" : "rgba(255,255,255,0.18)");
+    const glad = document.createElement("button");
+    glad.className = "pos-glad";
+    glad.innerHTML = I.swords;
+    glad.setAttribute("aria-label", t().gladToggle);
+    glad.title = t().gladToggle;
+    const paintGlad = () => {
+      const on = posState.glad.includes(i);
+      glad.setAttribute("aria-pressed", String(on));
+      glad.classList.toggle("hidden", !gladAllowed() || !input.value.trim());
+      wrap.classList.toggle("is-glad", on && gladAllowed() && !!input.value.trim());
+    };
+    glad.addEventListener("click", () => {
+      const at = posState.glad.indexOf(i);
+      at === -1 ? posState.glad.push(i) : posState.glad.splice(at, 1);
+      savePos(); paintGlad(); updatePosNote();
+    });
     input.addEventListener("input", () => {
       posState.people[i] = input.value;
       // убираем пустые хвосты, чтобы список не разрастался
       while (posState.people.length && !(posState.people[posState.people.length - 1] || "").trim()) posState.people.pop();
+      if (!input.value.trim()) posState.glad = posState.glad.filter(x => x !== i);
       savePos();
-      updateNote();
+      paintGlad();
+      updatePosNote();
       // заполнили последнее поле — добавляем ещё одно пустое
       if (i === box.children.length - 1 && input.value.trim() && box.children.length < MAX_PEOPLE) {
         renderPosTeams();
-        box.children[i].focus();
-        const v = box.children[i].value; box.children[i].setSelectionRange(v.length, v.length);
+        const next = box.children[i].querySelector("input");
+        next.focus();
+        next.setSelectionRange(next.value.length, next.value.length);
       }
     });
     input.addEventListener("keydown", e => {
-      if (e.key === "Enter" && box.children[i + 1]) { e.preventDefault(); box.children[i + 1].focus(); }
+      if (e.key === "Enter" && box.children[i + 1]) { e.preventDefault(); box.children[i + 1].querySelector("input").focus(); }
     });
-    box.appendChild(input);
+    wrap.append(input, glad);
+    box.appendChild(wrap);
+    paintGlad();
   }
-  updateNote();
+  updatePosNote();
+  renderPosResult();
 }
 
-function addPosRow(box, label, names, color, i) {
-  const row = document.createElement("div");
-  row.className = "pos-row";
-  row.style.setProperty("--i", i);
-  row.style.setProperty("--c", color);
-  const l = document.createElement("span");
-  l.className = "pos-label";
-  l.textContent = label;
-  const list = document.createElement("span");
-  list.className = "pos-names";
-  names.forEach(n => {
-    const el = document.createElement("span");
-    el.className = "pos-name";
-    el.textContent = n;
-    list.appendChild(el);
-  });
-  row.append(l, list);
-  box.appendChild(row);
+// «7 из 8 · гладиаторов: 1»
+function updatePosNote() {
+  const note = $("pos-count-note");
+  const anyName = posState.mode === "people" ? posState.people.some(x => (x || "").trim()) : (posState.teams || []).some(x => (x || "").trim());
+  $("pos-clear").classList.toggle("hidden", !anyName);
+  if (posState.mode !== "people") { note.textContent = ""; return; }
+  const plan = planSeats();
+  const have = plan.list.length, need = needPeople();
+  let text = t().peopleCount(have, need);
+  const g = plan.ok ? plan.marked.length + plan.auto : posState.glad.filter(i => (posState.people[i] || "").trim()).length;
+  if (gladAllowed() && g > 0) text += " · " + t().gladNote(g);
+  note.textContent = text;
+  note.classList.toggle("ok", !!plan.ok);
 }
 
-function shufflePositions() {
-  const labels = posState.n === 4 ? t().posBP : t().posTwo;
-  const box = $("pos-result");
-  const lines = [];
-  if (currentResolution) lines.push(`${t().motionLabel}: ${textOf(currentResolution)}`, "");
-
+// random = false — «Вручную»: по порядку ввода, без жребия; дальше меняешь местами нажатием
+function shufflePositions(random = true) {
+  const mix = random ? shuffled : a => a.slice();
+  const T = teamCount();
+  let res;
   if (posState.mode === "people") {
-    const people = filledPeople();
-    const need = needPeople();
-    if (people.length < need) {
-      toast(t().needMore(need - people.length));
-      const firstEmpty = [...$("pos-teams").children].find(inp => !inp.value.trim());
+    const plan = planSeats();
+    if (plan.error === "tooMany") { toast(t().tooManyGlad); return; }
+    if (!plan.ok) {
+      toast(t().needMore(plan.short));
+      const firstEmpty = [...$("pos-teams").querySelectorAll("input")].find(inp => !inp.value.trim());
       if (firstEmpty) firstEmpty.focus();
       return;
     }
-    const mixed = shuffled(people);
-    const per = perTeam();
-    box.innerHTML = "";
-    labels.forEach((label, ti) => {
-      const team = mixed.slice(ti * per, ti * per + per);   // порядок внутри команды — тоже по жребию
-      addPosRow(box, label, team.map((n, k) => `${k + 1}. ${n}`), POS_COLORS[ti], ti);
-      lines.push(`${label}: ${team.map((n, k) => `${t().speakerN(k + 1)} — ${n}`).join(", ")}`);
+    const mixedRest = mix(plan.rest);
+    const cut = random ? plan.auto : mixedRest.length - plan.auto;   // вручную гладиаторами становятся последние
+    const autoGlad = random ? mixedRest.slice(0, cut) : mixedRest.slice(cut);
+    const regulars = random ? mixedRest.slice(cut) : mixedRest.slice(0, cut);
+    const glads = mix([...plan.marked, ...autoGlad]);
+    const order = random ? shuffled([...Array(T).keys()]) : [...Array(T).keys()].reverse(); // вручную гладиаторы — в последних командах
+    const rows = Array.from({ length: T }, () => ({ slots: [], glad: false }));
+    glads.forEach((p, k) => { rows[order[k]] = { slots: [p.name], glad: true }; });
+    let r = 0;
+    rows.forEach(row => {
+      if (row.glad) return;
+      row.slots = regulars.slice(r, r + plan.P).map(p => p.name);   // порядок внутри команды — тоже по жребию
+      r += plan.P;
     });
-    const judges = mixed.slice(need);
-    if (judges.length) {
-      addPosRow(box, t().judges, judges, "rgba(255,255,255,0.3)", labels.length);
-      lines.push(`${t().judges}: ${judges.join(", ")}`);
-    }
+    res = { kind: "people", fmt: posState.fmt, n: T, per: plan.P, rows, judges: regulars.slice(r).map(p => p.name) };
   } else {
-    const names = shuffled(Array.from({ length: posState.n }, (_, i) => (posState.teams[i] || "").trim() || t().teamN(i + 1)));
-    box.innerHTML = "";
-    labels.forEach((label, i) => {
-      addPosRow(box, label, [names[i]], POS_COLORS[i], i);
-      lines.push(`${label}: ${names[i]}`);
-    });
+    const names = mix(Array.from({ length: T }, (_, i) => (posState.teams[i] || "").trim() || t().teamN(i + 1)));
+    res = { kind: "teams", fmt: posState.fmt, n: T, per: perTeam(), rows: names.map(n => ({ slots: [n], glad: false })), judges: [] };
   }
-  posLastText = lines.join("\n");
-  $("pos-share").classList.remove("hidden");
+  posState.result = res;
+  posSel = null;
+  savePos();
+  renderPosResult(true);
+}
+
+// результат: строки команд с ролями; любое имя можно нажать и поменять с другим
+function renderPosResult(animate = false) {
+  const box = $("pos-result");
+  const res = posState.result;
+  box.innerHTML = "";
+  const valid = res && res.kind === posState.mode && res.fmt === posState.fmt && res.n === teamCount();
+  $("pos-after").classList.toggle("hidden", !valid);
+  $("pos-hint").classList.toggle("hidden", !valid);
+  if (!valid) return;
+  $("pos-hint").textContent = res.kind === "people" ? t().swapHint : t().swapHintTeams;
+  const labels = teamLabels(res.fmt, res.n);
+  const addRow = (label, color, i, slots, rowKey, captionOf) => {
+    const row = document.createElement("div");
+    row.className = "pos-row" + (res.kind === "people" ? " people" : "") + (animate ? " in" : "");
+    row.style.setProperty("--i", i);
+    row.style.setProperty("--c", color);
+    const l = document.createElement("span");
+    l.className = "pos-label";
+    l.textContent = label;
+    const list = document.createElement("span");
+    list.className = "pos-names";
+    slots.forEach((name, k) => {
+      const el = document.createElement("button");
+      el.className = "pos-name";
+      if (posSel && posSel.r === rowKey && posSel.k === k) el.classList.add("sel");
+      const cap = captionOf(k);
+      if (cap) {
+        const c = document.createElement("small");
+        if (cap.glad) { c.className = "glad"; c.innerHTML = I.swords; c.append(cap.text); }
+        else c.textContent = cap;
+        el.appendChild(c);
+      }
+      const nm = document.createElement("span");
+      nm.className = "pn";
+      nm.textContent = name;
+      el.appendChild(nm);
+      el.addEventListener("click", () => pickSeat(rowKey, k));
+      list.appendChild(el);
+    });
+    row.append(l, list);
+    box.appendChild(row);
+  };
+  res.rows.forEach((row, ti) => {
+    const roles = res.kind === "people" ? teamRoles(res, ti) : [];
+    addRow(labels[ti], POS_COLORS[ti], ti, row.slots, ti,
+      k => (row.glad ? { glad: true, text: t().gladiator } : roles[k] || ""));
+  });
+  if (res.judges.length) addRow(t().judges, JUDGE_COLOR, res.rows.length, res.judges, "j", () => "");
+}
+
+function seatList(key) { return key === "j" ? posState.result.judges : posState.result.rows[key].slots; }
+function pickSeat(r, k) {
+  if (!posSel) { posSel = { r, k }; renderPosResult(); return; }
+  if (posSel.r !== r || posSel.k !== k) {
+    const a = seatList(posSel.r), b = seatList(r);
+    [a[posSel.k], b[k]] = [b[k], a[posSel.k]];
+    savePos();
+  }
+  posSel = null;
+  renderPosResult();
+}
+
+// текст для «Поделиться» — по текущей рассадке (с учётом обменов)
+function posShareText() {
+  const res = posState.result;
+  const lines = [];
+  if (currentResolution) lines.push(`${t().motionLabel}: ${textOf(currentResolution)}`, "");
+  const labels = teamLabels(res.fmt, res.n);
+  res.rows.forEach((row, ti) => {
+    if (res.kind !== "people") { lines.push(`${labels[ti]}: ${row.slots[0]}`); return; }
+    if (row.glad) { lines.push(`${labels[ti]}: ${row.slots[0]} (${t().gladiator})`); return; }
+    const roles = teamRoles(res, ti);
+    lines.push(`${labels[ti]}: ${row.slots.map((n, k) => (roles[k] ? `${roles[k]} — ${n}` : n)).join(", ")}`);
+  });
+  if (res.judges.length) lines.push(`${t().judges}: ${res.judges.join(", ")}`);
+  return lines.join("\n");
 }
 
 function resetPosResult() {
-  $("pos-result").innerHTML = "";
-  $("pos-share").classList.add("hidden");
+  posState.result = null;
+  posSel = null;
+  savePos();
+  renderPosResult();
 }
 document.querySelectorAll("#pos-mode button").forEach(b => b.addEventListener("click", () => {
-  posState.mode = b.dataset.mode; savePos(); renderPosTeams(); resetPosResult();
+  if (posState.mode === b.dataset.mode) return;
+  posState.mode = b.dataset.mode; savePos(); resetPosResult(); renderPosTeams();
 }));
 document.querySelectorAll("#pos-count button").forEach(b => b.addEventListener("click", () => {
-  posState.n = Number(b.dataset.n); savePos(); renderPosTeams(); resetPosResult();
+  posState.n = Number(b.dataset.n); savePos(); resetPosResult(); renderPosTeams();
 }));
 document.querySelectorAll("#pos-per button").forEach(b => b.addEventListener("click", () => {
-  posState.per = Number(b.dataset.per); savePos(); renderPosTeams(); resetPosResult();
+  posState.per = Number(b.dataset.per); savePos(); resetPosResult(); renderPosTeams();
 }));
-$("pos-shuffle").addEventListener("click", shufflePositions);
+$("pos-shuffle").addEventListener("click", () => shufflePositions(true));
+$("pos-manual").addEventListener("click", () => shufflePositions(false));
+$("pos-manual-ic").innerHTML = I.hand;
+$("pos-reset").addEventListener("click", resetPosResult);
+$("pos-reset-ic").innerHTML = I.refresh;
+// «Очистить» — стереть все имена (участников или команд)
+$("pos-clear").addEventListener("click", () => {
+  if (posState.mode === "people") { posState.people = []; posState.glad = []; }
+  else posState.teams = [];
+  posState.result = null;
+  posSel = null;
+  savePos();
+  renderPosTeams();
+});
 $("pos-share-ic").innerHTML = I.share;
 $("pos-share").addEventListener("click", () => {
-  if (!posLastText) return;
-  if (navigator.share) navigator.share({ text: `${posLastText}\n\n— Debavly` }).catch(() => {});
-  else copyText(posLastText);
+  if (!posState.result) return;
+  const text = posShareText();
+  if (navigator.share) navigator.share({ text: `${text}\n\n— Debavly` }).catch(() => {});
+  else copyText(text);
 });
+
+// ==== ЖАЛОБА НА РЕЗОЛЮЦИЮ ====
+// Уходит на сервер (api/report.js) и складывается в Redis — потом можно поправить перевод или убрать резолюцию.
+const REPORT_ENDPOINT = AI_ENDPOINT ? AI_ENDPOINT.replace(/\/generate$/, "/report") : "";
+const REPORT_REASONS = ["translation", "unclear", "outdated", "offensive", "other"];
+const reportOverlay = $("report-overlay");
+let reportReason = null, reportFor = null, reportOpener = null;
+$("report-close").innerHTML = closeIconSvg;
+
+function renderReport() {
+  $("report-motion").textContent = reportFor ? textOf(reportFor) : "";
+  $("report-motion").dir = motionDir();
+  const box = $("report-reasons");
+  box.innerHTML = "";
+  REPORT_REASONS.forEach(code => {
+    const chip = document.createElement("button");
+    chip.className = "chip plain";
+    chip.setAttribute("aria-pressed", String(code === reportReason));
+    chip.textContent = t().reportReasons[code];
+    chip.addEventListener("click", () => {
+      reportReason = code;
+      box.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
+      $("report-send").disabled = false;
+    });
+    box.appendChild(chip);
+  });
+  $("report-comment").placeholder = t().reportComment;
+  $("report-comment").setAttribute("aria-label", t().reportComment);
+  $("report-close").setAttribute("aria-label", t().close);
+  $("report-send").disabled = !reportReason;
+}
+function openReport(e) {
+  if (!currentResolution) return;
+  reportFor = currentResolution;
+  reportReason = null;
+  reportOpener = e && e.currentTarget;
+  $("report-comment").value = "";
+  renderReport();
+  openSheet(reportOverlay, null);
+}
+function closeReport() { closeSheet(reportOverlay, reportOpener); }
+async function sendReport() {
+  if (!reportReason || !reportFor) return;
+  const btn = $("report-send");
+  btn.disabled = true;
+  let ok = false;
+  try {
+    if (REPORT_ENDPOINT) {
+      const res = await fetch(REPORT_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: reportFor.id, lang: mlang(), reason: reportReason, comment: $("report-comment").value })
+      });
+      ok = res.ok;
+    }
+  } catch (e) { ok = false; }
+  btn.disabled = false;
+  if (ok) { closeReport(); toast(t().reportThanks); }
+  else toast(t().reportFail);
+}
+$("report-close").addEventListener("click", closeReport);
+$("report-send").addEventListener("click", sendReport);
+reportOverlay.addEventListener("click", e => { if (e.target === reportOverlay) closeReport(); });
 
 // ==== СТАРТ ====
 greetingIndex = Math.floor(Math.random() * t().greetings.length);
 $("splash-tag").textContent = t().splashTag;
 window.addEventListener("load", () => {
   const minSplash = new Promise(resolve => setTimeout(resolve, 1500));
-  Promise.all([minSplash, loadLang(lang), migrateOldLikes()]).then(() => {
+  Promise.all([minSplash, loadLang(lang), loadLang(mlang()), migrateOldLikes()]).then(() => {
     applyStaticTexts();
     showScreen("main-screen");
     showMainResolution();
