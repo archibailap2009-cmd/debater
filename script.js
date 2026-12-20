@@ -5,7 +5,7 @@
 // Поддерживаемые языки. en встроен в motions.js, остальные — в lang/*.js
 const SUPPORTED_LANGS = ["ru", "en", "de", "es", "pt", "fr", "hi", "ar", "id"];
 const RTL_LANGS = ["ar"];
-const APP_VERSION = 15; // то же число, что ?v=… в index.html
+const APP_VERSION = 16; // то же число, что ?v=… в index.html
 // Названия языков на них самих (для списка в настройках)
 const LANG_NAMES = {
   ru: "Русский", en: "English", de: "Deutsch", es: "Español", pt: "Português",
@@ -382,10 +382,32 @@ const i18nExtra = {
 };
 for (const code in i18nExtra) Object.assign(i18n[code], i18nExtra[code]);
 
+// ==== НАДПИСИ: таймер, позиции, поиск, «поделиться», фильтры ====
+const i18nExtra2 = {
+  ru: { filtersTitle: "Фильтры", timerTitle: "Таймер", prep: "Подготовка", speech: "Речь", start: "Старт", pause: "Пауза", resume: "Продолжить", reset: "Сбросить", protectedTime: "Защищённое время", timeUp: "Время вышло", overtime: "Сверх времени", positions: "Позиции", positionsTitle: "Позиции команд", twoTeams: "2 команды", fourTeams: "4 команды (BP)", teamsLabel: "Команды", teamN: n => `Команда ${n}`, shuffle: "Распределить", posBP: ["Открывающее правительство", "Открывающая оппозиция", "Закрывающее правительство", "Закрывающая оппозиция"], posTwo: ["Правительство", "Оппозиция"], share: "Поделиться", prevMotion: "Предыдущая резолюция", searchPh: "Поиск по резолюциям", noResults: "Ничего не нашлось", found: n => `Найдено: ${n}` },
+  en: { filtersTitle: "Filters", timerTitle: "Timer", prep: "Prep", speech: "Speech", start: "Start", pause: "Pause", resume: "Resume", reset: "Reset", protectedTime: "Protected time", timeUp: "Time's up", overtime: "Overtime", positions: "Positions", positionsTitle: "Team positions", twoTeams: "2 teams", fourTeams: "4 teams (BP)", teamsLabel: "Teams", teamN: n => `Team ${n}`, shuffle: "Assign", posBP: ["Opening Government", "Opening Opposition", "Closing Government", "Closing Opposition"], posTwo: ["Government", "Opposition"], share: "Share", prevMotion: "Previous motion", searchPh: "Search motions", noResults: "Nothing found", found: n => `Found: ${n}` },
+  de: { filtersTitle: "Filter", timerTitle: "Timer", prep: "Vorbereitung", speech: "Rede", start: "Start", pause: "Pause", resume: "Weiter", reset: "Zurücksetzen", protectedTime: "Geschützte Zeit", timeUp: "Zeit ist um", overtime: "Überzogen", positions: "Positionen", positionsTitle: "Teampositionen", twoTeams: "2 Teams", fourTeams: "4 Teams (BP)", teamsLabel: "Teams", teamN: n => `Team ${n}`, shuffle: "Verteilen", posBP: ["Eröffnende Regierung", "Eröffnende Opposition", "Schließende Regierung", "Schließende Opposition"], posTwo: ["Regierung", "Opposition"], share: "Teilen", prevMotion: "Vorheriges Thema", searchPh: "Themen durchsuchen", noResults: "Nichts gefunden", found: n => `Gefunden: ${n}` },
+  es: { filtersTitle: "Filtros", timerTitle: "Temporizador", prep: "Preparación", speech: "Discurso", start: "Iniciar", pause: "Pausa", resume: "Reanudar", reset: "Reiniciar", protectedTime: "Tiempo protegido", timeUp: "Se acabó el tiempo", overtime: "Tiempo extra", positions: "Posiciones", positionsTitle: "Posiciones de los equipos", twoTeams: "2 equipos", fourTeams: "4 equipos (BP)", teamsLabel: "Equipos", teamN: n => `Equipo ${n}`, shuffle: "Repartir", posBP: ["Gobierno de apertura", "Oposición de apertura", "Gobierno de cierre", "Oposición de cierre"], posTwo: ["Gobierno", "Oposición"], share: "Compartir", prevMotion: "Moción anterior", searchPh: "Buscar mociones", noResults: "No se encontró nada", found: n => `Encontradas: ${n}` },
+  pt: { filtersTitle: "Filtros", timerTitle: "Cronômetro", prep: "Preparação", speech: "Discurso", start: "Iniciar", pause: "Pausar", resume: "Continuar", reset: "Zerar", protectedTime: "Tempo protegido", timeUp: "O tempo acabou", overtime: "Tempo excedido", positions: "Posições", positionsTitle: "Posições das equipes", twoTeams: "2 equipes", fourTeams: "4 equipes (BP)", teamsLabel: "Equipes", teamN: n => `Equipe ${n}`, shuffle: "Sortear", posBP: ["Primeiro Governo", "Primeira Oposição", "Segundo Governo", "Segunda Oposição"], posTwo: ["Governo", "Oposição"], share: "Compartilhar", prevMotion: "Moção anterior", searchPh: "Buscar moções", noResults: "Nada encontrado", found: n => `Encontradas: ${n}` },
+  fr: { filtersTitle: "Filtres", timerTitle: "Minuteur", prep: "Préparation", speech: "Discours", start: "Démarrer", pause: "Pause", resume: "Reprendre", reset: "Réinitialiser", protectedTime: "Temps protégé", timeUp: "Temps écoulé", overtime: "Dépassement", positions: "Positions", positionsTitle: "Positions des équipes", twoTeams: "2 équipes", fourTeams: "4 équipes (BP)", teamsLabel: "Équipes", teamN: n => `Équipe ${n}`, shuffle: "Répartir", posBP: ["Gouvernement d'ouverture", "Opposition d'ouverture", "Gouvernement de clôture", "Opposition de clôture"], posTwo: ["Gouvernement", "Opposition"], share: "Partager", prevMotion: "Motion précédente", searchPh: "Rechercher des motions", noResults: "Aucun résultat", found: n => `Trouvées : ${n}` },
+  hi: { filtersTitle: "फ़िल्टर", timerTitle: "टाइमर", prep: "तैयारी", speech: "भाषण", start: "शुरू करें", pause: "रोकें", resume: "जारी रखें", reset: "रीसेट करें", protectedTime: "संरक्षित समय", timeUp: "समय समाप्त", overtime: "अतिरिक्त समय", positions: "पोज़िशन", positionsTitle: "टीमों की पोज़िशन", twoTeams: "2 टीमें", fourTeams: "4 टीमें (BP)", teamsLabel: "टीमें", teamN: n => `टीम ${n}`, shuffle: "बाँटें", posBP: ["ओपनिंग गवर्नमेंट", "ओपनिंग ऑपोज़िशन", "क्लोज़िंग गवर्नमेंट", "क्लोज़िंग ऑपोज़िशन"], posTwo: ["पक्ष", "विपक्ष"], share: "शेयर करें", prevMotion: "पिछला प्रस्ताव", searchPh: "प्रस्ताव खोजें", noResults: "कुछ नहीं मिला", found: n => `मिले: ${n}` },
+  ar: { filtersTitle: "عوامل التصفية", timerTitle: "المؤقّت", prep: "التحضير", speech: "الخطاب", start: "ابدأ", pause: "إيقاف مؤقت", resume: "متابعة", reset: "إعادة ضبط", protectedTime: "الوقت المحمي", timeUp: "انتهى الوقت", overtime: "وقت إضافي", positions: "المواقع", positionsTitle: "مواقع الفرق", twoTeams: "فريقان", fourTeams: "4 فرق (BP)", teamsLabel: "الفرق", teamN: n => `الفريق ${n}`, shuffle: "وزّع", posBP: ["الحكومة الافتتاحية", "المعارضة الافتتاحية", "الحكومة الختامية", "المعارضة الختامية"], posTwo: ["الحكومة", "المعارضة"], share: "مشاركة", prevMotion: "المذكرة السابقة", searchPh: "ابحث في المذكرات", noResults: "لم يُعثر على شيء", found: n => `النتائج: ${n}` },
+  id: { filtersTitle: "Filter", timerTitle: "Timer", prep: "Persiapan", speech: "Pidato", start: "Mulai", pause: "Jeda", resume: "Lanjutkan", reset: "Atur ulang", protectedTime: "Waktu terlindungi", timeUp: "Waktu habis", overtime: "Lewat waktu", positions: "Posisi", positionsTitle: "Posisi tim", twoTeams: "2 tim", fourTeams: "4 tim (BP)", teamsLabel: "Tim", teamN: n => `Tim ${n}`, shuffle: "Bagi posisi", posBP: ["Pemerintah Pembuka", "Oposisi Pembuka", "Pemerintah Penutup", "Oposisi Penutup"], posTwo: ["Pemerintah", "Oposisi"], share: "Bagikan", prevMotion: "Mosi sebelumnya", searchPh: "Cari mosi", noResults: "Tidak ada hasil", found: n => `Ditemukan: ${n}` }
+};
+for (const code in i18nExtra2) Object.assign(i18n[code], i18nExtra2[code]);
+
 // ==== ИКОНКИ (белые, в стиле макета; цвет берут из currentColor) ====
 const ic = body => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
 const heartPath = `<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>`;
 const I = {
+  share: ic(`<path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v5a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-5"/>`),
+  back: ic(`<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>`),
+  timer: ic(`<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M10 2h4"/>`),
+  users: ic(`<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>`),
+  search: ic(`<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>`),
+  shuffle: ic(`<path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/>`),
+  play: `<svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>`,
+  pause: `<svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>`,
   heart: ic(heartPath),
   heartFill: ic(heartPath.replace("<path", `<path fill="currentColor"`)),
   copy: ic(`<rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4 16c-1.1 0-2-.9-2-2V5c0-1.7 1.3-3 3-3h9c1.1 0 2 .9 2 2"/>`),
@@ -604,6 +626,14 @@ document.querySelector(".nav-icon-dice").innerHTML = I.cards;
 document.querySelector(".nav-icon-ai").innerHTML = I.sparkle;
 document.querySelector(".nav-icon-heart").innerHTML = I.heartFill;
 $("another-icon").innerHTML = I.refresh;
+$("share-icon").innerHTML = I.share;
+$("back-icon").innerHTML = I.back;
+$("timer-btn-ic").innerHTML = I.timer;
+$("pos-btn-ic").innerHTML = I.users;
+$("timer-mini-ic").innerHTML = I.timer;
+$("pos-shuffle-ic").innerHTML = I.shuffle;
+$("search-ic").innerHTML = I.search;
+$("search-clear").innerHTML = I.close;
 copyIcon.innerHTML = I.copy;
 $("settings-icon").innerHTML = I.gear;
 
@@ -693,10 +723,36 @@ function randomFrom(pool, avoidId) {
   return pick;
 }
 
+// История: можно вернуться к предыдущим резолюциям, если случайно нажал «ещё»
+const motionHistory = [];
+function updateBackBtn() { $("back-btn").disabled = motionHistory.length === 0; }
+
 function showMainResolution() {
   const pool = cats()[currentCategory] || mixPool();
   const pick = randomFrom(pool, currentResolution && currentResolution.id);
-  if (pick) displayPick(pick);
+  if (!pick) return;
+  if (currentResolution) {
+    motionHistory.push(currentResolution);
+    if (motionHistory.length > 30) motionHistory.shift();
+  }
+  displayPick(pick);
+  updateBackBtn();
+}
+function showPrevResolution() {
+  const prev = motionHistory.pop();
+  if (prev) displayPick(prev);
+  updateBackBtn();
+}
+
+// «Поделиться»: системное меню телефона; на компьютере без него — копирование
+function shareMotion(text, info) {
+  const url = location.origin + location.pathname;
+  const body = info ? `${text}\n\n${t().infoslide}: ${info}` : text;
+  if (navigator.share) {
+    navigator.share({ text: `${body}\n\n— Debavly`, url }).catch(() => {});
+  } else {
+    copyText(`${body}\n\n— Debavly ${url}`);
+  }
 }
 
 $("copy-btn").addEventListener("click", () => {
@@ -704,6 +760,8 @@ $("copy-btn").addEventListener("click", () => {
   swapIcon(copyIcon, I.check);
 });
 $("another-btn").addEventListener("click", showMainResolution);
+$("back-btn").addEventListener("click", showPrevResolution);
+$("share-btn").addEventListener("click", () => shareMotion(textOf(currentResolution), infoOf(currentResolution)));
 likeBtn.addEventListener("click", () => {
   if (toggleLike(currentResolution.id)) pop(likeIcon);
 });
@@ -738,7 +796,12 @@ function renderRefinePill() {
     tx.textContent = on === keys.length ? t().refineAll : t().refineSome(on, keys.length);
     refineBtn.append(iconWrap, tx);
   }
-  refineBtn.setAttribute("aria-label", `${t().randomCatsTitle}: ${tx.textContent}`);
+  // выбраны не все форматы — дописываем, какие («· PF, LD»)
+  if (selFormats.size !== FORMATS.length) {
+    const on = FORMATS.filter(f => selFormats.has(f));
+    tx.textContent += " · " + (on.length <= 2 ? on.map(f => (f === "parl" ? "BP" : formatTag(f))).join(", ") : `${on.length}/${FORMATS.length}`);
+  }
+  refineBtn.setAttribute("aria-label", `${t().filtersTitle}: ${tx.textContent}`);
 }
 
 // ==== ЭКРАН КАТЕГОРИЙ ====
@@ -814,9 +877,69 @@ function heartButton(id, onChange) {
 // ==== ЭКРАН «ВСЕ РЕЗОЛЮЦИИ» ====
 const PAGE_SIZE = 10; // сколько резолюций показывать за один раз
 
+// Поиск по всем резолюциям (на текущем языке и по английскому оригиналу)
+const searchInput = $("search-input");
+const searchClear = $("search-clear");
+const norm = str => str.toLocaleLowerCase().replace(/ё/g, "е");
+let searchTimer = null;
+
+function renderSearch(query) {
+  allList.innerHTML = "";
+  const words = norm(query).split(/\s+/).filter(Boolean);
+  const hits = getAllResolutions().filter(r => {
+    const hay = norm(textOf(r) + " " + r.en);
+    return words.every(w => hay.includes(w));
+  });
+  const head = document.createElement("p");
+  head.className = "search-count";
+  head.textContent = hits.length ? t().found(hits.length) : t().noResults;
+  allList.appendChild(head);
+  let shown = 0;
+  const more = document.createElement("button");
+  more.className = "acc-more";
+  function showMore() {
+    hits.slice(shown, shown + 30).forEach((r, i) => {
+      const div = document.createElement("div");
+      div.className = "acc-item search-item";
+      div.style.setProperty("--i", Math.min(i, 10));
+      const txt = document.createElement("div");
+      txt.className = "acc-text";
+      txt.textContent = textOf(r);
+      addInfoslide(txt, r);
+      const tags = document.createElement("div");
+      tags.className = "liked-tags";
+      tags.appendChild(catChip(r.cat));
+      txt.appendChild(tags);
+      div.append(txt, heartButton(r.id));
+      allList.insertBefore(div, more);
+    });
+    shown += 30;
+    more.classList.toggle("hidden", shown >= hits.length);
+    if (shown < hits.length) more.innerHTML = `<span>${t().showMore(Math.min(30, hits.length - shown))}</span>${I.chevron}`;
+  }
+  more.addEventListener("click", showMore);
+  allList.appendChild(more);
+  showMore();
+  allList.scrollTop = 0;
+}
+
+searchInput.addEventListener("input", () => {
+  searchClear.classList.toggle("hidden", !searchInput.value);
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(renderAll, 150);
+});
+searchClear.addEventListener("click", () => {
+  searchInput.value = "";
+  searchClear.classList.add("hidden");
+  renderAll();
+  searchInput.focus();
+});
+
 function renderAll() {
   allList.innerHTML = "";
   $("all-sub").textContent = `${t().resolutions(getAllResolutions().length)} · ${t().categories(Object.keys(cats()).length)}`;
+  const query = searchInput.value.trim();
+  if (query.length >= 2) { renderSearch(query); fxKick(400); return; }
 
   for (const key of catKeysInOrder()) {
     const list = cats()[key];
@@ -1209,6 +1332,7 @@ catsAll.addEventListener("click", () => {
 function openRefine() {
   // открыли панель — значит хотим смесь категорий, а не одну
   if (currentCategory) { currentCategory = null; refineDirty = true; }
+  renderFormatList();
   renderCatsList();
   openSheet(refineOverlay, refineBtn);
 }
@@ -1278,6 +1402,7 @@ function renderFormatList() {
       if (on && selFormats.size === 1) return false;
       on ? selFormats.delete(code) : selFormats.add(code);
       writeList(FMT_KEY, selFormats);
+      refineDirty = true;
       filtersChanged();
     });
     chip.classList.add("plain");
@@ -1298,6 +1423,7 @@ function renderFormatList() {
 fmtAll.addEventListener("click", () => {
   selFormats = new Set(FORMATS);
   writeList(FMT_KEY, selFormats);
+  refineDirty = true;
   filtersChanged();
 });
 
@@ -1305,13 +1431,13 @@ fmtAll.addEventListener("click", () => {
 function filtersChanged() {
   if (!(currentCategory in cats())) currentCategory = null;
   renderFormatList();
+  renderCatsList();
   renderRefinePill();
   const active = document.querySelector(".nav-btn.active");
   if (active && active.dataset.screen !== "main-screen") showScreen(active.dataset.screen);
 }
 
 function openSettings() {
-  renderFormatList();
   renderLangList();
   openSheet(settingsOverlay, settingsBtn);
 }
@@ -1320,14 +1446,15 @@ settingsBtn.addEventListener("click", openSettings);
 settingsClose.addEventListener("click", closeSettings);
 settingsOverlay.addEventListener("click", e => { if (e.target === settingsOverlay) closeSettings(); });
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") { closeSettings(); closeRefine(); return; }
+  if (e.key === "Escape") { closeSettings(); closeRefine(); closeTimer(); closePos(); return; }
   // горячие клавиши на ноутбуке: пробел / → — новая резолюция, L — лайк (только на экране рандома)
   if (e.metaKey || e.ctrlKey || e.altKey) return;
-  const sheetOpen = !settingsOverlay.classList.contains("hidden") || !refineOverlay.classList.contains("hidden");
+  const sheetOpen = [...document.querySelectorAll(".sheet-overlay")].some(o => !o.classList.contains("hidden"));
   const onMain = !$("main-screen").classList.contains("hidden");
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName);
   if (sheetOpen || !onMain || typing || !currentResolution) return;
   if (e.key === " " || e.key === "ArrowRight") { e.preventDefault(); showMainResolution(); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); showPrevResolution(); }
   else if (e.key === "l" || e.key === "L" || e.key === "д" || e.key === "Д") { if (toggleLike(currentResolution.id)) pop(likeIcon); }
 });
 
@@ -1347,6 +1474,17 @@ function applyStaticTexts() {
   settingsClose.setAttribute("aria-label", t().close);
   $("refine-close").setAttribute("aria-label", t().close);
   $("copy-btn").setAttribute("aria-label", t().copyLabel);
+  $("share-btn").setAttribute("aria-label", t().share);
+  $("back-btn").setAttribute("aria-label", t().prevMotion);
+  $("timer-close").setAttribute("aria-label", t().close);
+  $("pos-close").setAttribute("aria-label", t().close);
+  $("pos-btn").setAttribute("aria-label", t().positionsTitle);
+  timerMini.setAttribute("aria-label", t().timerTitle);
+  searchInput.placeholder = t().searchPh;
+  searchInput.setAttribute("aria-label", t().searchPh);
+  searchClear.setAttribute("aria-label", t().close);
+  $("timer-close").innerHTML = I.close;
+  $("pos-close").innerHTML = I.close;
   $("another-btn").setAttribute("aria-label", t().newLabel);
   renderRefinePill();
 }
@@ -1358,7 +1496,10 @@ function rerenderLang() {
   if (currentResolution) displayPick(currentResolution, false); // та же резолюция, но на другом языке
   const active = document.querySelector(".nav-btn.active");
   if (active && active.dataset.screen !== "main-screen") showScreen(active.dataset.screen);
-  if (!settingsOverlay.classList.contains("hidden")) { renderFormatList(); renderLangList(); }
+  if (!settingsOverlay.classList.contains("hidden")) renderLangList();
+  if (!refineOverlay.classList.contains("hidden")) { renderFormatList(); renderCatsList(); }
+  renderTimer();
+  if (!posOverlay.classList.contains("hidden")) renderPosTeams();
 }
 
 async function setLang(code) {
@@ -1370,6 +1511,253 @@ async function setLang(code) {
   const active = langList.querySelector(".lang-option.active");
   if (active) active.focus({ preventScroll: true });
 }
+
+// ==== ТАЙМЕР: подготовка и речи ====
+// Время считается от отметки «когда закончится», поэтому таймер не сбивается,
+// если вкладку свернуть или телефон заблокировать. Состояние переживает перезагрузку.
+const TIMER_KEY = "randomizer-timer";
+const PREP_PRESETS = [10, 15, 20, 30];      // минуты
+const SPEECH_PRESETS = [3, 4, 5, 7, 8];
+const GRACE = 15;                           // секунд льготного времени после конца речи
+const timer = Object.assign(
+  { mode: "prep", total: 15 * 60, endAt: 0, left: 15 * 60, running: false, fired: [] },
+  (() => { try { return JSON.parse(localStorage.getItem(TIMER_KEY)) || {}; } catch (e) { return {}; } })()
+);
+const saveTimer = () => { try { localStorage.setItem(TIMER_KEY, JSON.stringify(timer)); } catch (e) {} };
+const timerOverlay = $("timer-overlay");
+const timerBtn = $("timer-btn");
+const timerMini = $("timer-mini");
+const RING_LEN = 2 * Math.PI * 90;
+let timerTick = null, audioCtx = null, wakeLock = null;
+
+function timerLeft() {
+  return timer.running ? Math.round((timer.endAt - Date.now()) / 1000) : timer.left;
+}
+const fmtTime = s => {
+  const neg = s < 0, a = Math.abs(s);
+  return (neg ? "+" : "") + Math.floor(a / 60) + ":" + String(a % 60).padStart(2, "0");
+};
+
+// Короткие сигналы через Web Audio (+ вибрация на Android)
+function beep(times = 1) {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    for (let i = 0; i < times; i++) {
+      const t0 = audioCtx.currentTime + i * 0.32;
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.frequency.value = 880;
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(0.35, t0 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.22);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(t0);
+      osc.stop(t0 + 0.25);
+    }
+  } catch (e) {}
+  if (times > 0 && navigator.vibrate) navigator.vibrate(Array.from({ length: times * 2 - 1 }, (_, i) => (i % 2 ? 120 : 200)));
+}
+
+// Сигналы: речь — конец 1-й минуты, начало последней минуты (защищённое время), конец, конец льготного времени.
+// Подготовка — за 5 минут, за 1 минуту и в конце.
+function timerSignals() {
+  const s = [];
+  if (timer.mode === "speech") {
+    if (timer.total >= 180) s.push({ at: timer.total - 60, n: 1 }, { at: 60, n: 1 });
+    s.push({ at: 0, n: 2 }, { at: -GRACE, n: 3 });
+  } else {
+    if (timer.total > 300) s.push({ at: 300, n: 1 });
+    if (timer.total > 60) s.push({ at: 60, n: 1 });
+    s.push({ at: 0, n: 3 });
+  }
+  return s;
+}
+
+function renderTimer() {
+  const left = timerLeft();
+  const label = fmtTime(left);
+  $("timer-time").textContent = label;
+  $("timer-time").classList.toggle("over", left < 0);
+  // полоска по кругу: сколько осталось
+  const frac = Math.max(0, Math.min(1, left / timer.total));
+  const ring = $("timer-ring");
+  ring.style.strokeDasharray = RING_LEN;
+  ring.style.strokeDashoffset = RING_LEN * (1 - frac);
+  ring.classList.toggle("over", left < 0);
+  let note = "";
+  if (left < 0) note = timer.mode === "speech" && left >= -GRACE ? t().protectedTime : t().overtime;
+  else if (left === 0 && !timer.running && timer.endAt) note = t().timeUp;
+  else if (timer.mode === "speech" && timer.total >= 180 && left < timer.total && (left > timer.total - 60 || left <= 60)) note = t().protectedTime;
+  $("timer-note").textContent = note;
+  $("timer-start").innerHTML = `<span class="tool-ic">${timer.running ? I.pause : I.play}</span><span>${timer.running ? t().pause : (left !== timer.total ? t().resume : t().start)}</span>`;
+  document.querySelectorAll("#timer-mode button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.mode === timer.mode)));
+  // ярлыки на главном и мини-таймер на других экранах
+  const active = timer.running || left !== timer.total;
+  $("timer-btn-tx").textContent = active ? label : t().timerTitle;
+  timerBtn.classList.toggle("live", timer.running);
+  timerBtn.classList.toggle("idle", !active);
+  timerBtn.setAttribute("aria-label", active ? `${t().timerTitle}: ${label}` : t().timerTitle);
+  timerBtn.classList.toggle("over", active && left < 0);
+  $("timer-mini-tx").textContent = label;
+  const onMain = !$("main-screen").classList.contains("hidden");
+  timerMini.classList.toggle("hidden", !timer.running || onMain || !timerOverlay.classList.contains("hidden"));
+  timerMini.classList.toggle("over", left < 0);
+}
+
+function renderTimerPresets() {
+  const box = $("timer-presets");
+  box.innerHTML = "";
+  (timer.mode === "speech" ? SPEECH_PRESETS : PREP_PRESETS).forEach(m => {
+    const chip = document.createElement("button");
+    chip.className = "chip plain";
+    chip.setAttribute("aria-pressed", String(timer.total === m * 60));
+    chip.textContent = `${m}:00`;
+    chip.addEventListener("click", () => setTimerTotal(m * 60));
+    box.appendChild(chip);
+  });
+}
+
+function setTimerTotal(sec) {
+  timer.total = Math.max(60, Math.min(90 * 60, sec));
+  timer.left = timer.total;
+  timer.running = false;
+  timer.endAt = 0;
+  timer.fired = [];
+  stopTick();
+  saveTimer();
+  renderTimerPresets();
+  renderTimer();
+}
+
+async function keepAwake(on) {
+  try {
+    if (on && "wakeLock" in navigator && !wakeLock) wakeLock = await navigator.wakeLock.request("screen");
+    if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
+  } catch (e) { wakeLock = null; }
+}
+function stopTick() { clearInterval(timerTick); timerTick = null; keepAwake(false); }
+function startTick() {
+  clearInterval(timerTick);
+  timerTick = setInterval(() => {
+    const left = timerLeft();
+    for (const sig of timerSignals()) {
+      if (left <= sig.at && !timer.fired.includes(sig.at)) {
+        timer.fired.push(sig.at);
+        // сигналы, «проспанные» в свёрнутой вкладке дольше 3 секунд, не догоняем
+        if (left > sig.at - 3) beep(sig.n);
+        saveTimer();
+      }
+    }
+    // после льготного времени подготовка останавливается на нуле, речь продолжает считать «сверх»
+    if (timer.mode === "prep" && left <= 0) {
+      timer.running = false; timer.left = 0; saveTimer(); stopTick();
+    }
+    renderTimer();
+  }, 250);
+  keepAwake(true);
+}
+
+function toggleTimer() {
+  if (timer.running) {
+    timer.left = timerLeft();
+    timer.running = false;
+    stopTick();
+  } else {
+    if (timer.mode === "prep" && timer.left <= 0) { timer.left = timer.total; timer.fired = []; }
+    timer.endAt = Date.now() + timer.left * 1000;
+    timer.running = true;
+    beep(0); // «разбудить» звук по нажатию — иначе браузер не даст пикнуть позже
+    startTick();
+  }
+  saveTimer();
+  renderTimer();
+}
+
+$("timer-start").addEventListener("click", toggleTimer);
+$("timer-reset").addEventListener("click", () => setTimerTotal(timer.total));
+$("timer-minus").addEventListener("click", () => setTimerTotal(timer.total - 60));
+$("timer-plus").addEventListener("click", () => setTimerTotal(timer.total + 60));
+document.querySelectorAll("#timer-mode button").forEach(b => b.addEventListener("click", () => {
+  if (b.dataset.mode === timer.mode) return;
+  timer.mode = b.dataset.mode;
+  setTimerTotal(timer.mode === "speech" ? 7 * 60 : 15 * 60);
+}));
+function openTimer(opener) {
+  renderTimerPresets();
+  renderTimer();
+  openSheet(timerOverlay, opener);
+  renderTimer();
+}
+function closeTimer() { if (closeSheet(timerOverlay, timerBtn)) setTimeout(renderTimer, 300); }
+timerBtn.addEventListener("click", () => openTimer(timerBtn));
+timerMini.addEventListener("click", () => openTimer(timerMini));
+$("timer-close").addEventListener("click", closeTimer);
+timerOverlay.addEventListener("click", e => { if (e.target === timerOverlay) closeTimer(); });
+if (timer.running) startTick();
+document.addEventListener("visibilitychange", () => { if (!document.hidden && timer.running) { keepAwake(true); renderTimer(); } });
+
+// ==== ПОЗИЦИИ КОМАНД ====
+const POS_KEY = "randomizer-positions";
+const posState = Object.assign({ n: 4, teams: ["", "", "", ""] },
+  (() => { try { return JSON.parse(localStorage.getItem(POS_KEY)) || {}; } catch (e) { return {}; } })());
+const savePos = () => { try { localStorage.setItem(POS_KEY, JSON.stringify(posState)); } catch (e) {} };
+const posOverlay = $("pos-overlay");
+const posBtn = $("pos-btn");
+const POS_COLORS = ["#8B7BFF", "#FF7A93", "#4FD1C5", "#FDBA74"];
+
+function renderPosTeams() {
+  const box = $("pos-teams");
+  box.innerHTML = "";
+  for (let i = 0; i < posState.n; i++) {
+    const input = document.createElement("input");
+    input.className = "pos-input";
+    input.type = "text";
+    input.maxLength = 40;
+    input.placeholder = t().teamN(i + 1);
+    input.value = posState.teams[i] || "";
+    input.style.setProperty("--c", POS_COLORS[i]);
+    input.addEventListener("input", () => { posState.teams[i] = input.value; savePos(); });
+    box.appendChild(input);
+  }
+  document.querySelectorAll("#pos-count button").forEach(b => b.setAttribute("aria-selected", String(Number(b.dataset.n) === posState.n)));
+}
+
+function shufflePositions() {
+  const names = Array.from({ length: posState.n }, (_, i) => (posState.teams[i] || "").trim() || t().teamN(i + 1));
+  for (let i = names.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [names[i], names[j]] = [names[j], names[i]];
+  }
+  const labels = posState.n === 4 ? t().posBP : t().posTwo;
+  const box = $("pos-result");
+  box.innerHTML = "";
+  labels.forEach((label, i) => {
+    const row = document.createElement("div");
+    row.className = "pos-row";
+    row.style.setProperty("--i", i);
+    row.style.setProperty("--c", POS_COLORS[i]);
+    const l = document.createElement("span");
+    l.className = "pos-label";
+    l.textContent = label;
+    const n = document.createElement("span");
+    n.className = "pos-name";
+    n.textContent = names[i];
+    row.append(l, n);
+    box.appendChild(row);
+  });
+}
+
+document.querySelectorAll("#pos-count button").forEach(b => b.addEventListener("click", () => {
+  posState.n = Number(b.dataset.n);
+  savePos();
+  renderPosTeams();
+  $("pos-result").innerHTML = "";
+}));
+$("pos-shuffle").addEventListener("click", shufflePositions);
+function closePos() { closeSheet(posOverlay, posBtn); }
+posBtn.addEventListener("click", () => { renderPosTeams(); openSheet(posOverlay, posBtn); });
+$("pos-close").addEventListener("click", closePos);
+posOverlay.addEventListener("click", e => { if (e.target === posOverlay) closePos(); });
 
 // ==== СТАРТ ====
 greetingIndex = Math.floor(Math.random() * t().greetings.length);
@@ -1392,7 +1780,7 @@ const FX_MIN_SCALE = 0.8;
 const FX_MIN_OPACITY = 0.25;
 const FX_LISTS = [
   { scroller: "#category-grid", items: ".category-card" },
-  { scroller: "#all-list",      items: ".acc-card" },
+  { scroller: "#all-list",      items: ".acc-card, .search-item" },
   { scroller: "#liked-list",    items: ".liked-item" }
 ];
 const fxClamp = v => Math.min(1, Math.max(0, v));
@@ -1447,4 +1835,4 @@ window.addEventListener("resize", () => fxKick(200));
 
 // после каждого переключения экрана тоже пересчитываем
 const _showScreen = showScreen;
-showScreen = function (id) { _showScreen(id); fxKick(600); };
+showScreen = function (id) { _showScreen(id); fxKick(600); renderTimer(); };

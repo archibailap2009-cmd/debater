@@ -957,7 +957,6 @@ button:focus-visible { outline: 2px solid #A99DFF; outline-offset: 2px; }
     align-items: center;
   }
   #main-screen .screen-head { grid-column: 1; margin-bottom: 8px; }
-  #main-screen .refine-pill { grid-column: 2; grid-row: 1; margin: 0 48px 8px 0; align-self: center; }
   .resolution-card { grid-column: 1 / -1; align-self: stretch; padding: 12px 18px 14px; border-radius: 22px; }
   .card-top { min-height: 28px; }
   .card-body { margin: 6px -6px; }
@@ -1062,4 +1061,224 @@ button:focus-visible { outline: 2px solid #A99DFF; outline-offset: 2px; }
   .heart-btn.on:hover { color: var(--red); }
   .acc-more:hover { background: rgba(117, 99, 255, 0.08); }
   .info-toggle:hover { color: #D4CEFF; }
+}
+
+/* =====================================================================
+   ИНСТРУМЕНТЫ: фильтры, таймер, позиции, поиск, «поделиться», «назад»
+   ===================================================================== */
+
+/* ряд над карточкой: фильтры + таймер + позиции; на узком экране листается вбок */
+.tools-row {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  margin: 0 calc(-1 * var(--side)) 14px;
+  padding: 0 var(--side);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tools-row::-webkit-scrollbar { display: none; }
+.tools-row .refine-pill { margin-bottom: 0; flex: none; max-width: 70%; }
+.tool-pill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 4px 13px 4px 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #DADAEB;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+.tool-pill:active { transform: scale(0.97); }
+.tool-ic { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); color: #C9C2FF; flex: none; }
+.tool-ic svg { width: 14px; height: 14px; }
+.tool-pill.live { border-color: rgba(117, 99, 255, 0.6); color: #fff; background: rgba(117, 99, 255, 0.16); }
+.tool-pill.live .tool-ic { background: var(--accent-grad); color: #fff; }
+.tool-pill.over, .timer-mini.over { border-color: rgba(255, 94, 122, 0.6); color: #FFB3C0; background: rgba(255, 94, 122, 0.14); }
+
+/* кнопка «назад» на карточке: рядом с «ещё», неактивна, пока истории нет */
+.back-btn { margin-left: auto; }
+.back-btn + .circle-btn.accent { margin-left: 0; }
+.circle-btn:disabled { opacity: 0.35; cursor: default; }
+.circle-btn:disabled:active { transform: none; }
+
+/* поиск */
+.search-box {
+  flex: none;
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: -6px 0 16px;
+}
+.search-ic { position: absolute; left: 14px; color: var(--muted); display: grid; place-items: center; pointer-events: none; }
+.search-ic svg { width: 17px; height: 17px; }
+#search-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 44px 0 42px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;                 /* 16px — чтобы iPhone не увеличивал страницу при фокусе */
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+#search-input::placeholder { color: var(--muted); }
+#search-input:focus { border-color: rgba(117, 99, 255, 0.7); background: rgba(255, 255, 255, 0.06); }
+#search-input::-webkit-search-cancel-button { display: none; }
+.search-clear {
+  position: absolute;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--muted);
+  cursor: pointer;
+}
+.search-clear svg { width: 13px; height: 13px; }
+.search-count { margin: 2px 2px 12px; font-size: 13px; color: var(--muted); }
+.search-item { margin-bottom: 8px; }
+.search-item .liked-tags { margin-top: 10px; }
+.rtl #search-input { direction: rtl; }
+
+/* переключатель (подготовка/речь, 2/4 команды) */
+.seg {
+  display: flex;
+  gap: 4px;
+  margin-top: 18px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.seg button {
+  flex: 1;
+  min-height: 38px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.seg button[aria-selected="true"] { background: var(--accent-grad); color: #fff; box-shadow: 0 4px 14px -4px rgba(108, 90, 255, 0.7); }
+
+/* таймер */
+.timer-face { position: relative; width: min(240px, 70vw); aspect-ratio: 1 / 1; margin: 22px auto 18px; }
+.timer-ring { width: 100%; height: 100%; transform: rotate(-90deg); }
+.timer-ring circle { fill: none; stroke-width: 10; }
+.ring-bg { stroke: rgba(255, 255, 255, 0.07); }
+.ring-fg { stroke: #8B7BFF; stroke-linecap: round; transition: stroke-dashoffset 0.25s linear, stroke 0.3s ease; }
+.ring-fg.over { stroke: var(--red); }
+.timer-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; }
+.timer-time { font-size: 52px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.timer-time.over { color: #FF8FA3; }
+.timer-note { min-height: 18px; font-size: 13px; font-weight: 600; color: #C9C2FF; padding: 0 12px; }
+.timer-presets { justify-content: center; }
+.timer-controls { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+.timer-controls .big-btn { flex: 1; }
+.timer-controls .circle-btn { width: 56px; height: 56px; font-size: 15px; font-weight: 700; flex: none; }
+.timer-reset { display: block; margin: 14px auto 0; }
+
+/* мини-таймер над нижней панелью на других экранах */
+.timer-mini {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--nav-space) + 4px);
+  transform: translateX(-50%);
+  z-index: 16;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px 5px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(117, 99, 255, 0.6);
+  background: rgba(40, 36, 80, 0.92);
+  -webkit-backdrop-filter: blur(12px);
+          backdrop-filter: blur(12px);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.7);
+}
+.timer-mini .tool-ic { background: var(--accent-grad); color: #fff; }
+
+/* позиции */
+.pos-teams { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pos-input {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--c);
+  border-radius: 12px;
+  background: var(--surface);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+}
+.pos-input::placeholder { color: var(--muted); }
+.pos-input:focus { border-color: rgba(117, 99, 255, 0.7); border-left-color: var(--c); }
+.pos-result { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.pos-result:empty { display: none; }
+.pos-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--c);
+  animation: item-in 0.35s ease both;
+  animation-delay: calc(var(--i) * 90ms);
+}
+.pos-label { font-size: 13px; color: var(--muted); }
+.pos-name { font-size: 16px; font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+
+@media (hover: hover) and (pointer: fine) {
+  .tool-pill:hover { background: var(--surface-2); }
+  .seg button:not([aria-selected="true"]):hover { color: #fff; }
+}
+
+/* телефон боком: ряд инструментов — во вторую колонку рядом с заголовком */
+@media (max-height: 520px) {
+  #main-screen .tools-row { grid-column: 2; grid-row: 1; margin: 0 48px 8px 0; padding: 0; }
+  .timer-face { width: 150px; margin: 10px auto; }
+  .timer-time { font-size: 34px; }
+}
+@media (min-width: 700px) and (min-height: 521px) {
+  .tools-row { margin-left: 0; margin-right: 0; padding: 0; flex-wrap: wrap; overflow: visible; }
+  .search-box { margin-top: -10px; }
+  .pos-teams { grid-template-columns: 1fr 1fr; }
+}
+
+/* узкие экраны: таймер и позиции — круглые кнопки с иконкой, фильтры занимают остальное */
+@media (max-width: 699px), (max-height: 520px) {
+  .tools-row { overflow: visible; margin-left: 0; margin-right: 0; padding: 0; }
+  .tools-row .refine-pill { flex: 1 1 auto; min-width: 0; max-width: none; }
+  .tool-pill.idle, #pos-btn { padding: 4px; gap: 0; }
+  .tool-pill.idle .tool-tx, #pos-btn .tool-tx { display: none; }
 }
