@@ -8,7 +8,7 @@
 //
 // Переменные окружения (Vercel → Project → Settings → Environment Variables):
 //   ANTHROPIC_API_KEY        — ключ API, обязателен. Живёт только здесь, в браузер не попадает.
-//   MODEL                    — модель, по умолчанию claude-opus-5-5 (дешевле: claude-haiku-5-5).
+//   MODEL                    — модель, по умолчанию claude-haiku-5-5 (качественнее и в ~40 раз дороже: claude-opus-5-5).
 //   ALLOWED_ORIGINS          — с каких сайтов можно звать сервер, через запятую.
 //   PER_IP_DAILY             — генераций в сутки на один IP (по умолчанию 3).
 //   GLOBAL_DAILY             — генераций в сутки на всех (по умолчанию 500). Это потолок расходов.
@@ -22,7 +22,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { applyCors, bump, peek, readBody, today, visitorId } from "../lib/shared.js";
 
-const MODEL = process.env.MODEL || "claude-opus-5-5";
+const MODEL = process.env.MODEL || "claude-haiku-5-5";
 const PER_IP_DAILY = Number(process.env.PER_IP_DAILY || 3);
 const GLOBAL_DAILY = Number(process.env.GLOBAL_DAILY || 500);
 
