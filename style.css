@@ -609,6 +609,7 @@ button { font-family: inherit; color: inherit; }
 .ai-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: -6px 0 14px; }
 .ai-label { font-size: 16px; font-weight: 700; }
 .ai-count { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.ai-row-fmt { margin-top: 18px; }
 
 .big-btn {
   width: 100%;
@@ -650,7 +651,7 @@ button { font-family: inherit; color: inherit; }
   background: var(--surface);
 }
 .ai-result p { margin: 0; font-size: 16.5px; line-height: 1.45; font-weight: 500; overflow-wrap: break-word; }
-.ai-result #ai-cat { margin-top: 14px; }
+.ai-result #ai-cat { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .ai-result #ai-cat:empty { display: none; }
 .ai-result.empty p { color: var(--muted); font-weight: 400; font-size: 14.5px; }
 .ai-result.swap { animation: card-swap 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
@@ -675,6 +676,7 @@ button { font-family: inherit; color: inherit; }
   transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 }
 .pill-btn:active { transform: scale(0.97); }
+.pill-btn.square { flex: 0 0 46px; padding: 0; }
 .pill-btn .pill-tx { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pill-btn .pill-ic { display: grid; place-items: center; flex: none; }
 .pill-btn svg { width: 17px; height: 17px; }

@@ -377,15 +377,15 @@ function cats() {
 
 // ==== НОВЫЕ НАДПИСИ (дизайн v2: ИИ-генерация, плашка категорий на главном, сплеш) ====
 const i18nExtra = {
-  ru: { aiTitle: "ИИ-генерация", aiTopic: "Тема (необязательно)", aiSelected: n => `Тем выбрано: ${n}`, aiGenerate: "Сгенерировать", aiGenerating: "Генерирую…", aiHint: "Выбери темы или просто нажми «Сгенерировать», чтобы получить резолюцию на любую тему", copyLabel: "Копировать", copied: "Скопировано", likeLabel: "Нравится", newLabel: "Новая", refineAll: "Все категории", refineSome: (n, total) => `Категории: ${n} из ${total}`, refineReset: "Сбросить", done: "Готово", splashTag: "Резолюции для дебатов", aiLimit: "Лимит ИИ на сегодня исчерпан — вот резолюция из базы", aiOffline: "ИИ сейчас недоступен — вот резолюция из базы" },
-  en: { aiTitle: "AI generation", aiTopic: "Topic (optional)", aiSelected: n => `Topics selected: ${n}`, aiGenerate: "Generate", aiGenerating: "Generating…", aiHint: "Pick topics or just tap Generate to get a motion on any topic", copyLabel: "Copy", copied: "Copied", likeLabel: "Like", newLabel: "New", refineAll: "All categories", refineSome: (n, total) => `Categories: ${n} of ${total}`, refineReset: "Reset", done: "Done", splashTag: "Debate motions", aiLimit: "Today's AI limit is used up — here is a motion from the library", aiOffline: "AI is unavailable right now — here is a motion from the library" },
-  de: { aiTitle: "KI-Generierung", aiTopic: "Thema (optional)", aiSelected: n => `Themen gewählt: ${n}`, aiGenerate: "Generieren", aiGenerating: "Wird generiert…", aiHint: "Wähle Themen oder tippe einfach auf „Generieren“, um ein Thema aus allen Bereichen zu bekommen", copyLabel: "Kopieren", copied: "Kopiert", likeLabel: "Gefällt mir", newLabel: "Neu", refineAll: "Alle Kategorien", refineSome: (n, total) => `Kategorien: ${n} von ${total}`, refineReset: "Zurücksetzen", done: "Fertig", splashTag: "Debattenthemen", aiLimit: "Das KI-Limit für heute ist aufgebraucht – hier ein Thema aus der Sammlung", aiOffline: "Die KI ist gerade nicht erreichbar – hier ein Thema aus der Sammlung" },
-  es: { aiTitle: "Generación con IA", aiTopic: "Tema (opcional)", aiSelected: n => `Temas elegidos: ${n}`, aiGenerate: "Generar", aiGenerating: "Generando…", aiHint: "Elige temas o pulsa «Generar» para obtener una moción de cualquier tema", copyLabel: "Copiar", copied: "Copiado", likeLabel: "Me gusta", newLabel: "Nueva", refineAll: "Todas las categorías", refineSome: (n, total) => `Categorías: ${n} de ${total}`, refineReset: "Restablecer", done: "Listo", splashTag: "Mociones de debate", aiLimit: "Se agotó el límite de IA de hoy: aquí tienes una moción de la base", aiOffline: "La IA no está disponible ahora: aquí tienes una moción de la base" },
-  pt: { aiTitle: "Geração com IA", aiTopic: "Tema (opcional)", aiSelected: n => `Temas escolhidos: ${n}`, aiGenerate: "Gerar", aiGenerating: "Gerando…", aiHint: "Escolha temas ou toque em “Gerar” para receber uma moção de qualquer tema", copyLabel: "Copiar", copied: "Copiado", likeLabel: "Curtir", newLabel: "Nova", refineAll: "Todas as categorias", refineSome: (n, total) => `Categorias: ${n} de ${total}`, refineReset: "Redefinir", done: "Pronto", splashTag: "Moções de debate", aiLimit: "O limite de IA de hoje acabou — aqui está uma moção do banco", aiOffline: "A IA está indisponível agora — aqui está uma moção do banco" },
-  fr: { aiTitle: "Génération par IA", aiTopic: "Thème (facultatif)", aiSelected: n => `Thèmes choisis : ${n}`, aiGenerate: "Générer", aiGenerating: "Génération…", aiHint: "Choisissez des thèmes ou appuyez sur « Générer » pour obtenir une motion sur n'importe quel thème", copyLabel: "Copier", copied: "Copié", likeLabel: "J'aime", newLabel: "Nouvelle", refineAll: "Toutes les catégories", refineSome: (n, total) => `Catégories : ${n} sur ${total}`, refineReset: "Réinitialiser", done: "Terminé", splashTag: "Motions de débat", aiLimit: "La limite d'IA du jour est atteinte — voici une motion de la base", aiOffline: "L'IA est indisponible pour le moment — voici une motion de la base" },
-  hi: { aiTitle: "एआई जनरेशन", aiTopic: "विषय (वैकल्पिक)", aiSelected: n => `चुने गए विषय: ${n}`, aiGenerate: "जनरेट करें", aiGenerating: "जनरेट हो रहा है…", aiHint: "विषय चुनें या किसी भी विषय पर प्रस्ताव पाने के लिए “जनरेट करें” दबाएँ", copyLabel: "कॉपी करें", copied: "कॉपी हो गया", likeLabel: "पसंद", newLabel: "नया", refineAll: "सभी श्रेणियाँ", refineSome: (n, total) => `श्रेणियाँ: ${total} में से ${n}`, refineReset: "रीसेट करें", done: "हो गया", splashTag: "वाद-विवाद के प्रस्ताव", aiLimit: "आज की एआई सीमा पूरी हो गई — यह संग्रह से एक प्रस्ताव है", aiOffline: "एआई अभी उपलब्ध नहीं है — यह संग्रह से एक प्रस्ताव है" },
-  ar: { aiTitle: "التوليد بالذكاء الاصطناعي", aiTopic: "الموضوع (اختياري)", aiSelected: n => `المواضيع المختارة: ${n}`, aiGenerate: "توليد", aiGenerating: "جارٍ التوليد…", aiHint: "اختر مواضيع أو اضغط «توليد» للحصول على مذكرة في أي موضوع", copyLabel: "نسخ", copied: "تم النسخ", likeLabel: "إعجاب", newLabel: "جديدة", refineAll: "كل الفئات", refineSome: (n, total) => `الفئات: ${n} من ${total}`, refineReset: "إعادة ضبط", done: "تم", splashTag: "مذكرات المناظرة", aiLimit: "نفد حد الذكاء الاصطناعي لهذا اليوم — إليك مذكرة من المكتبة", aiOffline: "الذكاء الاصطناعي غير متاح الآن — إليك مذكرة من المكتبة" },
-  id: { aiTitle: "Generasi AI", aiTopic: "Topik (opsional)", aiSelected: n => `Topik dipilih: ${n}`, aiGenerate: "Buat", aiGenerating: "Sedang membuat…", aiHint: "Pilih topik atau ketuk “Buat” untuk mendapatkan mosi dari topik apa pun", copyLabel: "Salin", copied: "Tersalin", likeLabel: "Suka", newLabel: "Baru", refineAll: "Semua kategori", refineSome: (n, total) => `Kategori: ${n} dari ${total}`, refineReset: "Atur ulang", done: "Selesai", splashTag: "Mosi debat", aiLimit: "Batas AI hari ini sudah habis — ini mosi dari koleksi", aiOffline: "AI sedang tidak tersedia — ini mosi dari koleksi" }
+  ru: { aiFormat: "Формат", aiTitle: "ИИ-генерация", aiTopic: "Тема (необязательно)", aiSelected: n => `Тем выбрано: ${n}`, aiGenerate: "Сгенерировать", aiGenerating: "Генерирую…", aiHint: "Выбери темы или просто нажми «Сгенерировать», чтобы получить резолюцию на любую тему", copyLabel: "Копировать", copied: "Скопировано", likeLabel: "Нравится", newLabel: "Новая", refineAll: "Все категории", refineSome: (n, total) => `Категории: ${n} из ${total}`, refineReset: "Сбросить", done: "Готово", splashTag: "Резолюции для дебатов", aiLimit: "Лимит ИИ на сегодня исчерпан — вот резолюция из базы", aiOffline: "ИИ сейчас недоступен — вот резолюция из базы" },
+  en: { aiFormat: "Format", aiTitle: "AI generation", aiTopic: "Topic (optional)", aiSelected: n => `Topics selected: ${n}`, aiGenerate: "Generate", aiGenerating: "Generating…", aiHint: "Pick topics or just tap Generate to get a motion on any topic", copyLabel: "Copy", copied: "Copied", likeLabel: "Like", newLabel: "New", refineAll: "All categories", refineSome: (n, total) => `Categories: ${n} of ${total}`, refineReset: "Reset", done: "Done", splashTag: "Debate motions", aiLimit: "Today's AI limit is used up — here is a motion from the library", aiOffline: "AI is unavailable right now — here is a motion from the library" },
+  de: { aiFormat: "Format", aiTitle: "KI-Generierung", aiTopic: "Thema (optional)", aiSelected: n => `Themen gewählt: ${n}`, aiGenerate: "Generieren", aiGenerating: "Wird generiert…", aiHint: "Wähle Themen oder tippe einfach auf „Generieren“, um ein Thema aus allen Bereichen zu bekommen", copyLabel: "Kopieren", copied: "Kopiert", likeLabel: "Gefällt mir", newLabel: "Neu", refineAll: "Alle Kategorien", refineSome: (n, total) => `Kategorien: ${n} von ${total}`, refineReset: "Zurücksetzen", done: "Fertig", splashTag: "Debattenthemen", aiLimit: "Das KI-Limit für heute ist aufgebraucht – hier ein Thema aus der Sammlung", aiOffline: "Die KI ist gerade nicht erreichbar – hier ein Thema aus der Sammlung" },
+  es: { aiFormat: "Formato", aiTitle: "Generación con IA", aiTopic: "Tema (opcional)", aiSelected: n => `Temas elegidos: ${n}`, aiGenerate: "Generar", aiGenerating: "Generando…", aiHint: "Elige temas o pulsa «Generar» para obtener una moción de cualquier tema", copyLabel: "Copiar", copied: "Copiado", likeLabel: "Me gusta", newLabel: "Nueva", refineAll: "Todas las categorías", refineSome: (n, total) => `Categorías: ${n} de ${total}`, refineReset: "Restablecer", done: "Listo", splashTag: "Mociones de debate", aiLimit: "Se agotó el límite de IA de hoy: aquí tienes una moción de la base", aiOffline: "La IA no está disponible ahora: aquí tienes una moción de la base" },
+  pt: { aiFormat: "Formato", aiTitle: "Geração com IA", aiTopic: "Tema (opcional)", aiSelected: n => `Temas escolhidos: ${n}`, aiGenerate: "Gerar", aiGenerating: "Gerando…", aiHint: "Escolha temas ou toque em “Gerar” para receber uma moção de qualquer tema", copyLabel: "Copiar", copied: "Copiado", likeLabel: "Curtir", newLabel: "Nova", refineAll: "Todas as categorias", refineSome: (n, total) => `Categorias: ${n} de ${total}`, refineReset: "Redefinir", done: "Pronto", splashTag: "Moções de debate", aiLimit: "O limite de IA de hoje acabou — aqui está uma moção do banco", aiOffline: "A IA está indisponível agora — aqui está uma moção do banco" },
+  fr: { aiFormat: "Format", aiTitle: "Génération par IA", aiTopic: "Thème (facultatif)", aiSelected: n => `Thèmes choisis : ${n}`, aiGenerate: "Générer", aiGenerating: "Génération…", aiHint: "Choisissez des thèmes ou appuyez sur « Générer » pour obtenir une motion sur n'importe quel thème", copyLabel: "Copier", copied: "Copié", likeLabel: "J'aime", newLabel: "Nouvelle", refineAll: "Toutes les catégories", refineSome: (n, total) => `Catégories : ${n} sur ${total}`, refineReset: "Réinitialiser", done: "Terminé", splashTag: "Motions de débat", aiLimit: "La limite d'IA du jour est atteinte — voici une motion de la base", aiOffline: "L'IA est indisponible pour le moment — voici une motion de la base" },
+  hi: { aiFormat: "प्रारूप", aiTitle: "एआई जनरेशन", aiTopic: "विषय (वैकल्पिक)", aiSelected: n => `चुने गए विषय: ${n}`, aiGenerate: "जनरेट करें", aiGenerating: "जनरेट हो रहा है…", aiHint: "विषय चुनें या किसी भी विषय पर प्रस्ताव पाने के लिए “जनरेट करें” दबाएँ", copyLabel: "कॉपी करें", copied: "कॉपी हो गया", likeLabel: "पसंद", newLabel: "नया", refineAll: "सभी श्रेणियाँ", refineSome: (n, total) => `श्रेणियाँ: ${total} में से ${n}`, refineReset: "रीसेट करें", done: "हो गया", splashTag: "वाद-विवाद के प्रस्ताव", aiLimit: "आज की एआई सीमा पूरी हो गई — यह संग्रह से एक प्रस्ताव है", aiOffline: "एआई अभी उपलब्ध नहीं है — यह संग्रह से एक प्रस्ताव है" },
+  ar: { aiFormat: "الصيغة", aiTitle: "التوليد بالذكاء الاصطناعي", aiTopic: "الموضوع (اختياري)", aiSelected: n => `المواضيع المختارة: ${n}`, aiGenerate: "توليد", aiGenerating: "جارٍ التوليد…", aiHint: "اختر مواضيع أو اضغط «توليد» للحصول على مذكرة في أي موضوع", copyLabel: "نسخ", copied: "تم النسخ", likeLabel: "إعجاب", newLabel: "جديدة", refineAll: "كل الفئات", refineSome: (n, total) => `الفئات: ${n} من ${total}`, refineReset: "إعادة ضبط", done: "تم", splashTag: "مذكرات المناظرة", aiLimit: "نفد حد الذكاء الاصطناعي لهذا اليوم — إليك مذكرة من المكتبة", aiOffline: "الذكاء الاصطناعي غير متاح الآن — إليك مذكرة من المكتبة" },
+  id: { aiFormat: "Format", aiTitle: "Generasi AI", aiTopic: "Topik (opsional)", aiSelected: n => `Topik dipilih: ${n}`, aiGenerate: "Buat", aiGenerating: "Sedang membuat…", aiHint: "Pilih topik atau ketuk “Buat” untuk mendapatkan mosi dari topik apa pun", copyLabel: "Salin", copied: "Tersalin", likeLabel: "Suka", newLabel: "Baru", refineAll: "Semua kategori", refineSome: (n, total) => `Kategori: ${n} dari ${total}`, refineReset: "Atur ulang", done: "Selesai", splashTag: "Mosi debat", aiLimit: "Batas AI hari ini sudah habis — ini mosi dari koleksi", aiOffline: "AI sedang tidak tersedia — ini mosi dari koleksi" }
 };
 for (const code in i18nExtra) Object.assign(i18n[code], i18nExtra[code]);
 
@@ -1193,10 +1193,12 @@ const AI_ENDPOINT = AI_SERVER
   ? AI_SERVER.replace(/\/$/, "") + "/api/generate"
   : (/github\.io$/.test(location.hostname) || location.protocol === "file:" ? "" : "/api/generate");
 const AI_CATS_KEY = "randomizer-ai-cats";
+const AI_FMT_KEY = "randomizer-ai-format";      // формат для ИИ: один из FORMATS, по умолчанию парламентский
 const AI_LIKES_KEY = "liked-ai";            // лайки сгенерированных резолюций (их нет в базе)
 let aiCats = new Set((readList(AI_CATS_KEY) || []).filter(k => k in allCategories));
 let aiLikes = (readList(AI_LIKES_KEY) || []).filter(x => x && typeof x.text === "string");
-let aiCurrent = null;   // из базы: { id, cat }; от ИИ: { text, info, cat, ai: true }
+let aiFmt = (() => { try { const v = localStorage.getItem(AI_FMT_KEY); return FORMATS.includes(v) ? v : "parl"; } catch (e) { return "parl"; } })();
+let aiCurrent = null;   // из базы: { id, cat, fmt }; от ИИ: { text, info, cat, fmt, ai: true }
 let aiRecent = [];      // последние тексты — сервер не будет их повторять
 let aiBusy = false;
 
@@ -1207,7 +1209,8 @@ const aiCat = $("ai-cat");
 const aiActions = $("ai-actions");
 const aiGenBtn = $("ai-generate");
 $("ai-gen-icon").innerHTML = I.sparkle;
-const aiBtns = { copy: $("ai-copy"), like: $("ai-like"), new: $("ai-new") };
+const aiBtns = { copy: $("ai-copy"), share: $("ai-share"), like: $("ai-like"), new: $("ai-new") };
+const aiFmtList = $("ai-fmt");
 
 const saveAiLikes = () => { try { localStorage.setItem(AI_LIKES_KEY, JSON.stringify(aiLikes)); } catch (e) {} };
 const aiLikeIndex = text => aiLikes.findIndex(x => x.text === text);
@@ -1232,15 +1235,48 @@ function renderAi() {
     aiChips.appendChild(chip);
   });
   $("ai-count").textContent = t().aiSelected(aiCats.size);
+  renderAiFormats();
   $("ai-gen-text").textContent = aiBusy ? t().aiGenerating : t().aiGenerate;
   aiBtns.copy.querySelector(".pill-ic").innerHTML = I.copy;
-  aiBtns.copy.querySelector(".pill-tx").textContent = t().copyLabel;
+  aiBtns.copy.setAttribute("aria-label", t().copyLabel);
+  aiBtns.copy.title = t().copyLabel;
+  aiBtns.share.querySelector(".pill-ic").innerHTML = I.share;
+  aiBtns.share.setAttribute("aria-label", t().share);
+  aiBtns.share.title = t().share;
   aiBtns.new.querySelector(".pill-ic").innerHTML = I.refresh;
   aiBtns.new.querySelector(".pill-tx").textContent = t().newLabel;
   aiBtns.like.querySelector(".pill-tx").textContent = t().likeLabel;
   paintAiResult(false);
   renderAiLeft();
   if (aiLeft.n === null) fetchAiLeft();
+}
+
+// Формат для ИИ: выбирается ровно один (как радиокнопки)
+function renderAiFormats() {
+  aiFmtList.innerHTML = "";
+  FORMATS.forEach(code => {
+    const chip = document.createElement("button");
+    chip.className = "chip plain";
+    chip.setAttribute("role", "radio");
+    chip.setAttribute("aria-checked", String(code === aiFmt));
+    chip.setAttribute("aria-pressed", String(code === aiFmt));
+    const name = document.createElement("span");
+    name.textContent = t().fmt[code];
+    chip.append(name);
+    const tag = formatTag(code);
+    if (tag !== name.textContent) {
+      const sub = document.createElement("span");
+      sub.className = "chip-sub";
+      sub.textContent = tag;
+      chip.append(sub);
+    }
+    chip.addEventListener("click", () => {
+      aiFmt = code;
+      try { localStorage.setItem(AI_FMT_KEY, code); } catch (e) {}
+      renderAiFormats();
+    });
+    aiFmtList.appendChild(chip);
+  });
 }
 
 // Сколько генераций осталось сегодня: спрашиваем у сервера (GET не тратит попытку)
@@ -1295,6 +1331,14 @@ function paintAiResult(animate) {
       aiText.after(p);
     }
     if (aiCurrent.cat) aiCat.appendChild(catChip(aiCurrent.cat));
+    // пометка формата — как на главной, только у непарламентских
+    if (aiCurrent.fmt && aiCurrent.fmt !== "parl") {
+      const tag = document.createElement("span");
+      tag.className = "fmt-tag";
+      tag.textContent = formatTag(aiCurrent.fmt);
+      tag.title = t().fmt[aiCurrent.fmt];
+      aiCat.appendChild(tag);
+    }
     aiActions.classList.remove("off");
   }
   updateAiLike();
@@ -1313,19 +1357,22 @@ function updateAiLike() {
   aiBtns.like.querySelector(".pill-ic").innerHTML = on ? I.heartFill : I.heart;
 }
 
-// Резолюция из базы по выбранным темам (запасной путь)
-async function pickFromBank(keys) {
+// Резолюция из базы по выбранным темам и формату (запасной путь)
+async function pickFromBank(keys, fmt) {
+  const inFmt = r => formatsOf(r).includes(fmt);
   let pool = [];
-  keys.forEach(k => { if (cats()[k]) pool = pool.concat(cats()[k]); });
+  keys.forEach(k => { if (allCategories[k]) pool = pool.concat(allCategories[k].filter(inFmt)); });
+  if (!pool.length) pool = MOTIONS.filter(inFmt);
   if (!pool.length) pool = getAllResolutions();
   await new Promise(r => setTimeout(r, 450));
   const pick = pickFresh(pool, aiCurrent && aiCurrent.id);
-  return { id: pick.id, cat: pick.cat };
+  return { id: pick.id, cat: pick.cat, fmt: formatsOf(pick).includes(fmt) ? fmt : formatsOf(pick)[0] };
 }
 
 async function generateMotion() {
   const keys = aiCats.size ? [...aiCats] : catKeysInOrder();
-  if (!AI_ENDPOINT) return pickFromBank(keys);
+  const fmt = aiFmt;
+  if (!AI_ENDPOINT) return pickFromBank(keys, fmt);
   let reason = "aiOffline";
   try {
     const ctrl = new AbortController();
@@ -1333,7 +1380,7 @@ async function generateMotion() {
     const res = await fetch(AI_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ cats: keys, lang: mlang(), avoid: aiRecent }),
+      body: JSON.stringify({ cats: keys, lang: mlang(), fmt, avoid: aiRecent }),
       signal: ctrl.signal
     });
     clearTimeout(timer);
@@ -1342,7 +1389,7 @@ async function generateMotion() {
       if (data && Number.isFinite(data.remaining)) setAiLeft(data.remaining);
       if (data && typeof data.text === "string" && data.text) {
         aiRecent = [data.text, ...aiRecent].slice(0, 5);
-        return { ai: true, text: data.text, info: typeof data.info === "string" ? data.info : "", cat: keys.includes(data.cat) ? data.cat : null };
+        return { ai: true, text: data.text, info: typeof data.info === "string" ? data.info : "", cat: keys.includes(data.cat) ? data.cat : null, fmt: FORMATS.includes(data.fmt) ? data.fmt : fmt };
       }
     } else if (res.status === 429) {
       reason = "aiLimit";
@@ -1351,7 +1398,7 @@ async function generateMotion() {
     }
   } catch (e) { /* сеть или сервер недоступны */ }
   toast(t()[reason]);
-  return pickFromBank(keys);
+  return pickFromBank(keys, fmt);
 }
 
 async function runGenerate() {
@@ -1381,12 +1428,17 @@ aiBtns.copy.addEventListener("click", () => {
   swapIcon(aiBtns.copy.querySelector(".pill-ic"), I.check);
   setTimeout(() => { aiBtns.copy.querySelector(".pill-ic").innerHTML = I.copy; }, 1400);
 });
+aiBtns.share.addEventListener("click", () => {
+  if (!aiCurrent) return;
+  const info = aiCurrent.ai ? aiCurrent.info : infoOf(resolutionById.get(aiCurrent.id));
+  shareMotion(aiCurrentText(), info);
+});
 aiBtns.like.addEventListener("click", () => {
   if (!aiCurrent) return;
   let liked;
   if (aiCurrent.ai) {
     const idx = aiLikeIndex(aiCurrent.text);
-    if (idx === -1) aiLikes.push({ text: aiCurrent.text, info: aiCurrent.info, cat: aiCurrent.cat });
+    if (idx === -1) aiLikes.push({ text: aiCurrent.text, info: aiCurrent.info, cat: aiCurrent.cat, fmt: aiCurrent.fmt });
     else aiLikes.splice(idx, 1);
     saveAiLikes();
     liked = idx === -1;

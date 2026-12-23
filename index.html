@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
 
@@ -73,6 +73,10 @@
           <span class="ai-count" id="ai-count"></span>
         </div>
         <div id="ai-chips" class="chip-list"></div>
+        <div class="ai-row ai-row-fmt">
+          <span class="ai-label" id="ai-fmt-title" data-i18n="aiFormat"></span>
+        </div>
+        <div id="ai-fmt" class="chip-list" role="radiogroup" aria-labelledby="ai-fmt-title"></div>
         <button id="ai-generate" class="big-btn"><span id="ai-gen-icon"></span><span id="ai-gen-text"></span></button>
         <p class="ai-left" id="ai-left" aria-live="polite"></p>
         <div id="ai-result" class="ai-result empty">
@@ -80,7 +84,8 @@
           <div id="ai-cat"></div>
         </div>
         <div class="ai-actions" id="ai-actions">
-          <button class="pill-btn" id="ai-copy"><span class="pill-ic"></span><span class="pill-tx"></span></button>
+          <button class="pill-btn square" id="ai-copy"><span class="pill-ic"></span></button>
+          <button class="pill-btn square" id="ai-share"><span class="pill-ic"></span></button>
           <button class="pill-btn" id="ai-like"><span class="pill-ic"></span><span class="pill-tx"></span></button>
           <button class="pill-btn" id="ai-new"><span class="pill-ic"></span><span class="pill-tx"></span></button>
         </div>
@@ -234,7 +239,7 @@
   </div>
 <!-- ?v=… — версия файлов: при каждом обновлении сайта увеличивай число (и APP_VERSION в script.js),
      иначе браузер может взять старый файл из кэша и всё сломается -->
-<script src="motions.js?v=21"></script>
-  <script src="script.js?v=21"></script>
+<script src="motions.js?v=22"></script>
+  <script src="script.js?v=22"></script>
 </body>
 </html>
