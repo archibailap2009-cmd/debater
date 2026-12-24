@@ -241,5 +241,27 @@
      иначе браузер может взять старый файл из кэша и всё сломается -->
 <script src="motions.js?v=22"></script>
   <script src="script.js?v=22"></script>
+
+<!-- Firebase (Analytics) -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAy8Np0F4nSNtIrDIul1IqRqkD2othPnpo",
+    authDomain: "debater-app-d2b61.firebaseapp.com",
+    projectId: "debater-app-d2b61",
+    storageBucket: "debater-app-d2b61.firebasestorage.app",
+    messagingSenderId: "453080257518",
+    appId: "1:453080257518:web:839806b766c829d73db4ff",
+    measurementId: "G-F6W4NYGSS2"
+  };
+
+  // Пока нет apiKey, Firebase не запускаем, чтобы не сыпались ошибки в консоль
+  if (firebaseConfig.apiKey) {
+    const app = initializeApp(firebaseConfig);
+    getAnalytics(app);
+  }
+</script>
 </body>
 </html>
